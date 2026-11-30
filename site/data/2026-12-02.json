@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-02",
+  "celebration": "MERCOLEDÌ DELLA I SETTIMANA DI AVVENTO",
+  "liturgical_color": "viola",
+  "readings": [
+    {
+      "kind": "prima lettura",
+      "label": "Prima Lettura",
+      "reference": "Is 25,6-10a",
+      "testament": "Antico Testamento",
+      "text": "",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261202",
+      "summary": "Isaia descrive un banchetto preparato da Dio per tutti i popoli: il velo del dolore sarà tolto e perfino la morte verrà sconfitta.",
+      "summary_kind": "preview",
+      "preview_version": 1
+    },
+    {
+      "kind": "salmo responsoriale",
+      "label": "Salmo Responsoriale",
+      "reference": "Sal 22 (23)",
+      "testament": "Antico Testamento",
+      "text": "",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261202",
+      "summary": "Il salmista si affida a Dio come una pecora al proprio pastore: anche nella valle oscura trova guida, ristoro e protezione.",
+      "summary_kind": "preview",
+      "preview_version": 1
+    },
+    {
+      "kind": "vangelo",
+      "label": "Vangelo",
+      "reference": "Mt 15,29-37",
+      "testament": "Nuovo Testamento",
+      "text": "",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261202",
+      "summary": "Gesù guarisce molte persone sulla montagna e prova compassione per la folla affamata. Con pochi pani e pesci dà da mangiare a tutti.",
+      "summary_kind": "preview",
+      "preview_version": 1
+    }
+  ],
+  "source": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261202",
+  "comment": {
+    "status": "matched",
+    "author": "don Luigi Maria Epicoco",
+    "reference": "Mt 15,29-37",
+    "url": "https://www.cercoiltuovolto.it/don-luigi-maria-epicoco-commento-al-vangelo-del-3-dicembre-2025/",
+    "source": "Cerco il Tuo volto",
+    "archived": true,
+    "text": "",
+    "method": "Riferimento esatto e confronto testuale del commento"
+  },
+  "updated_at": "2026-11-30T09:18:21.640365+01:00",
+  "stale": false,
+  "reader_version": 2
+}
