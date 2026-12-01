@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-03",
+  "celebration": "SAN FRANCESCO SAVERIO, PRESBITERO - MEMORIA",
+  "liturgical_color": "bianco",
+  "readings": [
+    {
+      "kind": "prima lettura",
+      "label": "Prima Lettura",
+      "reference": "Is 26,1-6",
+      "testament": "Antico Testamento",
+      "text": "",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261203",
+      "summary": "Il profeta immagina una città forte le cui porte si aprono ai giusti: chi confida nel Signore trova una pace stabile.",
+      "summary_kind": "preview",
+      "preview_version": 1
+    },
+    {
+      "kind": "vangelo",
+      "label": "Vangelo",
+      "reference": "Mt 7,21.24-27",
+      "testament": "Nuovo Testamento",
+      "text": "",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261203",
+      "summary": "Gesù paragona chi ascolta e mette in pratica le sue parole a un uomo che costruisce la casa sulla roccia: la tempesta non riesce ad abbatterla.",
+      "summary_kind": "preview",
+      "preview_version": 1
+    }
+  ],
+  "source": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261203",
+  "comment": {
+    "status": "matched",
+    "author": "don Luigi Maria Epicoco",
+    "reference": "Mt 7,21.24-27",
+    "url": "https://www.cercoiltuovolto.it/don-luigi-maria-epicoco-commento-al-vangelo-del-4-dicembre-2025/",
+    "source": "Cerco il Tuo volto",
+    "archived": true,
+    "text": "",
+    "method": "Riferimento esatto e confronto testuale del commento"
+  },
+  "updated_at": "2026-12-01T02:59:54.057024+01:00",
+  "stale": false,
+  "reader_version": 2
+}
