@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-04",
+  "celebration": "Grandezza Testo",
+  "liturgical_color": "viola",
+  "readings": [
+    {
+      "kind": "prima lettura",
+      "label": "Prima Lettura",
+      "reference": "Is 29,17-24",
+      "testament": "Antico Testamento",
+      "text": "",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261204",
+      "summary": "In quel giorno gli occhi dei ciechi vedranno.",
+      "summary_kind": "heading",
+      "preview_version": 1
+    },
+    {
+      "kind": "vangelo",
+      "label": "Vangelo",
+      "reference": "Mt 9,27-31",
+      "testament": "Nuovo Testamento",
+      "text": "",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261204",
+      "summary": "Gesù guarisce due ciechi che credono in lui.",
+      "summary_kind": "heading",
+      "preview_version": 1
+    }
+  ],
+  "source": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261204",
+  "comment": {
+    "status": "matched",
+    "author": "don Luigi Maria Epicoco",
+    "reference": "Mt 9,27-31",
+    "url": "https://www.cercoiltuovolto.it/don-luigi-maria-epicoco-commento-al-vangelo-del-5-dicembre-2025/",
+    "source": "Cerco il Tuo volto",
+    "archived": true,
+    "text": "",
+    "method": "Riferimento esatto e confronto testuale del commento"
+  },
+  "updated_at": "2026-12-02T03:23:48.249173+01:00",
+  "stale": false,
+  "reader_version": 2
+}
