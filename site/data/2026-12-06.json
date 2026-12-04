@@ -39,12 +39,16 @@
   ],
   "source": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261206",
   "comment": {
-    "status": "pending",
+    "status": "matched",
+    "author": "don Luigi Maria Epicoco",
     "reference": "Mc 1,1-8",
-    "message": "Nessuna meditazione con corrispondenza sufficientemente verificabile. Nuovo tentativo automatico.",
-    "text": ""
+    "url": "https://www.cercoiltuovolto.it/vangelo-del-giorno-10-dicembre-2017-don-luigi-epicoco/",
+    "source": "Cerco il Tuo volto",
+    "archived": true,
+    "text": "",
+    "method": "Riferimento esatto e confronto testuale del commento"
   },
-  "updated_at": "2026-12-04T08:55:51.295144+01:00",
+  "updated_at": "2026-12-04T21:49:19.115821+01:00",
   "stale": false,
   "reader_version": 2
 }
