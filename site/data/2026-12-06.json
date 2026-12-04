@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-06",
+  "celebration": "II DOMENICA DI AVVENTO - ANNO B",
+  "liturgical_color": "viola",
+  "readings": [
+    {
+      "kind": "prima lettura",
+      "label": "Prima Lettura",
+      "reference": "Is 40,1-5.9-11",
+      "testament": "Antico Testamento",
+      "text": "",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261206",
+      "summary": "Preparate la via al Signore.",
+      "summary_kind": "heading",
+      "preview_version": 1
+    },
+    {
+      "kind": "seconda lettura",
+      "label": "Seconda Lettura",
+      "reference": "2Pt 3,8-14",
+      "testament": "Nuovo Testamento",
+      "text": "",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261206",
+      "summary": "Aspettiamo nuovi cieli e una terra nuova.",
+      "summary_kind": "heading",
+      "preview_version": 1
+    },
+    {
+      "kind": "vangelo",
+      "label": "Vangelo",
+      "reference": "Mc 1,1-8",
+      "testament": "Nuovo Testamento",
+      "text": "",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261206",
+      "summary": "Raddrizzate le vie del Signore.",
+      "summary_kind": "heading",
+      "preview_version": 1
+    }
+  ],
+  "source": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261206",
+  "comment": {
+    "status": "pending",
+    "reference": "Mc 1,1-8",
+    "message": "Nessuna meditazione con corrispondenza sufficientemente verificabile. Nuovo tentativo automatico.",
+    "text": ""
+  },
+  "updated_at": "2026-12-04T08:55:51.295144+01:00",
+  "stale": false,
+  "reader_version": 2
+}

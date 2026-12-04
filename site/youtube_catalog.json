@@ -7,6 +7,12 @@
   "catalog_scope": "verified_seed_and_feed",
   "videos": [
     {
+      "id": "2dJkaENaCpI",
+      "title": "Attendere il Signore quando il vento è contrario - don Luigi Maria Epicoco",
+      "description": "Incontro tenuto nella Parrocchia Buon Pastore di Caserta, il 2 dicembre 2026.",
+      "published": "2026-12-03T13:57:34+00:00"
+    },
+    {
       "id": "VbO4xcyEiIk",
       "title": "Trasmettere la fede oggi: una riflessione sull’evangelizzazione - don Luigi Maria Epicoco",
       "description": "Ritiro tenuto ai missionari del Preziosissimo Sangue a Roma, il 2 dicembre 2026.",
@@ -145,5 +151,5 @@
       "published": "2026-01-12"
     }
   ],
-  "updated_at": "2026-12-03T07:14:46.853883+00:00"
+  "updated_at": "2026-12-04T07:55:51.763930+00:00"
 }
