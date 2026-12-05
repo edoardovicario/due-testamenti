@@ -7,6 +7,12 @@
   "catalog_scope": "verified_seed_and_feed",
   "videos": [
     {
+      "id": "BwvMCT___DM",
+      "title": "Maria, Scala al Cielo e Guida della Via - Don Luigi Maria Epicoco",
+      "description": "Incontro tenuto nel Santuario della Madonna della Scala a Massafra (TA), il 3 dicembre 2026.",
+      "published": "2026-12-05T09:21:13+00:00"
+    },
+    {
       "id": "Md3Bp0JoBdc",
       "title": "“Umanizzare la vita” - Don Luigi Maria Epicoco",
       "description": "",
@@ -157,5 +163,5 @@
       "published": "2026-01-12"
     }
   ],
-  "updated_at": "2026-12-04T20:49:19.459249+00:00"
+  "updated_at": "2026-12-05T20:27:53.909807+00:00"
 }
