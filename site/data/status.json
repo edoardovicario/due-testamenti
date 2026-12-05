@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-04T21:49:19.118858+01:00",
+  "checked_at": "2026-12-05T08:43:27.155001+01:00",
   "days": {
-    "2026-12-04": "matched (archivio)",
     "2026-12-05": "pending",
-    "2026-12-06": "matched",
-    "2026-12-03": "matched (archivio)",
-    "2026-12-02": "matched (archivio)"
+    "2026-12-06": "matched (archivio)",
+    "2026-12-07": "matched",
+    "2026-12-04": "matched (archivio)",
+    "2026-12-03": "matched (archivio)"
   }
 }
