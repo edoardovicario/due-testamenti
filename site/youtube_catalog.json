@@ -7,6 +7,12 @@
   "catalog_scope": "verified_seed_and_feed",
   "videos": [
     {
+      "id": "VP7wkhWjKww",
+      "title": "Maria, aiuto per l'Avvento - don Luigi Maria Epicoco",
+      "description": "Catechesi tenuta in occasione del ritiro di Avvento nella Basilica di Maria Ausiliatrice a Roma, il 5 dicembre 2026.",
+      "published": "2026-12-05T21:07:52+00:00"
+    },
+    {
       "id": "BwvMCT___DM",
       "title": "Maria, Scala al Cielo e Guida della Via - Don Luigi Maria Epicoco",
       "description": "Incontro tenuto nel Santuario della Madonna della Scala a Massafra (TA), il 3 dicembre 2026.",
@@ -163,5 +169,5 @@
       "published": "2026-01-12"
     }
   ],
-  "updated_at": "2026-12-05T20:27:53.909807+00:00"
+  "updated_at": "2026-12-06T07:29:51.040616+00:00"
 }

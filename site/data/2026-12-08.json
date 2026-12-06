@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-08",
+  "celebration": "IMMACOLATA CONCEZIONE DELLA BEATA VERGINE MARIA - SOLENNITÀ",
+  "liturgical_color": "bianco",
+  "readings": [
+    {
+      "kind": "prima lettura",
+      "label": "Prima Lettura",
+      "reference": "Gen 3,9-15.20",
+      "testament": "Antico Testamento",
+      "text": "",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261208",
+      "summary": "Porrò inimicizia tra la tua stirpe e la stirpe della donna.",
+      "summary_kind": "heading",
+      "preview_version": 1
+    },
+    {
+      "kind": "seconda lettura",
+      "label": "Seconda Lettura",
+      "reference": "Ef 1,3-6.11-12",
+      "testament": "Nuovo Testamento",
+      "text": "",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261208",
+      "summary": "In Cristo Dio ci ha scelti prima della creazione del mondo.",
+      "summary_kind": "heading",
+      "preview_version": 1
+    },
+    {
+      "kind": "vangelo",
+      "label": "Vangelo",
+      "reference": "Lc 1,26-38",
+      "testament": "Nuovo Testamento",
+      "text": "",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261208",
+      "summary": "«Rallégrati, piena di grazia: il Signore è con te».",
+      "summary_kind": "heading",
+      "preview_version": 1
+    }
+  ],
+  "source": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261208",
+  "comment": {
+    "status": "matched",
+    "author": "don Luigi Maria Epicoco",
+    "reference": "Lc 1,26-38",
+    "url": "https://www.cercoiltuovolto.it/don-luigi-maria-epicoco-commento-al-vangelo-del-20-dicembre-2025/",
+    "source": "Cerco il Tuo volto",
+    "archived": true,
+    "text": "",
+    "method": "Riferimento esatto e confronto testuale del commento"
+  },
+  "updated_at": "2026-12-06T08:29:50.571580+01:00",
+  "stale": false,
+  "reader_version": 2
+}
