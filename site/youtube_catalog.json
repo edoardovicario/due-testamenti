@@ -7,6 +7,12 @@
   "catalog_scope": "verified_seed_and_feed",
   "videos": [
     {
+      "id": "DhFOVk7-soE",
+      "title": "La grandezza di Maria Vergine Immacolata - Don Luigi Maria Epicoco",
+      "description": "Incontro tenuto nella Parrocchia Sant'Agata a Ferentino, il 7 dicembre 2026.",
+      "published": "2026-12-07T19:48:48+00:00"
+    },
+    {
       "id": "VsKJ9ZsHcDI",
       "title": "Omelia di don Luigi Maria Epicoco - II Domenica di Avvento",
       "description": "Omelia di don Luigi Maria Epicoco - II Domenica di Avvento, tenuta nella Parrocchia San Francesco di Paola - L'Aquila, il 6 dicembre 2026.",
@@ -175,5 +181,5 @@
       "published": "2026-01-12"
     }
   ],
-  "updated_at": "2026-12-06T20:29:28.282009+00:00"
+  "updated_at": "2026-12-08T01:58:33.620431+00:00"
 }
