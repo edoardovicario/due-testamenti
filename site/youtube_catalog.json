@@ -7,6 +7,12 @@
   "catalog_scope": "verified_seed_and_feed",
   "videos": [
     {
+      "id": "onP9ZnACKVQ",
+      "title": "Omelia di don Luigi Maria Epicoco - Immacolata Concezione della Beata Vergine Maria Solennità",
+      "description": "Omelia di don Luigi Maria Epicoco - Immacolata Concezione della Beata Vergine Maria, tenuta nella Parrocchia San Francesco di Paola a L'Aquila, l'8 dicembre 2026.",
+      "published": "2026-12-08T10:59:08+00:00"
+    },
+    {
       "id": "DhFOVk7-soE",
       "title": "La grandezza di Maria Vergine Immacolata - Don Luigi Maria Epicoco",
       "description": "Incontro tenuto nella Parrocchia Sant'Agata a Ferentino, il 7 dicembre 2026.",
@@ -181,5 +187,5 @@
       "published": "2026-01-12"
     }
   ],
-  "updated_at": "2026-12-08T01:58:33.620431+00:00"
+  "updated_at": "2026-12-08T18:21:08.170096+00:00"
 }
