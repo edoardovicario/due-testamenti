@@ -7,6 +7,18 @@
   "catalog_scope": "verified_seed_and_feed",
   "videos": [
     {
+      "id": "6V6aTjMQUSI",
+      "title": "“Nell’attesa della sua venuta”. Tre conversioni dall’Avvento - don Luigi Maria Epicoco",
+      "description": "Catechesi tenuta nella Chiesa di San Flaviano a Basciano (TE), il 10 dicembre 2026.",
+      "published": "2026-12-10T22:13:12+00:00"
+    },
+    {
+      "id": "ehtSAd7Tn58",
+      "title": "Quando Gesù sale sulla tua barca - don Luigi Maria Epicoco",
+      "description": "",
+      "published": "2026-12-10T17:34:05+00:00"
+    },
+    {
       "id": "bnQiD-GO_ik",
       "title": "Le case del Vangelo e Maria casa di Dio - don Luigi Maria Epicoco",
       "description": "Catechesi tenuta nella Basilica Pontificia della Santa Casa di Loreto, il 9 dicembre 2026",
@@ -193,5 +205,5 @@
       "published": "2026-01-12"
     }
   ],
-  "updated_at": "2026-12-10T02:59:21.669253+00:00"
+  "updated_at": "2026-12-10T22:38:48.784672+00:00"
 }
