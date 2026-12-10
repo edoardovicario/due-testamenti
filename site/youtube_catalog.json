@@ -7,6 +7,12 @@
   "catalog_scope": "verified_seed_and_feed",
   "videos": [
     {
+      "id": "bnQiD-GO_ik",
+      "title": "Le case del Vangelo e Maria casa di Dio - don Luigi Maria Epicoco",
+      "description": "Catechesi tenuta nella Basilica Pontificia della Santa Casa di Loreto, il 9 dicembre 2026",
+      "published": "2026-12-09T18:35:11+00:00"
+    },
+    {
       "id": "onP9ZnACKVQ",
       "title": "Omelia di don Luigi Maria Epicoco - Immacolata Concezione della Beata Vergine Maria Solennità",
       "description": "Omelia di don Luigi Maria Epicoco - Immacolata Concezione della Beata Vergine Maria, tenuta nella Parrocchia San Francesco di Paola a L'Aquila, l'8 dicembre 2026.",
@@ -187,5 +193,5 @@
       "published": "2026-01-12"
     }
   ],
-  "updated_at": "2026-12-08T18:21:08.170096+00:00"
+  "updated_at": "2026-12-10T02:59:21.669253+00:00"
 }

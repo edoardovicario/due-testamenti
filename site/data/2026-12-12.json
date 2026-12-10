@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-12",
+  "celebration": "Grandezza Testo",
+  "liturgical_color": "viola",
+  "readings": [
+    {
+      "kind": "prima lettura",
+      "label": "Prima Lettura",
+      "reference": "Sir 48,1-4.9-11",
+      "testament": "Antico Testamento",
+      "text": "",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261212",
+      "summary": "display subtitle/ if di controllo.",
+      "summary_kind": "heading",
+      "preview_version": 1
+    },
+    {
+      "kind": "vangelo",
+      "label": "Vangelo",
+      "reference": "Mt 17,10-13",
+      "testament": "Nuovo Testamento",
+      "text": "",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261212",
+      "summary": "Elìa è già venuto, e non l'hanno riconosciuto.",
+      "summary_kind": "heading",
+      "preview_version": 1
+    }
+  ],
+  "source": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261212",
+  "comment": {
+    "status": "matched",
+    "author": "don Luigi Maria Epicoco",
+    "reference": "Mt 17,10-13",
+    "url": "https://www.cercoiltuovolto.it/don-luigi-maria-epicoco-commento-al-vangelo-del-13-dicembre-2025/",
+    "source": "Cerco il Tuo volto",
+    "archived": true,
+    "text": "",
+    "method": "Riferimento esatto e confronto testuale del commento"
+  },
+  "updated_at": "2026-12-10T03:59:21.355240+01:00",
+  "stale": false,
+  "reader_version": 2
+}
