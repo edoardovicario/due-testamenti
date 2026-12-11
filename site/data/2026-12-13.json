@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-13",
+  "celebration": "III DOMENICA DI AVVENTO - ANNO B",
+  "liturgical_color": "rosa",
+  "readings": [
+    {
+      "kind": "prima lettura",
+      "label": "Prima Lettura",
+      "reference": "Is 61,1-2.10-11",
+      "testament": "Antico Testamento",
+      "text": "",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261213",
+      "summary": "Gioisco pienamente nel Signore.",
+      "summary_kind": "heading",
+      "preview_version": 1
+    },
+    {
+      "kind": "salmo responsoriale",
+      "label": "Salmo Responsoriale",
+      "reference": "Lc 1,46-50.53-54",
+      "testament": "Nuovo Testamento",
+      "text": "",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261213",
+      "summary": "",
+      "summary_kind": "unavailable",
+      "preview_version": 1
+    },
+    {
+      "kind": "seconda lettura",
+      "label": "Seconda Lettura",
+      "reference": "1Ts 5,16-24",
+      "testament": "Nuovo Testamento",
+      "text": "",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261213",
+      "summary": "Spirito, anima e corpo si conservino irreprensibili per la venuta del Signore.",
+      "summary_kind": "heading",
+      "preview_version": 1
+    },
+    {
+      "kind": "vangelo",
+      "label": "Vangelo",
+      "reference": "Gv 1,6-8.19-28",
+      "testament": "Nuovo Testamento",
+      "text": "",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261213",
+      "summary": "In mezzo a voi sta uno che voi non conoscete.",
+      "summary_kind": "heading",
+      "preview_version": 1
+    }
+  ],
+  "source": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261213",
+  "comment": {
+    "status": "pending",
+    "reference": "Gv 1,6-8.19-28",
+    "message": "Nessuna meditazione con corrispondenza sufficientemente verificabile. Nuovo tentativo automatico.",
+    "text": ""
+  },
+  "updated_at": "2026-12-11T16:02:52.982853+01:00",
+  "stale": false,
+  "reader_version": 2
+}
