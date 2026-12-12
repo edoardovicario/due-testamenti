@@ -7,10 +7,31 @@
       "label": "Prima Lettura",
       "reference": "Ap 14,14-19",
       "testament": "Nuovo Testamento",
-      "text": "",
+      "text": "Io, Giovanni, vidi: ecco una nube bianca, e sulla nube stava seduto uno simile a un Figlio d’uomo: aveva sul capo una corona d’oro e in mano una falce affilata.\nUn altro angelo uscì dal tempio, gridando a gran voce a colui che era seduto sulla nube: «Getta la tua falce e mieti; è giunta l’ora di mietere, perché la messe della terra è matura». Allora colui che era seduto sulla nube lanciò la sua falce sulla terra e la terra fu mietuta.\nAllora un altro angelo uscì dal tempio che è nel cielo, tenendo anch’egli una falce affilata. Un altro angelo, che ha potere sul fuoco, venne dall’altare e gridò a gran voce a quello che aveva la falce affilata: «Getta la tua falce affilata e vendemmia i grappoli della vigna della terra, perché le sue uve sono mature». L’angelo lanciò la sua falce sulla terra, vendemmiò la vigna della terra e rovesciò l’uva nel grande tino dell’ira di Dio.",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261124",
       "summary": "Giovanni vede una figura simile a un figlio d’uomo e degli angeli con falci affilate: arriva il momento della mietitura e della vendemmia della terra.",
       "summary_kind": "preview",
+      "introduction": "Dal libro dell’Apocalisse di san Giovanni apostolo",
+      "closing": "Parola di Dio.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-11-24",
+      "liturgical_text_reference": "Ap 14,14-19",
+      "preview_version": 1
+    },
+    {
+      "kind": "salmo responsoriale",
+      "label": "Salmo Responsoriale",
+      "reference": "Sal 95 (96)",
+      "testament": "Antico Testamento",
+      "text": "R.\nVieni, Signore, a giudicare la terra.\nDite tra le genti: «Il Signore regna!».\nÈ stabile il mondo, non potrà vacillare!\nEgli giudica i popoli con rettitudine.\nR.\nGioiscano i cieli, esulti la terra,\nrisuoni il mare e quanto racchiude;\nsia in festa la campagna e quanto contiene,\nacclamino tutti gli alberi della foresta.\nR.\nDavanti al Signore che viene:\nsì, egli viene a giudicare la terra;\ngiudicherà il mondo con giustizia\ne nella sua fedeltà i popoli.\nR.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261124",
+      "summary": "È stabile il mondo, non potrà vacillare! egli giudicherà i popoli con rettitudine.",
+      "summary_kind": "preview",
+      "introduction": "Dal Sal 95 (96)",
+      "closing": "",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-11-24",
+      "liturgical_text_reference": "Sal 95 (96)",
       "preview_version": 1
     },
     {
@@ -18,10 +39,15 @@
       "label": "Vangelo",
       "reference": "Lc 21,5-11",
       "testament": "Nuovo Testamento",
-      "text": "",
+      "text": "In quel tempo, mentre alcuni parlavano del tempio, che era ornato di belle pietre e di doni votivi, Gesù disse: «Verranno giorni nei quali, di quello che vedete, non sarà lasciata pietra su pietra che non sarà distrutta».\nGli domandarono: «Maestro, quando dunque accadranno queste cose e quale sarà il segno, quando esse staranno per accadere?». Rispose: «Badate di non lasciarvi ingannare. Molti infatti verranno nel mio nome dicendo: “Sono io”, e: “Il tempo è vicino”. Non andate dietro a loro! Quando sentirete di guerre e di rivoluzioni, non vi terrorizzate, perché prima devono avvenire queste cose, ma non è subito la fine».\nPoi diceva loro: «Si solleverà nazione contro nazione e regno contro regno, e vi saranno in diversi luoghi terremoti, carestie e pestilenze; vi saranno anche fatti terrificanti e segni grandiosi dal cielo».",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261124",
       "summary": "Mentre alcuni ammirano il tempio, Gesù annuncia che un giorno sarà distrutto. Parla di guerre e falsi messia, invitando a non lasciarsi spaventare.",
       "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Luca",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-11-24",
+      "liturgical_text_reference": "Lc 21,5-11",
       "preview_version": 1
     }
   ],
@@ -39,5 +65,6 @@
   },
   "updated_at": "2026-11-22T20:38:30.407517+01:00",
   "stale": false,
-  "reader_version": 3
+  "reader_version": 3,
+  "liturgical_color": "rosso"
 }
