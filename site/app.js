@@ -151,51 +151,35 @@ function render(data,offline=false){
   const details=make('details','reading-details');details.dataset.key=data.date+'|'+r.kind+'|'+r.reference;details.open=openReadings.has(details.dataset.key);
   const toggle=make('summary','reader-toggle','Leggi il testo');details.append(toggle);
   const panel=make('div','reader-content');
-  // CEI 2008 is fetched from BibleGet only when opened; ignore old Martini data.
-  const status=make('p','reader-edition','Il testo CEI 2008 viene caricato online su richiesta.');
+  const status=make('p','reader-edition','Testo liturgico ufficiale CEI, caricato online su richiesta.');
   status.setAttribute('role','status');panel.append(status);
-  // Introductory liturgical heading, visually separate from the exact CEI verses.
   const introduction=make('p','reading-introduction');introduction.hidden=true;panel.append(introduction);
   const passage=make('div','reader-verses');panel.append(passage);
-  const credit=make('p','reader-credit','Bibbia CEI 2008 © Fondazione di Religione “Santi Francesco d’Assisi e Caterina da Siena”. ');
-  const creditLink=make('a','','BibleGet I/O');
-  creditLink.href='https://www.bibleget.io/';creditLink.target='_blank';creditLink.rel='noopener noreferrer';
-  credit.append(creditLink);credit.hidden=true;panel.append(credit);
-  const href=safeLink(r.url,'cei');
-  if(href){const link=make('a','outlink reader-official','Versione liturgica ufficiale CEI ↗');link.href=href;link.target='_blank';link.rel='noopener noreferrer';panel.append(link);}
+  const credit=make('p','reader-credit','Fonte: Conferenza Episcopale Italiana · Bibbia CEI © Fondazione di Religione “Santi Francesco d’Assisi e Caterina da Siena”.');credit.hidden=true;panel.append(credit);
+  const href=globalThis.DueCeiReader.urlFor(data.date);
+  const link=make('a','outlink reader-official','Apri la liturgia ufficiale CEI ↗');link.href=href;link.target='_blank';link.rel='noopener noreferrer';panel.append(link);
   let attempted=false;
   async function openReader(){
    if(attempted)return;
-   attempted=true;status.textContent='Caricamento della Bibbia CEI 2008…';
+   attempted=true;status.textContent='Caricamento del testo liturgico CEI…';
    try{
-    if(!globalThis.DueBibleGet)throw Error('Reader missing');
-    const verses=await globalThis.DueBibleGet.get(r.reference);
+    const reading=await globalThis.DueCeiReader.get(data.date,r.kind,r.reference);
     if(!details.isConnected)return;
-    const parsed=globalThis.DueBibleGet.parseReference(r.reference);
-    const book=parsed.book;
-    const heading=globalThis.DueReadingIntro?.forBook(book)||'';
-    introduction.textContent=heading;
-    introduction.hidden=!heading;
-    const p=make('div','body-reading');
-    let currentChapter=null;
-    for(const v of verses){
-     if(v.chapter!==currentChapter){
-      currentChapter=v.chapter;
-      if(verses[0].chapter!==verses[verses.length-1].chapter){
-       p.append(make('p','reader-edition','Capitolo '+currentChapter));
-      }
-     }
-     const partial=parsed.partialVerses.some(x=>x.chapter===v.chapter&&x.verse===v.verse);
-     const n=make('sup','',String(v.verse)+(partial?'*':''));
-     p.append(n,document.createTextNode(' '+v.text+' '));
-    }
+    introduction.textContent=reading.introduction;
+    introduction.hidden=!reading.introduction;
+    const p=make('div','body-reading liturgical-passage',reading.text);
     passage.replaceChildren(p);
-    status.textContent=parsed.partialVerses.length?'Bibbia CEI 2008 · I versetti segnati con * sono riportati per intero: la liturgia ne usa solo una parte. Per il testo liturgico esatto consulta il collegamento CEI.':'Bibbia CEI 2008 · tutti e soli i versetti richiesti, verificati con BibleGet I/O';
+    if(reading.closing)passage.append(make('p','reading-introduction',reading.closing));
+    status.textContent='Testo liturgico ufficiale CEI della data selezionata';
     credit.hidden=false;
    }catch(error){
     if(!details.isConnected)return;
-    status.textContent=error&&error.name==='BibleGetUnavailable'?error.message:'Testo non disponibile. Controlla la connessione o consulta il sito CEI.';
-    attempted=false;
+    // Cross-origin restrictions or a changed source layout must never cause us
+    // to show full verses as a substitute for the official liturgical text.
+    status.textContent='Il testo non può essere estratto direttamente. Consulta la pagina ufficiale CEI qui sotto: contiene le letture integrali della data selezionata.';
+    const frame=make('iframe','cei-reading-frame');frame.title='Liturgia ufficiale CEI del '+printDate(data.date);
+    frame.setAttribute('sandbox','allow-scripts allow-same-origin');frame.referrerPolicy='no-referrer';frame.src=href;
+    passage.replaceChildren(frame);
    }
   }
   details.append(panel);details.addEventListener('toggle',()=>{toggle.textContent=details.open?'Chiudi il testo':'Leggi il testo';if(details.open)void openReader();});

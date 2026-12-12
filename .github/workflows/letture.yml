@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test test_liturgical_theme.cjs test_media_recommend.cjs test_bibleget.cjs
+      - run: node --test test_liturgical_theme.cjs test_media_recommend.cjs test_bibleget.cjs test_cei_reader.cjs
       - name: Installa il riassuntore italiano locale (CPU)
         continue-on-error: true
         run: |
@@ -106,6 +106,10 @@ jobs:
                   assert re.search(r'\.epicoco-symbol\{[^}]*background:var\(--bg\);',css)
                   js=get('app.js?v='+version)
                   assert 'TITOLO LITURGICO' not in js.upper()
+                  assert 'DueCeiReader.get(data.date,r.kind,r.reference)' in js
+                  assert 'DueBibleGet.get' not in js
+                  assert 'cei_reader.js?v=1' in html
+                  assert 'due-testamenti-gratis-v43' in get('sw.js')
                   assert "r.summary_kind==='preview'" in js
                   assert 'Riassunto non disponibile al momento' in js
                   today=get('data/2026-12-12.json')
