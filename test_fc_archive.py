@@ -34,3 +34,19 @@ class ArchiveTests(unittest.TestCase):
         c=fc_result(page(),DAY,REF,URL,archive=True)
         with patch('service.find_fc_comment',return_value=None),patch('service.find_fc_archive',return_value=c):
             self.assertEqual(find_comment(object(),DAY,REF,'testo'),c)
+
+
+    def test_sunday_overlap_fallback(self):
+        from service import find_fc_related, overlap_score, archive_priority
+        target='Gv 1,6-8.19-28'; source='Gv 1,19-28'
+        d=date(2026,12,13)
+        self.assertAlmostEqual(overlap_score(target,source),10/13)
+        self.assertEqual(overlap_score(target,'Mt 1,19-28'),0)
+        with patch('service.fetch',return_value=page(ref=source,day='2 gennaio 2025',published='2025-01-01')):
+            c=find_fc_related(object(),d,target)
+        self.assertEqual(c['source_reference'],source)
+        self.assertEqual(c['reference'],target)
+        self.assertEqual(c['comment_date'],'2025-01-02')
+        self.assertEqual(c['match_kind'],'overlap')
+        self.assertTrue(archived_fc(c,d,target))
+        self.assertLess(archive_priority(c,target),archive_priority(dict(c,source_reference=target),target))

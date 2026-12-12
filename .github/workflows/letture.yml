@@ -112,9 +112,10 @@ jobs:
                   assert 'liturgical-passage' in js
                   assert 'Meditazione d’archivio del ' in js
                   assert 'id="comment-archive"' in html
+                  assert 'Commento su ' in js
                   assert 'DueBibleGet.get' not in js
                   assert 'cei_reader.js' not in html
-                  assert 'due-testamenti-gratis-v46' in get('sw.js')
+                  assert 'due-testamenti-gratis-v47' in get('sw.js')
                   assert "r.summary_kind==='preview'" in js
                   assert 'Riassunto non disponibile al momento' in js
                   today=get('data/2026-12-12.json')

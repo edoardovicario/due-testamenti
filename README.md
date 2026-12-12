@@ -138,3 +138,6 @@ Il gestore ha confermato l’autorizzazione della CEI alla riproduzione integral
 
 ## Meditazioni di archivio di Famiglia Cristiana
 Il generatore cerca prima il commento originale della data liturgica selezionata. In sua assenza riutilizza un articolo verificato di un anno precedente per l'identico riferimento del Vangelo (archivio locale, riferimenti verificati e ricerca limitata nel sitemap dell'editore). La data liturgica originale e, se presente e diversa, la data di pubblicazione sono visualizzate nell'app. I commenti d'archivio sono sempre riesaminati per la sostituzione con il commento corrente e conservati se la fonte è temporaneamente indisponibile. Il workflow è programmato ogni due ore; la disponibilità dipende dal sito, dal formato dei dati e da GitHub Actions. Non è garantita la copertura di tutti gli anni del sito.
+
+### Domeniche senza articolo esatto
+Se manca un commento integrale autorizzato sul riferimento completo, il lettore può usare una meditazione verificata su un sottoinsieme significativo dei versetti del Vangelo, mostrando la citazione originale e la data. Il 13 dicembre 2026 (Gv 1,6-8.19-28) dispone di un riferimento originale di Famiglia Cristiana del 2 gennaio 2025 (Gv 1,19-28). Il commento esatto corrente ha comunque precedenza. Non vengono attribuiti all'autore testi inventati.

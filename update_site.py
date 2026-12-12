@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 # Limit publication to validated passages from the official dated CEI page.
 os.environ['AUTHORIZED_CEI_TEXT'] = '1'
 os.environ['AUTHORIZED_EPICOCO_TEXT'] = '0'
-from service import refresh, today, ROME, ROOT, refkey, allowed_url, safe_ep, safe_fc, find_fc_comment, find_fc_archive, current_fc, archived_fc, fetch, date_url, parse_cei, LITURGICAL_COLORS
+from service import refresh, today, ROME, ROOT, refkey, allowed_url, safe_ep, safe_fc, find_fc_comment, find_fc_archive, current_fc, archived_fc, archive_priority, fetch, date_url, parse_cei, LITURGICAL_COLORS
 from reader import enrich_readings, VERSION, verified_cei_reading
 
 DATA = ROOT / 'site' / 'data'
@@ -102,7 +102,7 @@ def update(d):
     try:
         obj = refresh(d)
         if not valid(obj,d): raise ValueError('Scheda non valida per la data richiesta')
-        if old and old['comment']['status']=='matched' and (obj['comment']['status']!='matched' or obj.get('stale') or (current_fc(old['comment'],d) and not current_fc(obj['comment'],d)) or (archived_fc(old['comment'],d,obj['comment'].get('reference','')) and not current_fc(obj['comment'],d) and (not archived_fc(obj['comment'],d,obj['comment'].get('reference','')) or old['comment']['comment_date']>obj['comment']['comment_date']))):
+        if old and old['comment']['status']=='matched' and (obj['comment']['status']!='matched' or obj.get('stale') or (current_fc(old['comment'],d) and not current_fc(obj['comment'],d)) or (archived_fc(old['comment'],d,obj['comment'].get('reference','')) and not current_fc(obj['comment'],d) and (not archived_fc(obj['comment'],d,obj['comment'].get('reference','')) or archive_priority(old['comment'],obj['comment']['reference'])>archive_priority(obj['comment'],obj['comment']['reference'])))):
             if obj.get('stale') or refkey(old['comment']['reference'])!=refkey(obj['comment']['reference']):
                 return 'matched (archivio conservato)'
             obj['comment']=old['comment']
