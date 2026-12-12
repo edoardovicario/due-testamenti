@@ -141,13 +141,13 @@ function render(data,offline=false){
  for(const r of data.readings){
   const a=make('article','reading-card');
   a.append(make('div','card-label',r.label.toUpperCase()+' · '+r.testament.toUpperCase()),make('h2','',r.reference));
-  // Show a real teaser, never a legacy machine-generated keyword list.
-  if(r.summary&&r.summary.trim()&&!/^Nel brano emergono questi temi/i.test(r.summary)){
-   const preview=make('div','reading-preview');
-   if(r.summary_kind!=='heading')preview.append(make('p','overline','ANTEPRIMA'));
-   preview.append(make('p','reading-summary',r.summary));
-   a.append(preview);
-  }
+  // Show a narrative preview only; never expose a scraped heading or technical text.
+  const preview=make('div','reading-preview');
+  preview.append(make('p','overline','ANTEPRIMA'));
+  const summary=typeof r.summary==='string'?r.summary.trim():'';
+  const validPreview=r.summary_kind==='preview'&&summary&&!/display\s+subtitle|if\s+di\s+controllo|grandezza\s+testo|nel brano emergono questi temi/i.test(summary);
+  preview.append(make('p','reading-summary',validPreview?summary:'Riassunto non disponibile al momento. Puoi leggere il brano completo qui sotto.'));
+  a.append(preview);
   const details=make('details','reading-details');details.dataset.key=data.date+'|'+r.kind+'|'+r.reference;details.open=openReadings.has(details.dataset.key);
   const toggle=make('summary','reader-toggle','Leggi il testo');details.append(toggle);
   const panel=make('div','reader-content');

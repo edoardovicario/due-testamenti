@@ -29,7 +29,14 @@ jobs:
         with:
           node-version: '22'
       - run: node --test test_liturgical_theme.cjs test_media_recommend.cjs test_bibleget.cjs
+      - name: Installa il riassuntore italiano locale (CPU)
+        continue-on-error: true
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu 'torch>=2.6,<3'
+          pip install 'transformers>=4.48,<5' sentencepiece
       - name: Recupera letture di oggi e prossimi giorni
+        env:
+          ENABLE_READING_SUMMARIZER: '1'
         run: python update_site.py
       - name: Sincronizza le puntate dal podcast Spotify ufficiale
         env:
@@ -99,7 +106,11 @@ jobs:
                   assert re.search(r'\.epicoco-symbol\{[^}]*background:var\(--bg\);',css)
                   js=get('app.js?v='+version)
                   assert 'TITOLO LITURGICO' not in js.upper()
-                  assert "if(r.summary_kind!=='heading')preview.append(make('p','overline','ANTEPRIMA'))" in js
+                  assert "r.summary_kind==='preview'" in js
+                  assert 'Riassunto non disponibile al momento' in js
+                  today=get('data/2026-12-12.json')
+                  import json
+                  assert all(r.get('summary_kind')=='preview' and r.get('summary') for r in json.loads(today)['readings'])
                   assert "function syncNavigationDate(d)" in js
                   assert "syncNavigationDate(d);const id=++requestId;" in js
                   assert " $('selected-day').onclick" in js or "$('selected-day').onclick" in js

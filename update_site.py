@@ -102,8 +102,32 @@ def repair_archived_titles():
         except (OSError,ValueError,TypeError,AttributeError) as exc:
             LOG.warning('Archive title repair %s: %s',p,exc)
 
+def repair_archived_previews():
+    """Update all stored readings; refetch only missing summaries, matching exact references."""
+    for p in DATA.glob('????-??-??.json'):
+        try:
+            obj=json.loads(p.read_text(encoding='utf-8'))
+            d=date.fromisoformat(p.stem)
+            if not valid(obj,d): continue
+            enrich_readings(obj)
+            missing=[r for r in obj['readings'] if r.get('summary_kind')!='preview']
+            if missing:
+                try:
+                    with httpx.Client(timeout=httpx.Timeout(8,connect=5),headers={'User-Agent':'DueTestamenti/2.0 (educational reader)'}) as client:
+                        fresh,_=parse_cei(fetch(client,date_url(d)),d)
+                    previews={(r['kind'],refkey(r['reference'])):r['summary'] for r in fresh['readings'] if r.get('summary_kind')=='preview' and r.get('summary')}
+                    for r in missing:
+                        summary=previews.get((r['kind'],refkey(r['reference'])))
+                        if summary: r.update(summary=summary,summary_kind='preview')
+                except Exception as exc:
+                    LOG.warning('Preview source unavailable %s: %s',d,exc)
+            write_json(p,obj)
+        except (OSError,ValueError,TypeError,KeyError,AttributeError) as exc:
+            LOG.warning('Archive preview repair %s: %s',p,exc)
+
 def main():
     repair_archived_titles()
+    repair_archived_previews()
     parser=argparse.ArgumentParser(); parser.add_argument('--date',type=date.fromisoformat); args=parser.parse_args()
     now=today(); days=[args.date] if args.date else [now+timedelta(days=n) for n in (0,1,2,-1,-2)]
     # Initialize SQLite before starting threads.

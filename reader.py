@@ -3,6 +3,10 @@ BibleGet is queried by the user-facing browser, on demand.
 """
 import re
 import unicodedata
+import os
+import logging
+import threading
+from functools import lru_cache
 
 VERSION=2
 PREVIEW_VERSION=1
@@ -51,6 +55,34 @@ SUMMARIES = {
     "Is 26,1-6": "Il profeta immagina una città forte le cui porte si aprono ai giusti: chi confida nel Signore trova una pace stabile.",
     "Mt 7,21.24-27": "Gesù paragona chi ascolta e mette in pratica le sue parole a un uomo che costruisce la casa sulla roccia: la tempesta non riesce ad abbatterla.",
 }
+SUMMARIES.update({
+    "Is 29,17-24": "Isaia annuncia un tempo di rinnovamento in cui ciechi e sordi potranno vedere e ascoltare. I poveri gioiranno nel Signore e gli oppressori perderanno il loro potere.",
+    "Mt 9,27-31": "Due ciechi seguono Gesù chiedendogli misericordia. Dopo aver ascoltato la loro professione di fede, Gesù restituisce loro la vista.",
+    "Is 30,19-21.23-26": "Isaia promette al popolo di Gerusalemme che Dio ascolterà il suo grido e gli indicherà la strada da seguire. La terra tornerà fertile e il Signore guarirà le ferite del suo popolo.",
+    "Mt 9,35-38-10,1.6-8": "Gesù vede le folle smarrite e prova compassione per loro. Invita a pregare perché arrivino nuovi operai e manda i discepoli ad annunciare il Regno e a curare i malati.",
+    "Is 40,1-5.9-11": "Isaia porta un annuncio di consolazione: una strada verrà preparata per il ritorno del Signore. Dio verrà con potenza e guiderà il suo popolo con la tenerezza di un pastore.",
+    "2Pt 3,8-14": "Pietro spiega che il Signore non tarda a mantenere le promesse, ma offre a tutti tempo per convertirsi. Invita a vivere nella santità in attesa di un mondo rinnovato dalla giustizia.",
+    "Mc 1,1-8": "Giovanni Battista predica nel deserto e invita il popolo a convertirsi attraverso il battesimo. Annuncia la venuta di qualcuno più grande di lui, che battezzerà nello Spirito Santo.",
+    "Is 35,1-10": "Isaia descrive il deserto che rifiorisce e i malati che ritrovano vigore quando Dio viene a salvare il suo popolo. I liberati torneranno a Sion lungo una strada sicura, pieni di gioia.",
+    "Lc 5,17-26": "Alcuni uomini calano un paralitico dal tetto per portarlo davanti a Gesù. Gesù gli perdona i peccati e lo guarisce, suscitando stupore tra i presenti.",
+    "Gen 3,9-15.20": "Dopo la disobbedienza, Dio cerca Adamo ed Eva, che cercano di giustificarsi. Annuncia l’inimicizia tra il serpente e la discendenza della donna, che Adamo chiama Eva.",
+    "Ef 1,3-6.11-12": "Paolo benedice Dio perché, attraverso Cristo, ha scelto i credenti prima della creazione. Li ha destinati a diventare suoi figli e a vivere per la sua gloria.",
+    "Lc 1,26-38": "L’angelo Gabriele annuncia a Maria che concepirà Gesù per opera dello Spirito Santo. Maria, pur sorpresa, accoglie con fiducia il progetto di Dio.",
+    "Is 40,25-31": "Isaia ricorda che Dio ha creato e sostiene l’universo senza stancarsi. Chi spera in lui ritroverà la forza anche quando le proprie energie vengono meno.",
+    "Mt 11,28-30": "Gesù invita chi è stanco e oppresso ad avvicinarsi a lui per trovare riposo. Chiede di imparare dalla sua mitezza e umiltà.",
+    "Is 41,13-20": "Dio rassicura Israele, piccolo e impaurito, promettendo di sostenerlo. Trasformerà il deserto in una terra ricca d’acqua e di alberi, affinché tutti riconoscano la sua opera.",
+    "Mt 11,11-15": "Gesù riconosce la grandezza di Giovanni Battista, ma spiega che anche il più piccolo nel Regno dei cieli è più grande di lui. Presenta Giovanni come l’Elia atteso.",
+    "Is 48,17-19": "Dio ricorda a Israele che gli insegna la via del bene. Se il popolo avesse ascoltato i suoi comandamenti, avrebbe conosciuto pace, prosperità e una discendenza numerosa.",
+    "Mt 11,16-19": "Gesù paragona la sua generazione a bambini insoddisfatti che non accettano nessun invito. Le persone criticano sia l’austerità di Giovanni Battista sia la vicinanza di Gesù ai peccatori.",
+    "Sir 48,1-4.9-11": "Il Siracide ricorda le opere del profeta Elia, la forza della sua parola e la sua ascesa al cielo su un carro di fuoco. Annuncia il suo compito di riconciliare le generazioni e riunire Israele.",
+    "Mt 17,10-13": "I discepoli chiedono a Gesù perché Elia debba venire prima del Messia. Gesù spiega che è già venuto senza essere riconosciuto, e i discepoli comprendono che si riferisce a Giovanni Battista.",
+    "Is 61,1-2.10-11": "Il profeta annuncia di essere stato inviato da Dio a portare speranza ai poveri, libertà ai prigionieri e conforto a chi soffre. Esprime poi la gioia per la salvezza e la giustizia che Dio farà germogliare.",
+    "Lc 1,46-54": "Maria esprime la sua gioia per ciò che Dio ha fatto per lei. Loda la sua misericordia, che rialza gli umili, soccorre gli affamati e sostiene Israele.",
+    "1Ts 5,16-24": "Paolo invita i cristiani a gioire, pregare e ringraziare Dio in ogni circostanza. Li esorta a discernere ciò che è buono e ad affidarsi al Signore in attesa della sua venuta.",
+    "Gv 1,6-8.19-28": "Giovanni Battista chiarisce di non essere il Messia, ma un testimone mandato a preparare la strada. Annuncia che in mezzo al popolo si trova già qualcuno che ancora non conoscono.",
+    "Nm 24,2-7.15-17b": "Balaam contempla Israele e pronuncia una benedizione sul popolo. Nella sua profezia vede sorgere da Giacobbe una stella e uno scettro, segni di un futuro sovrano.",
+    "Mt 21,23-27": "I capi dei sacerdoti e gli anziani chiedono a Gesù con quale autorità agisca. Gesù li interroga a sua volta sull’origine del battesimo di Giovanni, ma essi evitano di rispondere."
+})
 SUMMARIES = {key(reference): preview for reference, preview in SUMMARIES.items()}
 # Only high-confidence, content-grounded scenarios. No generic keyword/theme labels.
 SCENES = (
@@ -58,41 +90,84 @@ SCENES = (
     (r'\b(?:reti|pescator\w*)\b', r'\b(?:seguir\w*|segu\w*|chiam\w*)\b', 'Gesù chiama alcuni pescatori a seguirlo: per rispondere lasciano il loro lavoro e le reti.'),
     (r'\b(?:pani|pane)\b', r'\b(?:folla|sazi\w*|sfam\w*)\b', 'Gesù si prende cura di una folla affamata e distribuisce il pane, finché tutti possono mangiare.'),
 )
+
+BAD_PREVIEW = re.compile(r'display\s+subtitle|if\s+di\s+controllo|grandezza\s+testo|nel brano emergono questi temi|<[^>]+>',re.I)
+LOG=logging.getLogger(__name__)
+MODEL_LOCK=threading.Lock()
+MODEL_FAILED=False
+
+def usable_preview(text):
+    return isinstance(text,str) and not BAD_PREVIEW.search(text) and 8<=len(text.split())<=65 and 45<=len(text)<=360 and bool(re.search(r'[.!?]$',text.strip()))
+
+@lru_cache(maxsize=1)
+def model_components():
+    # Local CPU inference, no API key, no text sent to an inference provider.
+    import torch
+    from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+    torch.set_num_threads(2)
+    name='gsarti/it5-base-news-summarization'
+    tokenizer=AutoTokenizer.from_pretrained(name,trust_remote_code=False)
+    model=AutoModelForSeq2SeqLM.from_pretrained(name,trust_remote_code=False,use_safetensors=False)
+    model.eval()
+    return torch,tokenizer,model
+
+def generated_preview(text):
+    global MODEL_FAILED
+    if not os.getenv('ENABLE_READING_SUMMARIZER')=='1' or MODEL_FAILED or not text:
+        return ''
+    text=' '.join(text.split())
+    if BAD_PREVIEW.search(text) or len(text.split())<10:
+        return ''
+    with MODEL_LOCK:
+        if MODEL_FAILED: return ''
+        try:
+            torch,tokenizer,model=model_components()
+            inputs=tokenizer(text,return_tensors='pt',truncation=True,max_length=512)
+            with torch.inference_mode():
+                outputs=model.generate(**inputs,max_new_tokens=85,num_beams=4,num_return_sequences=3,no_repeat_ngram_size=3)
+            source_words=re.findall(r"\w+",text.casefold())
+            source_set=set(source_words)
+            for raw in tokenizer.batch_decode(outputs,skip_special_tokens=True):
+                sentences=re.split(r'(?<=[.!?])\s+',raw.strip())
+                candidate=' '.join(sentences[:2]).strip()
+                if not candidate: continue
+                candidate=candidate[0].upper()+candidate[1:]
+                if not re.search(r'[.!?]$',candidate): continue
+                words=re.findall(r"\w+",candidate.casefold())
+                if not usable_preview(candidate) or len(candidate)>=len(text): continue
+                # Reject outputs detached from source and long verbatim copying.
+                if len(set(words)&source_set)/max(1,len(set(words)))<0.45: continue
+                if any(words[i:i+10]==source_words[j:j+10] for i in range(len(words)-9) for j in range(len(source_words)-9)): continue
+                return candidate
+        except Exception as exc:
+            MODEL_FAILED=True
+            LOG.warning('Local preview model unavailable: %s',exc)
+    return ''
+
 def brief(reference, text='', heading=''):
-    """An original, short narrative, never a generic list of themes.
-
-    Curated previews take precedence. For unfamiliar readings use a verified
-    heading only as a distinct source title, never as a narrative preview. We process the
-    source text only transiently; copyrighted CEI verses are never published.
-    """
-    known = SUMMARIES.get(key(reference))
-    if known:
-        return known, 'preview'
+    """Original narrative previews only; never publish headings or technical metadata."""
+    known=SUMMARIES.get(key(reference))
+    if known: return known,'preview'
     if reference.lstrip().startswith(('Mt ', 'Mc ', 'Lc ', 'Gv ')) and text:
-        normalized = ' '.join(text.lower().split())
-        for person_cue, action_cue, narrative in SCENES:
-            if re.search(person_cue, normalized) and re.search(action_cue, normalized):
-                return narrative, 'preview'
-    heading = ' '.join(heading.split()).strip()
-    if heading and len(heading.split()) <= 24 and len(heading) <= 165:
-        return heading.rstrip('.!?') + '.', 'heading'
-    return '', 'unavailable'
-
-
+        normalized=' '.join(text.lower().split())
+        for person_cue,action_cue,narrative in SCENES:
+            if re.search(person_cue,normalized) and re.search(action_cue,normalized):
+                return narrative,'preview'
+    summary=generated_preview(text)
+    if summary: return summary,'preview'
+    return '','unavailable'
 
 def enrich_readings(obj):
     for reading in obj.get('readings',[]):
         reading.pop('reader',None)
+        original=reading.get('text','')
         reading['text']=''
-        if reading.get('preview_version') != PREVIEW_VERSION or reading.get('summary_kind') != 'preview':
-            updated, kind = brief(reading['reference'])
-            if updated:
-                reading['summary'], reading['summary_kind'] = updated, kind
-            elif reading.get('summary_kind') == 'automatic' or 'Nel brano emergono questi temi' in reading.get('summary',''):
-                # An unverifiable story is worse than no teaser.
-                reading['summary'], reading['summary_kind'] = '', 'unavailable'
-            reading['preview_version'] = PREVIEW_VERSION
-        if not reading.get('summary'):
-            reading['summary_kind'] = 'unavailable'
+        known=SUMMARIES.get(key(reading['reference']))
+        if known:
+            reading['summary'],reading['summary_kind']=known,'preview'
+        elif reading.get('summary_kind')!='preview' or not usable_preview(reading.get('summary','')):
+            # Never keep a source heading or an interface string as a teaser.
+            reading['summary'],reading['summary_kind']=brief(reading['reference'],original)
+        reading['preview_version']=PREVIEW_VERSION
     obj['reader_version']=VERSION
     return obj

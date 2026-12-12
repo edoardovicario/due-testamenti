@@ -43,9 +43,9 @@ test('Invalid date rejected; selection applied before data fetch',()=>{
  assert.ok(app.indexOf('DueLiturgicalTheme.apply(d)')<app.indexOf("const res=await fetch('./data/'"));
  assert.match(html,/liturgical_theme\.js\?v=29/);
  assert.match(html,/id="liturgical-season"/);
- assert.match(sw,/due-testamenti-gratis-v41/);
- assert.match(sw,/app\.js\?v=41/);
- assert.match(html,/app\.js\?v=41/);
+ assert.match(sw,/due-testamenti-gratis-v42/);
+ assert.match(sw,/app\.js\?v=42/);
+ assert.match(html,/app\.js\?v=42/);
  const css=fs.readFileSync('site/style.css','utf8');
  for(const color of ['verde','viola','bianco','rosso','rosa'])assert.ok(css.includes('html[data-liturgical-color="'+color+'"]'),color);
 });
@@ -107,8 +107,8 @@ test('Intro subtitle remains large with compact desktop and roomier mobile spaci
  assert.match(css,/\.intro h1\{font-size:clamp\(34px,10vw,45px\);margin:21px auto 21px\}/);
  assert.match(css,/\.intro h1\{font:normal[^}]*margin:14px auto 13px/);
  assert.match(css,/\.section-caption\{margin:16px 0 20px\}/);
- assert.match(html,/style\.css\?v=41/);
- assert.match(sw,/style\.css\?v=41/);
+ assert.match(html,/style\.css\?v=42/);
+ assert.match(sw,/style\.css\?v=42/);
 });
 
 test('Mobile meditation and podcast preserve desktop side-by-side layout',()=>{
@@ -137,19 +137,19 @@ test('Meditation and podcast icons share the exact application background in eve
  assert.doesNotMatch(mobile,/\.(?:epicoco-symbol|podcast-icon)\{[^}]*background(?:-color)?:/);
 });
 
-test('Reading cards omit liturgical title label while retaining reading text and preview label',()=>{
+
+test('Reading cards display narrative previews and never scraped titles or technical text',()=>{
  const app=fs.readFileSync('site/app.js','utf8');
  assert.doesNotMatch(app,/TITOLO LITURGICO/i);
- const start=app.indexOf('if(r.summary&&r.summary.trim()');
+ const start=app.indexOf("const preview=make('div','reading-preview');");
  const end=app.indexOf("const details=make('details'",start);
  assert.ok(start>=0&&end>start);
  const snippet=app.slice(start,end);
  const render=vm.runInNewContext('(r)=>{const a={children:[],append(x){this.children.push(x)}};const make=(tag,cls,text)=>({tag,cls,text,children:[],append(x){this.children.push(x)}});'+snippet+'return a.children;}');
- const heading=render({summary:'Testo della lettura',summary_kind:'heading'});
- assert.equal(heading[0].children.length,1);
- assert.equal(heading[0].children[0].text,'Testo della lettura');
- const preview=render({summary:'Sintesi della lettura',summary_kind:'preview'});
- assert.equal(preview[0].children.length,2);
+ const preview=render({summary:'Elia compie prodigi e annuncia la riconciliazione del popolo.',summary_kind:'preview'});
  assert.equal(preview[0].children[0].text,'ANTEPRIMA');
- assert.equal(preview[0].children[1].text,'Sintesi della lettura');
+ assert.match(preview[0].children[1].text,/Elia/);
+ for(const r of [{summary:'display subtitle/ if di controllo.',summary_kind:'heading'},{summary:'display subtitle/ if di controllo.',summary_kind:'preview'},{summary:'',summary_kind:'unavailable'}]){
+  assert.match(render(r)[0].children[1].text,/Riassunto non disponibile/);
+ }
 });

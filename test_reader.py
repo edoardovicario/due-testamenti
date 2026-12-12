@@ -14,8 +14,8 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(kind,'preview')
     def test_future_liturgical_heading(self):
         sentence,kind=brief('Mt 99,1-4','Messaggio di prova','Un uomo incontra un viandante')
-        self.assertEqual(sentence,'Un uomo incontra un viandante.')
-        self.assertEqual(kind,'heading')
+        self.assertEqual(sentence,'')
+        self.assertEqual(kind,'unavailable')
     def test_no_fabricated_story_without_evidence(self):
         sentence,kind=brief('Mt 99,1-4','salvezza e fede')
         self.assertEqual(sentence,'')
@@ -64,3 +64,21 @@ class ReaderTests(unittest.TestCase):
             data={'readings':[{'reference':ref,'summary':'Titolo breve','summary_kind':'heading','preview_version':PREVIEW_VERSION}]}
             enrich_readings(data)
             self.assertEqual(data['readings'][0]['summary'],summary)
+
+    def test_december_previews_cover_current_archive(self):
+        import json
+        from pathlib import Path
+        folder=Path(__file__).parent/'site'/'data'
+        for f in folder.glob('2026-12-*.json'):
+            obj=enrich_readings(json.loads(f.read_text(encoding='utf-8')))
+            for r in obj['readings']:
+                self.assertEqual(r['summary_kind'],'preview',(f.name,r['reference']))
+                self.assertNotIn('display subtitle',r['summary'].lower())
+                self.assertGreaterEqual(len(r['summary'].split()),8)
+
+    def test_technical_heading_is_never_a_preview(self):
+        self.assertEqual(brief('Sir 99,1-4','testo','display subtitle/ if di controllo.'),('','unavailable'))
+        obj={'readings':[{'reference':'Sir 48,1-4.9-11','summary':'display subtitle/ if di controllo.','summary_kind':'heading'}]}
+        enrich_readings(obj)
+        self.assertIn('Elia',obj['readings'][0]['summary'])
+        self.assertEqual(obj['readings'][0]['summary_kind'],'preview')
