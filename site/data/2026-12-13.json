@@ -70,12 +70,16 @@
   ],
   "source": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261213",
   "comment": {
-    "status": "pending",
+    "status": "matched",
+    "author": "don Luigi Maria Epicoco",
     "reference": "Gv 1,6-8.19-28",
-    "message": "Nessuna meditazione con corrispondenza sufficientemente verificabile. Nuovo tentativo automatico.",
-    "text": ""
+    "url": "https://www.cercoiltuovolto.it/don-luigi-maria-epicoco-commento-al-vangelo-del-13-dicembre-2026/",
+    "source": "Cerco il Tuo volto",
+    "archived": false,
+    "text": "",
+    "method": "Riferimento esatto e confronto testuale del commento"
   },
-  "updated_at": "2026-12-12T13:33:58.595596+01:00",
+  "updated_at": "2026-12-12T13:43:16.687546+01:00",
   "stale": false,
   "reader_version": 3
 }
