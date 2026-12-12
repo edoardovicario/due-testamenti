@@ -127,7 +127,9 @@ async function renderPodcast(data){
 
 function render(data,offline=false){
  globalThis.DueLiturgicalTheme.apply(data.date,data);
- $('title').textContent=data.celebration;
+ const celebration=typeof data.celebration==='string'?data.celebration.trim():'';
+ const invalidTitle=/^(?:grandezza\s+testo|liturgia\s+del\s+giorno|la\s+parola\s+(?:di\s+oggi|del\s+giorno)|messa\s+del\s+giorno)$/i;
+ $('title').textContent=celebration&&!invalidTitle.test(celebration)?celebration:'La Parola del Giorno';
  const openReadings=new Set([...$('readings').querySelectorAll('details[open]')].map(el=>el.dataset.key));
  $('readings').replaceChildren();
  for(const r of data.readings){
