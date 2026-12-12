@@ -98,6 +98,8 @@ jobs:
                   assert re.search(r'\.podcast-icon\{[^}]*background:var\(--bg\);color:#9e783a',css)
                   assert re.search(r'\.epicoco-symbol\{[^}]*background:var\(--bg\);',css)
                   js=get('app.js?v='+version)
+                  assert 'TITOLO LITURGICO' not in js.upper()
+                  assert "if(r.summary_kind!=='heading')preview.append(make('p','overline','ANTEPRIMA'))" in js
                   assert "function syncNavigationDate(d)" in js
                   assert "syncNavigationDate(d);const id=++requestId;" in js
                   assert " $('selected-day').onclick" in js or "$('selected-day').onclick" in js
