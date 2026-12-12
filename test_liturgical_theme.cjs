@@ -43,9 +43,9 @@ test('Invalid date rejected; selection applied before data fetch',()=>{
  assert.ok(app.indexOf('DueLiturgicalTheme.apply(d)')<app.indexOf("const res=await fetch('./data/'"));
  assert.match(html,/liturgical_theme\.js\?v=29/);
  assert.match(html,/id="liturgical-season"/);
- assert.match(sw,/due-testamenti-gratis-v36/);
- assert.match(sw,/app\.js\?v=36/);
- assert.match(html,/app\.js\?v=36/);
+ assert.match(sw,/due-testamenti-gratis-v37/);
+ assert.match(sw,/app\.js\?v=37/);
+ assert.match(html,/app\.js\?v=37/);
  const css=fs.readFileSync('site/style.css','utf8');
  for(const color of ['verde','viola','bianco','rosso','rosa'])assert.ok(css.includes('html[data-liturgical-color="'+color+'"]'),color);
 });
@@ -107,6 +107,17 @@ test('Intro subtitle remains large with compact desktop and roomier mobile spaci
  assert.match(css,/\.intro h1\{font-size:clamp\(34px,10vw,45px\);margin:21px auto 21px\}/);
  assert.match(css,/\.intro h1\{font:normal[^}]*margin:14px auto 13px/);
  assert.match(css,/\.section-caption\{margin:16px 0 20px\}/);
- assert.match(html,/style\.css\?v=36/);
- assert.match(sw,/style\.css\?v=36/);
+ assert.match(html,/style\.css\?v=37/);
+ assert.match(sw,/style\.css\?v=37/);
+});
+
+test('Mobile meditation and podcast share aligned icon-title rows and full-width body',()=>{
+ const css=fs.readFileSync('site/style.css','utf8');
+ const mobile=css.slice(css.lastIndexOf('@media(max-width:680px)'));
+ assert.match(mobile,/\.epicoco,\.podcast-card\{display:grid;grid-template-columns:38px minmax\(0,1fr\)/);
+ assert.match(mobile,/\.epicoco-symbol,\.podcast-icon\{[^}]*grid-column:1;grid-row:1;[^}]*align-self:center/);
+ assert.match(mobile,/\.epicoco-content > \.overline,\.podcast-content > h2\{grid-column:2;grid-row:1;align-self:center;margin:0\}/);
+ assert.match(mobile,/\.epicoco-content > \*,\.podcast-content > \*\{grid-column:1\/-1/);
+ assert.match(css,/\.epicoco\{display:flex;gap:25px/);
+ assert.match(css,/\.podcast-card\{display:flex;align-items:flex-start;gap:25px/);
 });
