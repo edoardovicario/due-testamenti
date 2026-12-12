@@ -10,8 +10,8 @@
       "testament": "Antico Testamento",
       "text": "",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261213",
-      "summary": "Gioisco pienamente nel Signore.",
-      "summary_kind": "heading",
+      "summary": "Il profeta annuncia di essere stato inviato da Dio a portare speranza ai poveri, libertà ai prigionieri e conforto a chi soffre. Esprime poi la gioia per la salvezza e la giustizia che Dio farà germogliare.",
+      "summary_kind": "preview",
       "preview_version": 1
     },
     {
@@ -21,8 +21,8 @@
       "testament": "Nuovo Testamento",
       "text": "",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261213",
-      "summary": "",
-      "summary_kind": "unavailable",
+      "summary": "Maria esprime la sua gioia per ciò che Dio ha fatto per lei. Loda la sua misericordia, che rialza gli umili, soccorre gli affamati e sostiene Israele.",
+      "summary_kind": "preview",
       "preview_version": 1
     },
     {
@@ -32,8 +32,8 @@
       "testament": "Nuovo Testamento",
       "text": "",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261213",
-      "summary": "Spirito, anima e corpo si conservino irreprensibili per la venuta del Signore.",
-      "summary_kind": "heading",
+      "summary": "Paolo invita i cristiani a gioire, pregare e ringraziare Dio in ogni circostanza. Li esorta a discernere ciò che è buono e ad affidarsi al Signore in attesa della sua venuta.",
+      "summary_kind": "preview",
       "preview_version": 1
     },
     {
@@ -43,8 +43,8 @@
       "testament": "Nuovo Testamento",
       "text": "",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261213",
-      "summary": "In mezzo a voi sta uno che voi non conoscete.",
-      "summary_kind": "heading",
+      "summary": "Giovanni Battista chiarisce di non essere il Messia, ma un testimone mandato a preparare la strada. Annuncia che in mezzo al popolo si trova già qualcuno che ancora non conoscono.",
+      "summary_kind": "preview",
       "preview_version": 1
     }
   ],
@@ -55,7 +55,7 @@
     "message": "Nessuna meditazione con corrispondenza sufficientemente verificabile. Nuovo tentativo automatico.",
     "text": ""
   },
-  "updated_at": "2026-12-12T12:02:49.025050+01:00",
+  "updated_at": "2026-12-12T12:12:46.709484+01:00",
   "stale": false,
   "reader_version": 2
 }
