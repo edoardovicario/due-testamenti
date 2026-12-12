@@ -88,4 +88,4 @@ html[data-liturgical-color="nero"]{--bg:#d9d9d9;--green:#424242;--green-2:#51515
  .podcast-links{gap:10px}
 }
 
-.liturgical-passage{white-space:pre-line;overflow-wrap:break-word}.cei-reading-frame{display:block;width:100%;height:min(75vh,720px);min-height:320px;border:1px solid currentColor;border-radius:12px;background:#fff;margin:12px 0;}
+.liturgical-passage{white-space:pre-line;overflow-wrap:break-word}

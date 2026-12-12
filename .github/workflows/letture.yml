@@ -38,6 +38,8 @@ jobs:
         env:
           ENABLE_READING_SUMMARIZER: '1'
         run: python update_site.py
+      - name: Verifica testi liturgici odierni prima della pubblicazione
+        run: python verify_cei_archive.py
       - name: Sincronizza le puntate dal podcast Spotify ufficiale
         env:
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
@@ -106,15 +108,17 @@ jobs:
                   assert re.search(r'\.epicoco-symbol\{[^}]*background:var\(--bg\);',css)
                   js=get('app.js?v='+version)
                   assert 'TITOLO LITURGICO' not in js.upper()
-                  assert 'DueCeiReader.get(data.date,r.kind,r.reference)' in js
+                  assert 'r.liturgical_text_date===data.date' in js
+                  assert 'liturgical-passage' in js
                   assert 'DueBibleGet.get' not in js
-                  assert 'cei_reader.js?v=1' in html
-                  assert 'due-testamenti-gratis-v43' in get('sw.js')
+                  assert 'cei_reader.js' not in html
+                  assert 'due-testamenti-gratis-v44' in get('sw.js')
                   assert "r.summary_kind==='preview'" in js
                   assert 'Riassunto non disponibile al momento' in js
                   today=get('data/2026-12-12.json')
                   import json
-                  assert all(r.get('summary_kind')=='preview' and r.get('summary') for r in json.loads(today)['readings'])
+                  assert all(r.get('summary_kind')=='preview' and r.get('summary') for r in json.loads(today)['readings'] if r['kind']!='salmo responsoriale')
+                  assert all(r.get('text') and r.get('introduction') and r.get('liturgical_text_date')=='2026-12-12' for r in json.loads(today)['readings'])
                   assert "function syncNavigationDate(d)" in js
                   assert "syncNavigationDate(d);const id=++requestId;" in js
                   assert " $('selected-day').onclick" in js or "$('selected-day').onclick" in js

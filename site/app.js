@@ -151,36 +151,25 @@ function render(data,offline=false){
   const details=make('details','reading-details');details.dataset.key=data.date+'|'+r.kind+'|'+r.reference;details.open=openReadings.has(details.dataset.key);
   const toggle=make('summary','reader-toggle','Leggi il testo');details.append(toggle);
   const panel=make('div','reader-content');
-  const status=make('p','reader-edition','Testo liturgico ufficiale CEI, caricato online su richiesta.');
+  const status=make('p','reader-edition','Testo liturgico ufficiale CEI');
   status.setAttribute('role','status');panel.append(status);
-  const introduction=make('p','reading-introduction');introduction.hidden=true;panel.append(introduction);
   const passage=make('div','reader-verses');panel.append(passage);
+  const href='https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia='+data.date.replaceAll('-','');
   const credit=make('p','reader-credit','Fonte: Conferenza Episcopale Italiana · Bibbia CEI © Fondazione di Religione “Santi Francesco d’Assisi e Caterina da Siena”.');credit.hidden=true;panel.append(credit);
-  const href=globalThis.DueCeiReader.urlFor(data.date);
-  const link=make('a','outlink reader-official','Apri la liturgia ufficiale CEI ↗');link.href=href;link.target='_blank';link.rel='noopener noreferrer';panel.append(link);
+  const link=make('a','outlink reader-official','Fonte ufficiale CEI ↗');link.href=href;link.target='_blank';link.rel='noopener noreferrer';panel.append(link);
   let attempted=false;
-  async function openReader(){
+  function openReader(){
    if(attempted)return;
-   attempted=true;status.textContent='Caricamento del testo liturgico CEI…';
-   try{
-    const reading=await globalThis.DueCeiReader.get(data.date,r.kind,r.reference);
-    if(!details.isConnected)return;
-    introduction.textContent=reading.introduction;
-    introduction.hidden=!reading.introduction;
-    const p=make('div','body-reading liturgical-passage',reading.text);
-    passage.replaceChildren(p);
-    if(reading.closing)passage.append(make('p','reading-introduction',reading.closing));
-    status.textContent='Testo liturgico ufficiale CEI della data selezionata';
-    credit.hidden=false;
-   }catch(error){
-    if(!details.isConnected)return;
-    // Cross-origin restrictions or a changed source layout must never cause us
-    // to show full verses as a substitute for the official liturgical text.
-    status.textContent='Il testo non può essere estratto direttamente. Consulta la pagina ufficiale CEI qui sotto: contiene le letture integrali della data selezionata.';
-    const frame=make('iframe','cei-reading-frame');frame.title='Liturgia ufficiale CEI del '+printDate(data.date);
-    frame.setAttribute('sandbox','allow-scripts allow-same-origin');frame.referrerPolicy='no-referrer';frame.src=href;
-    passage.replaceChildren(frame);
+   attempted=true;
+   const verified=r.liturgical_text_version===1&&r.liturgical_text_date===data.date&&r.liturgical_text_reference===r.reference&&r.url===href&&typeof r.text==='string'&&r.text.trim()&&typeof r.introduction==='string'&&r.introduction.trim()&&(r.kind==='salmo responsoriale'?r.closing==='':typeof r.closing==='string'&&r.closing.replace(/\.$/,'')===(r.kind==='vangelo'?'Parola del Signore':'Parola di Dio'));
+   if(!verified){
+    status.textContent='Il testo ufficiale di questa lettura non è ancora stato sincronizzato. Aggiorna la scheda; non vengono mostrati versetti ricostruiti.';
+    return;
    }
+   passage.replaceChildren(make('p','reading-introduction',r.introduction),make('div','body-reading liturgical-passage',r.text));
+   if(r.closing)passage.append(make('p','reading-introduction',r.closing));
+   credit.hidden=false;
+   status.textContent='Testo liturgico ufficiale CEI · '+printDate(data.date);
   }
   details.append(panel);details.addEventListener('toggle',()=>{toggle.textContent=details.open?'Chiudi il testo':'Leggi il testo';if(details.open)void openReader();});
   if(details.open){toggle.textContent='Chiudi il testo';void openReader();}

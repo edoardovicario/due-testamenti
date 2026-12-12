@@ -3,11 +3,12 @@ import json, logging, os, argparse, httpx
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
-# Public site: do not publish full copyrighted material.
-os.environ['AUTHORIZED_CEI_TEXT'] = '0'
+# The project owner confirms authorization to reproduce CEI liturgical texts.
+# Limit publication to validated passages from the official dated CEI page.
+os.environ['AUTHORIZED_CEI_TEXT'] = '1'
 os.environ['AUTHORIZED_EPICOCO_TEXT'] = '0'
 from service import refresh, today, ROME, ROOT, refkey, allowed_url, safe_ep, safe_fc, find_fc_comment, fetch, date_url, parse_cei, LITURGICAL_COLORS
-from reader import enrich_readings, VERSION
+from reader import enrich_readings, VERSION, verified_cei_reading
 
 DATA = ROOT / 'site' / 'data'
 LOG = logging.getLogger(__name__)
@@ -45,6 +46,34 @@ def backfill_color(obj,d):
     except Exception as exc:
         LOG.info('CEI color unavailable %s: %s',d,exc)
 
+def complete_cei(obj,d):
+    readings=obj.get('readings',[])
+    return bool(readings) and all(verified_cei_reading(r,d.isoformat()) for r in readings)
+
+def backfill_readings(obj,d):
+    """Update an archived day with official text without changing its meditation."""
+    if complete_cei(obj,d): return True
+    try:
+        with httpx.Client(timeout=httpx.Timeout(12,connect=6),headers={'User-Agent':'DueTestamenti/2.0 (authorized liturgy reader)'}) as client:
+            fresh,_=parse_cei(fetch(client,date_url(d)),d)
+        if not complete_cei(fresh,d): return False
+        gospel=next(r for r in fresh['readings'] if r['kind']=='vangelo')
+        if refkey(gospel['reference'])!=refkey(obj['comment']['reference']):
+            LOG.warning('CEI Gospel changed for %s; existing meditation must be revalidated',d)
+            return False
+        old={(r['kind'],refkey(r['reference'])):r for r in obj['readings']}
+        for r in fresh['readings']:
+            previous=old.get((r['kind'],refkey(r['reference'])),{})
+            if previous.get('summary_kind')=='preview' and previous.get('summary'):
+                r.update(summary=previous['summary'],summary_kind='preview')
+        obj['readings']=fresh['readings']
+        if fresh.get('liturgical_color') in LITURGICAL_COLORS:
+            obj['liturgical_color']=fresh['liturgical_color']
+        return True
+    except Exception as exc:
+        LOG.warning('CEI text unavailable for %s: %s',d,exc)
+        return False
+
 def update(d):
     old = read_day(d)
     # Preserve verified archived cards; retry pending cards and missing dates.
@@ -59,6 +88,7 @@ def update(d):
                 if source: old['comment']=source
             except Exception as exc:
                 LOG.info('FC fallback: %s',exc)
+        backfill_readings(old,d)
         backfill_color(old,d)
         enrich_readings(old)
         if old['comment'].get('source')!='Famiglia Cristiana' or not safe_fc(old['comment'].get('url','')):
@@ -76,8 +106,9 @@ def update(d):
         if old and not obj.get('liturgical_color') and old.get('liturgical_color') in LITURGICAL_COLORS:
             obj['liturgical_color']=old['liturgical_color']
         enrich_readings(obj)
-        # BibleGet passages are requested in-browser; only references and summaries are published.
-        for r in obj['readings']: r['text']=''
+        # Keep only verified, authorized liturgical texts (enrich_readings validates provenance).
+        if old and complete_cei(old,d) and not complete_cei(obj,d):
+            return old['comment']['status']+' (archivio conservato)'
         if obj['comment'].get('source')!='Famiglia Cristiana' or not safe_fc(obj['comment'].get('url','')):
             obj['comment']['text']=''
         obj['comment'].pop('preview',None)
@@ -109,6 +140,7 @@ def repair_archived_previews():
             obj=json.loads(p.read_text(encoding='utf-8'))
             d=date.fromisoformat(p.stem)
             if not valid(obj,d): continue
+            backfill_readings(obj,d)
             enrich_readings(obj)
             missing=[r for r in obj['readings'] if r.get('summary_kind')!='preview']
             if missing:
@@ -127,7 +159,6 @@ def repair_archived_previews():
 
 def main():
     repair_archived_titles()
-    repair_archived_previews()
     parser=argparse.ArgumentParser(); parser.add_argument('--date',type=date.fromisoformat); args=parser.parse_args()
     now=today(); days=[args.date] if args.date else [now+timedelta(days=n) for n in (0,1,2,-1,-2)]
     # Initialize SQLite before starting threads.
@@ -135,6 +166,8 @@ def main():
     read_cache(now)
     with ThreadPoolExecutor(max_workers=2) as executor:
         results=dict(zip((d.isoformat() for d in days),executor.map(update,days)))
+    if not args.date:
+        repair_archived_previews()
     write_json(DATA/'status.json',{'checked_at':datetime.now(ROME).isoformat(),'days':results})
     for d,status in results.items(): print(d,status,flush=True)
     if not args.date and results.get(now.isoformat())=='non disponibile':

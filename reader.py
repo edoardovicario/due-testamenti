@@ -1,6 +1,4 @@
-"""Introductory summaries and archive sanitization (no full CEI texts on GitHub).
-BibleGet is queried by the user-facing browser, on demand.
-"""
+"""Original previews and validation of authorized official CEI lectionary texts."""
 import re
 import unicodedata
 import os
@@ -8,7 +6,8 @@ import logging
 import threading
 from functools import lru_cache
 
-VERSION=2
+VERSION=3
+CEI_TEXT_VERSION=1
 PREVIEW_VERSION=1
 
 def key(s):
@@ -74,6 +73,7 @@ SUMMARIES.update({
     "Mt 11,11-15": "Gesù riconosce la grandezza di Giovanni Battista, ma spiega che anche il più piccolo nel Regno dei cieli è più grande di lui. Presenta Giovanni come l’Elia atteso.",
     "Is 48,17-19": "Dio ricorda a Israele che gli insegna la via del bene. Se il popolo avesse ascoltato i suoi comandamenti, avrebbe conosciuto pace, prosperità e una discendenza numerosa.",
     "Mt 11,16-19": "Gesù paragona la sua generazione a bambini insoddisfatti che non accettano nessun invito. Le persone criticano sia l’austerità di Giovanni Battista sia la vicinanza di Gesù ai peccatori.",
+    "Sal 79 (80)": "Il salmista invoca Dio perché torni a proteggere il suo popolo, raffigurato come una vigna. Chiede nuova vita e promette di restare fedele al Signore.",
     "Sir 48,1-4.9-11": "Il Siracide ricorda le opere del profeta Elia, la forza della sua parola e la sua ascesa al cielo su un carro di fuoco. Annuncia il suo compito di riconciliare le generazioni e riunire Israele.",
     "Mt 17,10-13": "I discepoli chiedono a Gesù perché Elia debba venire prima del Messia. Gesù spiega che è già venuto senza essere riconosciuto, e i discepoli comprendono che si riferisce a Giovanni Battista.",
     "Is 61,1-2.10-11": "Il profeta annuncia di essere stato inviato da Dio a portare speranza ai poveri, libertà ai prigionieri e conforto a chi soffre. Esprime poi la gioia per la salvezza e la giustizia che Dio farà germogliare.",
@@ -157,11 +157,28 @@ def brief(reference, text='', heading=''):
     if summary: return summary,'preview'
     return '','unavailable'
 
+def verified_cei_reading(reading, day):
+    """Reject legacy BibleGet/Martini or unverified strings."""
+    if not isinstance(day,str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}',day): return False
+    if reading.get('liturgical_text_version')!=CEI_TEXT_VERSION or reading.get('liturgical_text_date')!=day: return False
+    if reading.get('liturgical_text_reference')!=reading.get('reference'): return False
+    if reading.get('url')!='https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia='+day.replace('-',''): return False
+    if not isinstance(reading.get('text'),str) or not reading['text'].strip(): return False
+    if not isinstance(reading.get('introduction'),str) or not reading['introduction'].strip(): return False
+    kind=reading.get('kind')
+    if kind=='salmo responsoriale': return reading.get('closing')==''
+    if kind not in ('prima lettura','seconda lettura','vangelo'): return False
+    expected='Parola del Signore' if kind=='vangelo' else 'Parola di Dio'
+    return isinstance(reading.get('closing'),str) and reading['closing'].rstrip('.')==expected
+
 def enrich_readings(obj):
     for reading in obj.get('readings',[]):
         reading.pop('reader',None)
         original=reading.get('text','')
-        reading['text']=''
+        if not verified_cei_reading(reading,obj.get('date')):
+            reading['text']=''
+            for field in ('introduction','closing','liturgical_text_version','liturgical_text_date','liturgical_text_reference'):
+                reading.pop(field,None)
         known=SUMMARIES.get(key(reading['reference']))
         if known:
             reading['summary'],reading['summary_kind']=known,'preview'

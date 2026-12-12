@@ -7,7 +7,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 import httpx
 from bs4 import BeautifulSoup, Comment
-from reader import brief
+from reader import brief, verified_cei_reading, CEI_TEXT_VERSION
 
 ROOT=Path(__file__).parent
 ROME=ZoneInfo('Europe/Rome')
@@ -68,6 +68,68 @@ def liturgical_color(rows):
     m=re.search(r'\bcolore\s+liturgico\s*[:–-]?\s*(verde|viola|bianco|rosso|rosa|nero)\b',' '.join(header),re.I)
     return m.group(1).lower() if m else None
 
+
+def exact_reading(chunk, kind):
+    """Extract the actual lectionary text, including source incipit and conclusion.
+    Never retrieve adjacent Bible verses or infer missing text from the citation.
+    """
+    ref=None; pos=last=-1; metadata_open=False
+    psalm=kind=='salmo responsoriale'
+    for j,x in enumerate(chunk[:16]):
+        ps=re.fullmatch(r'(?:Dal\s+|Da\s+)?(Sal\s+\d+(?:\s*\(\d+\))?)',x,re.I) if psalm else None
+        m=REF.search(x)
+        if ps:
+            ref=clean(ps.group(1)); pos=last=j
+            if j+1<len(chunk) and re.fullmatch(r'\(\d+\)',chunk[j+1]):
+                ref+=' '+chunk[j+1]; last=j+1
+            break
+        if not m or (kind=='vangelo' and m.group(1) not in {'Mt','Mc','Lc','Gv'}): continue
+        # The primary citation may be split across links and include NV / Greek
+        # alternate numbering. Keep the primary reference, not the Greek cross-reference.
+        segment=x[m.start():]
+        meta=re.search(r'\s*(?:\(NV\)|\[\s*gr\.)',segment,re.I)
+        if meta:
+            suffix=segment[meta.start():]
+            metadata_open='[' in suffix and ']' not in suffix
+            segment=segment[:meta.start()]
+        if not re.fullmatch(r'[123]?\s*[A-Za-z]+\s*\d[\dabc.,;: –-]*',segment.strip()): continue
+        ref=clean(segment);pos=last=j
+        for k in range(j+1,min(len(chunk),j+18)):
+            part=chunk[k].strip()
+            if metadata_open:
+                last=k
+                if ']' in part: metadata_open=False
+                continue
+            if re.match(r'^(?:\(NV\)|\[\s*gr\.)',part,re.I):
+                metadata_open='[' in part and ']' not in part
+                last=k;continue
+            if re.fullmatch(r'[.,;:–-]',part) or re.fullmatch(r'[.,;:–-]\s*\d[\dabc.,;: –-]*',part) or (ref[-1:] in '.,;:–-' and re.fullmatch(r'\d[\dabc.,;: –-]*',part)):
+                ref+=part;last=k
+            else: break
+        break
+    if not ref or metadata_open or ref[-1:] in '.,;:–-': raise ValueError('Riferimento CEI non verificabile: '+kind)
+    intro_re=r'^(?:Dal|Dalla|Dagli|Dalle|Da)\s'
+    introduction=next((x for x in chunk[:pos] if re.match(intro_re,x,re.I)), '')
+    body=chunk[last+1:]
+    if not psalm and not introduction and body and re.match(intro_re,body[0],re.I):
+        introduction=body.pop(0)
+    if psalm: introduction=' '.join(chunk[:pos+1]) if re.match(r'^(?:Da|Dal)\s', ' '.join(chunk[:pos+1]),re.I) else ''
+    if psalm and not introduction: introduction='Dal '+ref
+    if not psalm and not introduction: raise ValueError('Introduzione liturgica assente: '+kind)
+    if not body: raise ValueError('Testo liturgico assente: '+kind)
+    # Source whitespace is presentational; do not rewrite words, punctuation,
+    # accents or the liturgical opening. Keep paragraph/verse line boundaries.
+    content='\n'.join(body)
+    closing=''
+    if not psalm:
+        formula='Parola del Signore' if kind=='vangelo' else 'Parola di Dio'
+        end=re.search(r'(?m)(?:^|(?<=\s))('+formula+r'\.?)(?=\s|$)',content)
+        if not end: raise ValueError('Formula conclusiva CEI assente: '+kind)
+        closing=end.group(1);content=content[:end.start()].strip()
+    if len(content.split())<3 or re.search(r'display\s+subtitle|if\s+di\s+controllo|grandezza\s+testo',content,re.I):
+        raise ValueError('Testo liturgico non verificabile: '+kind)
+    return ref, introduction, content, closing, pos
+
 def parse_cei(doc,d):
     # Verify date in the liturgical content or document title, never the header's current date alone.
     h=next((x for x in doc.find_all(['h1','h2','h3']) if norm(x.get_text(' ',strip=True))=='messa del giorno'),None)
@@ -93,33 +155,18 @@ def parse_cei(doc,d):
         if norm(label) not in {'prima lettura','seconda lettura','salmo responsoriale','vangelo'}: continue
         if any(r['kind']==label.lower() for r in result): continue
         end=next((j for j in range(i+1,len(rows)) if norm(rows[j]) in HEADS),len(rows))
-        chunk=rows[i+1:end]; ref=None; pos=0; last=0
-        for j,x in enumerate(chunk[:12]):
-            # Bare Psalm numbers (often printed with the Hebrew number in parentheses).
-            ps=re.fullmatch(r'Sal\s+\d+(?:\s*\(\d+\))?',x,re.I) if norm(label)=='salmo responsoriale' else None
-            m=REF.search(x)
-            if ps:
-                ref=clean(ps.group(0));pos=last=j;break
-            if m and (norm(label)!='vangelo' or m.group(1) in {'Mt','Mc','Lc','Gv'}):
-                ref=clean(x[m.start():]);pos=last=j
-                # CEI puts discontinuous segments in separate links: preserve every segment.
-                for k in range(j+1,min(len(chunk),j+10)):
-                    part=chunk[k].strip()
-                    if re.fullmatch(r'[.,;:–-]',part) or re.fullmatch(r'[.,;:–-]\s*\d[\dabc.,;: –-]*',part) or (ref[-1:] in '.,;:–-' and re.fullmatch(r'\d[\dabc.,;: –-]*',part)):
-                        ref+=part;last=k
-                    else: break
-                break
-        if not ref:
-            if norm(label)=='salmo responsoriale': continue
-            raise ValueError('Riferimento mancante: '+label)
+        chunk=rows[i+1:end]
+        kind=norm(label)
+        ref,introduction,content,closing,pos=exact_reading(chunk,kind)
         book=re.sub(r'\s+','',re.match(r'([123]?\s*[A-Za-z]+)',ref).group(1))
-        content=clean(' '.join(chunk[last+1:]))
-        content=re.split(r'\bParola (?:di Dio|del Signore)\b',content,flags=re.I)[0].strip()
-        if norm(label)=='vangelo': evidence=content
-        kind=norm(label); testament='Nuovo Testamento' if book in NT else 'Antico Testamento'
+        if kind=='vangelo': evidence=clean(content)
+        testament='Nuovo Testamento' if book in NT else 'Antico Testamento'
         heading=next((x for x in chunk[:pos] if 3<=len(x.split())<=18 and not re.match(r'^(?:Dal|Dalla|Dagli|Dalle|Da)\b',x,re.I)), '')
         summary,summary_kind=brief(ref,content,heading)
-        result.append(dict(kind=kind,label=label,reference=ref,testament=testament,text=content if FULL_CEI else '',url=date_url(d),summary=summary,summary_kind=summary_kind))
+        item=dict(kind=kind,label=label,reference=ref,testament=testament,text='',url=date_url(d),summary=summary,summary_kind=summary_kind)
+        if FULL_CEI:
+            item.update(text=content,introduction=introduction,closing=closing,liturgical_text_version=CEI_TEXT_VERSION,liturgical_text_date=d.isoformat(),liturgical_text_reference=ref)
+        result.append(item)
     if not any(x['kind']=='prima lettura' for x in result) or not evidence or not any(x['kind']=='vangelo' for x in result): raise ValueError('Letture incomplete')
     return dict(date=d.isoformat(),celebration=celebration,liturgical_color=liturgical_color(rows),readings=result,source=date_url(d)), evidence
 
@@ -298,7 +345,7 @@ def save_cache(d,data):
 def refresh(d):
     ts,cached=read_cache(d)
     ttl=1800 if not cached or cached['comment']['status']!='matched' else 12*3600
-    if cached and time.time()-ts<ttl: return cached
+    if cached and time.time()-ts<ttl and (not FULL_CEI or all(verified_cei_reading(r,d.isoformat()) for r in cached.get('readings',[]))): return cached
     try:
         with httpx.Client(timeout=httpx.Timeout(8,connect=5),headers={'User-Agent':'DueTestamenti/2.0 (personal liturgy reader; respectful cached requests)'}) as client:
             result,gospel=parse_cei(fetch(client,date_url(d)),d)
