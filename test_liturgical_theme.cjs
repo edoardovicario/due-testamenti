@@ -43,9 +43,9 @@ test('Invalid date rejected; selection applied before data fetch',()=>{
  assert.ok(app.indexOf('DueLiturgicalTheme.apply(d)')<app.indexOf("const res=await fetch('./data/'"));
  assert.match(html,/liturgical_theme\.js\?v=29/);
  assert.match(html,/id="liturgical-season"/);
- assert.match(sw,/due-testamenti-gratis-v34/);
- assert.match(sw,/app\.js\?v=34/);
- assert.match(html,/app\.js\?v=34/);
+ assert.match(sw,/due-testamenti-gratis-v35/);
+ assert.match(sw,/app\.js\?v=35/);
+ assert.match(html,/app\.js\?v=35/);
  const css=fs.readFileSync('site/style.css','utf8');
  for(const color of ['verde','viola','bianco','rosso','rosa'])assert.ok(css.includes('html[data-liturgical-color="'+color+'"]'),color);
 });
@@ -94,4 +94,16 @@ test('Liturgical metadata and date picker sit immediately above the privacy sect
  assert.ok(html.indexOf(meta[0])>html.indexOf('id="content"'));
  assert.match(html,/<div class="day-meta">[\s\S]*?<\/div>\s*<section class="section-panel" aria-labelledby="privacy-heading">/);
  assert.doesNotMatch(html.match(/<section class="intro">[\s\S]*?<\/section>/)[0],/day-meta/);
+});
+
+test('Intro subtitle is larger and readings start closer on desktop and mobile',()=>{
+ const css=fs.readFileSync('site/style.css','utf8'),html=fs.readFileSync('site/index.html','utf8'),sw=fs.readFileSync('site/sw.js','utf8');
+ assert.match(css,/\.intro\{text-align:center;padding:45px 24px 12px;/);
+ assert.match(css,/\.intro-copy\{[^}]*font-size:21px;max-width:580px;margin:0 auto 4px/);
+ assert.match(css,/\.section-caption\{display:flex;[^}]*margin:12px 0 18px/);
+ assert.match(css,/\.intro\{padding:19px 5px 10px\}/);
+ assert.match(css,/\.intro-copy\{font-size:19px\}/);
+ assert.match(css,/\.section-caption\{margin:10px 0 15px\}/);
+ assert.match(html,/style\.css\?v=35/);
+ assert.match(sw,/style\.css\?v=35/);
 });

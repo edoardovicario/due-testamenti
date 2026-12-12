@@ -86,6 +86,10 @@ jobs:
 
                   assert re.search(r'id="selected-day"[^>]*>--/--</button>',html)
                   version=re.search(r'app\.js\?v=(\d+)',html).group(1)
+                  css_version=re.search(r'style\.css\?v=(\d+)',html).group(1)
+                  css=get('style.css?v='+css_version)
+                  assert 'font-size:21px;max-width:580px;margin:0 auto 4px' in css
+                  assert '.intro{padding:19px 5px 10px}' in css
                   js=get('app.js?v='+version)
                   assert "function syncNavigationDate(d)" in js
                   assert "syncNavigationDate(d);const id=++requestId;" in js
