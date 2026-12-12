@@ -8,10 +8,31 @@
       "label": "Prima Lettura",
       "reference": "Sir 48,1-4.9-11",
       "testament": "Antico Testamento",
-      "text": "",
+      "text": "In quei giorni, sorse Elìa profeta, come un fuoco;\nla sua parola bruciava come fiaccola.\nEgli fece venire su di loro la carestia\ne con zelo li ridusse a pochi.\nPer la parola del Signore chiuse il cielo\ne così fece scendere per tre volte il fuoco.\nCome ti rendesti glorioso, Elìa, con i tuoi prodigi!\nE chi può vantarsi di esserti uguale?\nTu sei stato assunto in un turbine di fuoco,\nsu un carro di cavalli di fuoco;\ntu sei stato designato a rimproverare i tempi futuri,\nper placare l'ira prima che divampi,\nper ricondurre il cuore del padre verso il figlio\ne ristabilire le tribù di Giacobbe.\nBeati coloro che ti hanno visto\ne si sono addormentati nell'amore.",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261212",
       "summary": "Il Siracide ricorda le opere del profeta Elia, la forza della sua parola e la sua ascesa al cielo su un carro di fuoco. Annuncia il suo compito di riconciliare le generazioni e riunire Israele.",
       "summary_kind": "preview",
+      "introduction": "Dal libro del Siràcide",
+      "closing": "Parola di Dio.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-12",
+      "liturgical_text_reference": "Sir 48,1-4.9-11",
+      "preview_version": 1
+    },
+    {
+      "kind": "salmo responsoriale",
+      "label": "Salmo Responsoriale",
+      "reference": "Sal 79 (80)",
+      "testament": "Antico Testamento",
+      "text": "R.\nFa' splendere il tuo volto, Signore, e noi saremo salvi.\nTu, pastore d'Israele, ascolta.\nSeduto sui cherubini, risplendi.\nRisveglia la tua potenza\ne vieni a salvarci.\nR.\nDio degli eserciti, ritorna!\nGuarda dal cielo e vedi\ne visita questa vigna,\nproteggi quello che la tua destra ha piantato,\nil figlio dell'uomo che per te hai reso forte.\nR.\nSia la tua mano sull'uomo della tua destra,\nsul figlio dell'uomo che per te hai reso forte.\nDa te mai più ci allontaneremo,\nfacci rivivere e noi invocheremo il tuo nome.\nR.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261212",
+      "summary": "Il salmista invoca Dio perché torni a proteggere il suo popolo, raffigurato come una vigna. Chiede nuova vita e promette di restare fedele al Signore.",
+      "summary_kind": "preview",
+      "introduction": "Dal Sal 79 (80)",
+      "closing": "",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-12",
+      "liturgical_text_reference": "Sal 79 (80)",
       "preview_version": 1
     },
     {
@@ -19,10 +40,15 @@
       "label": "Vangelo",
       "reference": "Mt 17,10-13",
       "testament": "Nuovo Testamento",
-      "text": "",
+      "text": "Mentre scendevano dal monte, i discepoli domandarono a Gesù: «Perché dunque gli scribi dicono che prima deve venire Elìa?».\nEd egli rispose: «Sì, verrà Elìa e ristabilirà ogni cosa. Ma io vi dico: Elìa è già venuto e non l'hanno riconosciuto; anzi, hanno fatto di lui quello che hanno voluto. Così anche il Figlio dell'uomo dovrà soffrire per opera loro».\nAllora i discepoli compresero che egli parlava loro di Giovanni il Battista.",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261212",
       "summary": "I discepoli chiedono a Gesù perché Elia debba venire prima del Messia. Gesù spiega che è già venuto senza essere riconosciuto, e i discepoli comprendono che si riferisce a Giovanni Battista.",
       "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Matteo",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-12",
+      "liturgical_text_reference": "Mt 17,10-13",
       "preview_version": 1
     }
   ],
@@ -40,5 +66,5 @@
   },
   "updated_at": "2026-12-10T03:59:21.355240+01:00",
   "stale": false,
-  "reader_version": 2
+  "reader_version": 3
 }

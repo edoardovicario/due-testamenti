@@ -8,10 +8,31 @@
       "label": "Prima Lettura",
       "reference": "Is 11,1-10",
       "testament": "Antico Testamento",
-      "text": "",
+      "text": "In quel giorno,\nun germoglio spunterà dal tronco di Iesse,\nun virgulto germoglierà dalle sue radici.\nSu di lui si poserà lo spirito del Signore,\nspirito di sapienza e d'intelligenza,\nspirito di consiglio e di fortezza,\nspirito di conoscenza e di timore del Signore.\nSi compiacerà del timore del Signore.\nNon giudicherà secondo le apparenze\ne non prenderà decisioni per sentito dire;\nma giudicherà con giustizia i miseri\ne prenderà decisioni eque per gli umili della terra.\nPercuoterà il violento con la verga della sua bocca,\ncon il soffio delle sue labbra ucciderà l'empio.\nLa giustizia sarà fascia dei suoi lombi\ne la fedeltà cintura dei suoi fianchi.\nIl lupo dimorerà insieme con l'agnello;\nil leopardo si sdraierà accanto al capretto;\nil vitello e il leoncello pascoleranno insieme\ne un piccolo fanciullo li guiderà.\nLa mucca e l'orsa pascoleranno insieme;\ni loro piccoli si sdraieranno insieme.\nIl leone si ciberà di paglia, come il bue.\nIl lattante si trastullerà sulla buca della vipera;\nil bambino metterà la mano nel covo del serpente velenoso.\nNon agiranno più iniquamente né saccheggeranno\nin tutto il mio santo monte,\nperché la conoscenza del Signore riempirà la terra\ncome le acque ricoprono il mare.\nIn quel giorno avverrà\nche la radice di Iesse sarà un vessillo per i popoli.\nLe nazioni la cercheranno con ansia.\nLa sua dimora sarà gloriosa.",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261201",
       "summary": "Isaia annuncia un germoglio della stirpe di Iesse: un sovrano guidato dallo Spirito porterà giustizia e una pace così profonda da riconciliare perfino gli animali.",
       "summary_kind": "preview",
+      "introduction": "Dal libro del profeta Isaìa",
+      "closing": "Parola di Dio.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-01",
+      "liturgical_text_reference": "Is 11,1-10",
+      "preview_version": 1
+    },
+    {
+      "kind": "salmo responsoriale",
+      "label": "Salmo Responsoriale",
+      "reference": "Sal 71 (72)",
+      "testament": "Antico Testamento",
+      "text": "R.\nNei suoi giorni fioriranno giustizia e pace.\nOppure:\nR.\nVieni, Signore, re di giustizia e di pace.\nO Dio, affida al re il tuo diritto,\nal figlio di re la tua giustizia;\negli giudichi il tuo popolo secondo giustizia\ne i tuoi poveri secondo il diritto.\nR.\nNei suoi giorni fiorisca il giusto\ne abbondi la pace,\nfinché non si spenga la luna.\nE dòmini da mare a mare,\ndal fiume sino ai confini della terra.\nR.\nPerché egli libererà il misero che invoca\ne il povero che non trova aiuto.\nAbbia pietà del debole e del misero\ne salvi la vita dei miseri.\nR.\nIl suo nome duri in eterno,\ndavanti al sole germogli il suo nome.\nIn lui siano benedette tutte le stirpi della terra\ne tutte le genti lo dicano beato.\nR.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261201",
+      "summary": "R. nei suoi giorni fioriranno giustizia e pace, finché non si spenga la luna.",
+      "summary_kind": "preview",
+      "introduction": "Dal Sal 71 (72)",
+      "closing": "",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-01",
+      "liturgical_text_reference": "Sal 71 (72)",
       "preview_version": 1
     },
     {
@@ -19,10 +40,15 @@
       "label": "Vangelo",
       "reference": "Lc 10,21-24",
       "testament": "Nuovo Testamento",
-      "text": "",
+      "text": "In quella stessa ora Gesù esultò di gioia nello Spirito Santo e disse: «Ti rendo lode, o Padre, Signore del cielo e della terra, perché hai nascosto queste cose ai sapienti e ai dotti e le hai rivelate ai piccoli. Sì, o Padre, perché così hai deciso nella tua benevolenza. Tutto è stato dato a me dal Padre mio e nessuno sa chi è il Figlio se non il Padre, né chi è il Padre se non il Figlio e colui al quale il Figlio vorrà rivelarlo».\nE, rivolto ai discepoli, in disparte, disse: «Beati gli occhi che vedono ciò che voi vedete. Io vi dico che molti profeti e re hanno voluto vedere ciò che voi guardate, ma non lo videro, e ascoltare ciò che voi ascoltate, ma non lo ascoltarono».",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261201",
       "summary": "Gesù ringrazia il Padre perché rivela i misteri del Regno ai piccoli. Poi dice ai discepoli che i loro occhi vedono ciò che molti avevano atteso.",
       "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Luca",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-01",
+      "liturgical_text_reference": "Lc 10,21-24",
       "preview_version": 1
     }
   ],
@@ -40,5 +66,5 @@
   },
   "updated_at": "2026-11-29T08:25:08.234953+01:00",
   "stale": false,
-  "reader_version": 2
+  "reader_version": 3
 }

@@ -7,10 +7,31 @@
       "label": "Prima Lettura",
       "reference": "Rm 10,9-18",
       "testament": "Nuovo Testamento",
-      "text": "",
+      "text": "Fratello, se con la tua bocca proclamerai: «Gesù è il Signore!», e con il tuo cuore crederai che Dio lo ha risuscitato dai morti, sarai salvo. Con il cuore infatti si crede per ottenere la giustizia, e con la bocca si fa la professione di fede per avere la salvezza.\nDice infatti la Scrittura: «Chiunque crede in lui non sarà deluso». Poiché non c’è distinzione fra Giudeo e Greco, dato che lui stesso è il Signore di tutti, ricco verso tutti quelli che lo invocano. Infatti: «Chiunque invocherà il nome del Signore sarà salvato».\nOra, come invocheranno colui nel quale non hanno creduto? Come crederanno in colui del quale non hanno sentito parlare? Come ne sentiranno parlare senza qualcuno che lo annunci? E come lo annunceranno, se non sono stati inviati? Come sta scritto: «Quanto sono belli i piedi di coloro che recano un lieto annuncio di bene!».\nMa non tutti hanno obbedito al Vangelo. Lo dice Isaìa: «Signore, chi ha creduto dopo averci ascoltato?». Dunque, la fede viene dall’ascolto e l’ascolto riguarda la parola di Cristo. Ora io dico: forse non hanno udito? Tutt’altro:\n«Per tutta la terra è corsa la loro voce,\ne fino agli estremi confini del mondo le loro parole».",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261130",
       "summary": "Paolo spiega che la fede nasce dall’ascolto della parola di Cristo e che qualcuno deve annunciarla perché possa raggiungere ogni persona.",
       "summary_kind": "preview",
+      "introduction": "Dalla lettera di san Paolo apostolo ai Romani",
+      "closing": "Parola di Dio.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-11-30",
+      "liturgical_text_reference": "Rm 10,9-18",
+      "preview_version": 1
+    },
+    {
+      "kind": "salmo responsoriale",
+      "label": "Salmo Responsoriale",
+      "reference": "Sal 18 (19)",
+      "testament": "Antico Testamento",
+      "text": "R.\nPer tutta la terra si diffonde il loro annuncio.\nI cieli narrano la gloria di Dio,\nl’opera delle sue mani annuncia il firmamento.\nIl giorno al giorno ne affida il racconto\ne la notte alla notte ne trasmette notizia.\nR.\nSenza linguaggio, senza parole,\nsenza che si oda la loro voce,\nper tutta la terra si diffonde il loro annuncio\ne ai confini del mondo il loro messaggio.\nR.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261130",
+      "summary": "",
+      "summary_kind": "unavailable",
+      "introduction": "Dal Sal 18 (19)",
+      "closing": "",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-11-30",
+      "liturgical_text_reference": "Sal 18 (19)",
       "preview_version": 1
     },
     {
@@ -18,10 +39,15 @@
       "label": "Vangelo",
       "reference": "Mt 4,18-22",
       "testament": "Nuovo Testamento",
-      "text": "",
+      "text": "In quel tempo, mentre camminava lungo il mare di Galilea, Gesù vide due fratelli, Simone, chiamato Pietro, e Andrea suo fratello, che gettavano le reti in mare; erano infatti pescatori. E disse loro: «Venite dietro a me, vi farò pescatori di uomini». Ed essi subito lasciarono le reti e lo seguirono.\nAndando oltre, vide altri due fratelli, Giacomo, figlio di Zebedèo, e Giovanni suo fratello, che nella barca, insieme a Zebedèo loro padre, riparavano le loro reti, e li chiamò. Ed essi subito lasciarono la barca e il loro padre e lo seguirono.",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261130",
       "summary": "Gesù incontra alcuni pescatori sulle rive del lago e li chiama a seguirlo. Pietro, Andrea, Giacomo e Giovanni lasciano subito le reti.",
       "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Matteo",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-11-30",
+      "liturgical_text_reference": "Mt 4,18-22",
       "preview_version": 1
     }
   ],
@@ -39,6 +65,6 @@
   },
   "updated_at": "2026-11-28T08:46:20.366537+01:00",
   "stale": false,
-  "reader_version": 2,
+  "reader_version": 3,
   "liturgical_color": "rosso"
 }

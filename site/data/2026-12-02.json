@@ -8,10 +8,15 @@
       "label": "Prima Lettura",
       "reference": "Is 25,6-10a",
       "testament": "Antico Testamento",
-      "text": "",
+      "text": "In quel giorno,\npreparerà il Signore degli eserciti\nper tutti i popoli, su questo monte,\nun banchetto di grasse vivande,\nun banchetto di vini eccellenti,\ndi cibi succulenti, di vini raffinati.\nEgli strapperà su questo monte\nil velo che copriva la faccia di tutti i popoli\ne la coltre distesa su tutte le nazioni.\nEliminerà la morte per sempre.\nIl Signore Dio asciugherà le lacrime su ogni volto,\nl'ignominia del suo popolo\nfarà scomparire da tutta la terra,\npoiché il Signore ha parlato.\nE si dirà in quel giorno: «Ecco il nostro Dio;\nin lui abbiamo sperato perché ci salvasse.\nQuesti è il Signore in cui abbiamo sperato;\nrallegriamoci, esultiamo per la sua salvezza,\npoiché la mano del Signore si poserà su questo monte».",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261202",
       "summary": "Isaia descrive un banchetto preparato da Dio per tutti i popoli: il velo del dolore sarà tolto e perfino la morte verrà sconfitta.",
       "summary_kind": "preview",
+      "introduction": "Dal libro del profeta Isaìa",
+      "closing": "Parola di Dio.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-02",
+      "liturgical_text_reference": "Is 25,6-10a",
       "preview_version": 1
     },
     {
@@ -19,10 +24,15 @@
       "label": "Salmo Responsoriale",
       "reference": "Sal 22 (23)",
       "testament": "Antico Testamento",
-      "text": "",
+      "text": "R.\nAbiterò nella casa del Signore\ntutti i giorni della mia vita.\nIl Signore è il mio pastore:\nnon manco di nulla.\nSu pascoli erbosi mi fa riposare,\nad acque tranquille mi conduce.\nRinfranca l'anima mia.\nR.\nMi guida per il giusto cammino\na motivo del suo nome.\nAnche se vado per una valle oscura,\nnon temo alcun male, perché tu sei con me.\nIl tuo bastone e il tuo vincastro\nmi danno sicurezza.\nR.\nDavanti a me tu prepari una mensa\nsotto gli occhi dei miei nemici.\nUngi di olio il mio capo;\nil mio calice trabocca.\nR.\nSì, bontà e fedeltà mi saranno compagne\ntutti i giorni della mia vita,\nabiterò ancora nella casa del Signore\nper lunghi giorni.\nR.",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261202",
       "summary": "Il salmista si affida a Dio come una pecora al proprio pastore: anche nella valle oscura trova guida, ristoro e protezione.",
       "summary_kind": "preview",
+      "introduction": "Dal Sal 22 (23)",
+      "closing": "",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-02",
+      "liturgical_text_reference": "Sal 22 (23)",
       "preview_version": 1
     },
     {
@@ -30,10 +40,15 @@
       "label": "Vangelo",
       "reference": "Mt 15,29-37",
       "testament": "Nuovo Testamento",
-      "text": "",
+      "text": "In quel tempo, Gesù giunse presso il mare di Galilea e, salito sul monte, lì si fermò. Attorno a lui si radunò molta folla, recando con sé zoppi, storpi, ciechi, sordi e molti altri malati; li deposero ai suoi piedi, ed egli li guarì, tanto che la folla era piena di stupore nel vedere i muti che parlavano, gli storpi guariti, gli zoppi che camminavano e i ciechi che vedevano. E lodava il Dio d’Israele.\nAllora Gesù chiamò a sé i suoi discepoli e disse: «Sento compassione per la folla. Ormai da tre giorni stanno con me e non hanno da mangiare. Non voglio rimandarli digiuni, perché non vengano meno lungo il cammino». E i discepoli gli dissero: «Come possiamo trovare in un deserto tanti pani da sfamare una folla così grande?».\nGesù domandò loro: «Quanti pani avete?». Dissero: «Sette, e pochi pesciolini». Dopo aver ordinato alla folla di sedersi per terra, prese i sette pani e i pesci, rese grazie, li spezzò e li dava ai discepoli, e i discepoli alla folla.\nTutti mangiarono a sazietà. Portarono via i pezzi avanzati: sette sporte piene.",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261202",
       "summary": "Gesù guarisce molte persone sulla montagna e prova compassione per la folla affamata. Con pochi pani e pesci dà da mangiare a tutti.",
       "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Matteo",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-02",
+      "liturgical_text_reference": "Mt 15,29-37",
       "preview_version": 1
     }
   ],
@@ -51,5 +66,5 @@
   },
   "updated_at": "2026-11-30T09:18:21.640365+01:00",
   "stale": false,
-  "reader_version": 2
+  "reader_version": 3
 }

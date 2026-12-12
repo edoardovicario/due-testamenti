@@ -8,10 +8,31 @@
       "label": "Prima Lettura",
       "reference": "Is 30,19-21.23-26",
       "testament": "Antico Testamento",
-      "text": "",
+      "text": "Popolo di Sion, che abiti a Gerusalemme,\ntu non dovrai più piangere.\nA un tuo grido di supplica [il Signore] ti farà grazia;\nappena udrà, ti darà risposta.\nAnche se il Signore ti darà il pane dell'afflizione\ne l'acqua della tribolazione,\nnon si terrà più nascosto il tuo maestro;\ni tuoi occhi vedranno il tuo maestro,\ni tuoi orecchi sentiranno questa parola dietro di te:\n«Questa è la strada, percorretela»,\ncaso mai andiate a destra o a sinistra.\nAllora egli concederà la pioggia per il seme\nche avrai seminato nel terreno,\ne anche il pane, prodotto della terra, sarà abbondante e sostanzioso;\nin quel giorno il tuo bestiame pascolerà su un vasto prato.\nI buoi e gli asini che lavorano la terra\nmangeranno biada saporita,\nventilata con la pala e con il vaglio.\nSu ogni monte e su ogni colle elevato\nscorreranno canali e torrenti d'acqua\nnel giorno della grande strage,\nquando cadranno le torri.\nLa luce della luna sarà come la luce del sole\ne la luce del sole sarà sette volte di più,\ncome la luce di sette giorni,\nquando il Signore curerà la piaga del suo popolo\ne guarirà le lividure prodotte dalle sue percosse.",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261205",
       "summary": "Isaia promette al popolo di Gerusalemme che Dio ascolterà il suo grido e gli indicherà la strada da seguire. La terra tornerà fertile e il Signore guarirà le ferite del suo popolo.",
       "summary_kind": "preview",
+      "introduction": "Dal libro del profeta Isaìa",
+      "closing": "Parola di Dio.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-05",
+      "liturgical_text_reference": "Is 30,19-21.23-26",
+      "preview_version": 1
+    },
+    {
+      "kind": "salmo responsoriale",
+      "label": "Salmo Responsoriale",
+      "reference": "Sal 146 (147)",
+      "testament": "Antico Testamento",
+      "text": "R.\nBeati coloro che aspettano il Signore.\nÈ bello cantare inni al nostro Dio,\nè dolce innalzare la lode.\nIl Signore ricostruisce Gerusalemme,\nraduna i dispersi d'Israele.\nR.\nRisana i cuori affranti\ne fascia le loro ferite.\nEgli conta il numero delle stelle\ne chiama ciascuna per nome.\nR.\nGrande è il Signore nostro,\ngrande nella sua potenza;\nla sua sapienza non si può calcolare.\nIl Signore sostiene i poveri,\nma abbassa fino a terra i malvagi.\nR.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261205",
+      "summary": "",
+      "summary_kind": "unavailable",
+      "introduction": "Dal Sal 146 (147)",
+      "closing": "",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-05",
+      "liturgical_text_reference": "Sal 146 (147)",
       "preview_version": 1
     },
     {
@@ -19,10 +40,15 @@
       "label": "Vangelo",
       "reference": "Mt 9,35-38-10,1.6-8",
       "testament": "Nuovo Testamento",
-      "text": "",
+      "text": "In quel tempo, Gesù percorreva tutte le città e i villaggi, insegnando nelle loro sinagoghe, annunciando il vangelo del Regno e guarendo ogni malattia e ogni infermità.\nVedendo le folle, ne sentì compassione, perché erano stanche e sfinite come pecore che non hanno pastore. Allora disse ai suoi discepoli: «La messe è abbondante, ma sono pochi gli operai! Pregate dunque il signore della messe, perché mandi operai nella sua messe!».\nChiamati a sé i suoi dodici discepoli, diede loro potere sugli spiriti impuri per scacciarli e guarire ogni malattia e ogni infermità.\nE li inviò ordinando loro: «Rivolgetevi alle pecore perdute della casa d'Israele. Strada facendo, predicate, dicendo che il regno dei cieli è vicino. Guarite gli infermi, risuscitate i morti, purificate i lebbrosi, scacciate i demòni. Gratuitamente avete ricevuto, gratuitamente date».",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261205",
       "summary": "Gesù vede le folle smarrite e prova compassione per loro. Invita a pregare perché arrivino nuovi operai e manda i discepoli ad annunciare il Regno e a curare i malati.",
       "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Matteo",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-05",
+      "liturgical_text_reference": "Mt 9,35-38-10,1.6-8",
       "preview_version": 1
     }
   ],
@@ -35,5 +61,5 @@
   },
   "updated_at": "2026-12-07T09:04:35.121089+01:00",
   "stale": false,
-  "reader_version": 2
+  "reader_version": 3
 }

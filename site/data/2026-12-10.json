@@ -8,10 +8,31 @@
       "label": "Prima Lettura",
       "reference": "Is 41,13-20",
       "testament": "Antico Testamento",
-      "text": "",
+      "text": "Io sono il Signore, tuo Dio,\nche ti tengo per la destra\ne ti dico: «Non temere, io ti vengo in aiuto».\nNon temere, vermiciattolo di Giacobbe,\nlarva d'Israele;\nio vengo in tuo aiuto - oràcolo del Signore -,\ntuo redentore è il Santo d'Israele.\nEcco, ti rendo come una trebbia acuminata, nuova,\nmunita di molte punte;\ntu trebbierai i monti e li stritolerai,\nridurrai i colli in pula.\nLi vaglierai e il vento li porterà via,\nil turbine li disperderà.\nTu, invece, gioirai nel Signore,\nti vanterai del Santo d'Israele.\nI miseri e i poveri cercano acqua ma non c'è;\nla loro lingua è riarsa per la sete.\nIo, il Signore, risponderò loro,\nio, Dio d'Israele, non li abbandonerò.\nFarò scaturire fiumi su brulle colline,\nfontane in mezzo alle valli;\ncambierò il deserto in un lago d'acqua,\nla terra arida in zona di sorgenti.\nNel deserto pianterò cedri,\nacacie, mirti e ulivi;\nnella steppa porrò cipressi,\nolmi e abeti;\nperché vedano e sappiano,\nconsiderino e comprendano a un tempo\nche questo ha fatto la mano del Signore,\nlo ha creato il Santo d'Israele.",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261210",
       "summary": "Dio rassicura Israele, piccolo e impaurito, promettendo di sostenerlo. Trasformerà il deserto in una terra ricca d’acqua e di alberi, affinché tutti riconoscano la sua opera.",
       "summary_kind": "preview",
+      "introduction": "Dal libro del profeta Isaìa",
+      "closing": "Parola di Dio.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-10",
+      "liturgical_text_reference": "Is 41,13-20",
+      "preview_version": 1
+    },
+    {
+      "kind": "salmo responsoriale",
+      "label": "Salmo Responsoriale",
+      "reference": "Sal 144 (145)",
+      "testament": "Antico Testamento",
+      "text": "R.\nIl Signore è misericordioso e grande nell'amore.\nO Dio, mio re, voglio esaltarti\ne benedire il tuo nome in eterno e per sempre.\nBuono è il Signore verso tutti,\nla sua tenerezza si espande su tutte le creature.\nR.\nTi lodino, Signore, tutte le tue opere\ne ti benedicano i tuoi fedeli.\nDicano la gloria del tuo regno\ne parlino della tua potenza.\nR.\nFacciano conoscere agli uomini le tue imprese\ne la splendida gloria del tuo regno.\nIl tuo regno è un regno eterno,\nil tuo dominio si estende per tutte le generazioni.\nR.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261210",
+      "summary": "",
+      "summary_kind": "unavailable",
+      "introduction": "Dal Sal 144 (145)",
+      "closing": "",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-10",
+      "liturgical_text_reference": "Sal 144 (145)",
       "preview_version": 1
     },
     {
@@ -19,10 +40,15 @@
       "label": "Vangelo",
       "reference": "Mt 11,11-15",
       "testament": "Nuovo Testamento",
-      "text": "",
+      "text": "In quel tempo, Gesù disse alle folle:\n«In verità io vi dico: fra i nati da donna non è sorto alcuno più grande di Giovanni il Battista; ma il più piccolo nel regno dei cieli è più grande di lui.\nDai giorni di Giovanni il Battista fino ad ora, il regno dei cieli subisce violenza e i violenti se ne impadroniscono.\nTutti i Profeti e la Legge infatti hanno profetato fino a Giovanni. E, se volete comprendere, è lui quell'Elìa che deve venire. Chi ha orecchi, ascolti!».",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261210",
       "summary": "Gesù riconosce la grandezza di Giovanni Battista, ma spiega che anche il più piccolo nel Regno dei cieli è più grande di lui. Presenta Giovanni come l’Elia atteso.",
       "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Matteo",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-10",
+      "liturgical_text_reference": "Mt 11,11-15",
       "preview_version": 1
     }
   ],
@@ -40,5 +66,5 @@
   },
   "updated_at": "2026-12-08T02:58:33.179222+01:00",
   "stale": false,
-  "reader_version": 2
+  "reader_version": 3
 }

@@ -7,10 +7,31 @@
       "label": "Prima Lettura",
       "reference": "Ap 5,1-10",
       "testament": "Nuovo Testamento",
-      "text": "",
+      "text": "Io, Giovanni, vidi nella mano destra di Colui che sedeva sul trono, un libro scritto sul lato interno e su quello esterno, sigillato con sette sigilli.\nVidi un angelo forte che proclamava a gran voce: «Chi è degno di aprire il libro e scioglierne i sigilli?». Ma nessuno né in cielo, né in terra, né sotto terra, era in grado di aprire il libro e di guardarlo. Io piangevo molto, perché non fu trovato nessuno degno di aprire il libro e di guardarlo. Uno degli anziani mi disse: «Non piangere; ha vinto il leone della tribù di Giuda, il Germoglio di Davide, e aprirà il libro e i suoi sette sigilli».\nPoi vidi, in mezzo al trono, circondato dai quattro esseri viventi e dagli anziani, un Agnello, in piedi, come immolato; aveva sette corna e sette occhi, i quali sono i sette spiriti di Dio mandati su tutta la terra.\nGiunse e prese il libro dalla destra di Colui che sedeva sul trono. E quando l’ebbe preso, i quattro esseri viventi e i ventiquattro anziani si prostrarono davanti all’Agnello, avendo ciascuno una cetra e coppe d’oro colme di profumi, che sono le preghiere dei santi, e cantavano un canto nuovo:\n«Tu sei degno di prendere il libro\ne di aprirne i sigilli,\nperché sei stato immolato\ne hai riscattato per Dio, con il tuo sangue,\nuomini di ogni tribù, lingua, popolo e nazione,\ne hai fatto di loro, per il nostro Dio,\nun regno e sacerdoti,\ne regneranno sopra la terra».",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261119",
       "summary": "Giovanni vede un libro sigillato che nessuno riesce ad aprire. Solo l’Agnello può farlo e attorno a lui esplode un canto di lode.",
       "summary_kind": "preview",
+      "introduction": "Dal libro dell’Apocalisse di san Giovanni apostolo",
+      "closing": "Parola di Dio.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-11-19",
+      "liturgical_text_reference": "Ap 5,1-10",
+      "preview_version": 1
+    },
+    {
+      "kind": "salmo responsoriale",
+      "label": "Salmo Responsoriale",
+      "reference": "Sal 149",
+      "testament": "Antico Testamento",
+      "text": "R.\nHai fatto di noi, per il nostro Dio, un regno e sacerdoti.\nCantate al Signore un canto nuovo;\nla sua lode nell’assemblea dei fedeli.\nGioisca Israele nel suo creatore,\nesultino nel loro re i figli di Sion.\nR.\nLodino il suo nome con danze,\ncon tamburelli e cetre gli cantino inni.\nIl Signore ama il suo popolo,\nincorona i poveri di vittoria.\nR.\nEsultino i fedeli nella gloria,\nfacciano festa sui loro giacigli.\nLe lodi di Dio sulla loro bocca:\nquesto è un onore per tutti i suoi fedeli.\nR.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261119",
+      "summary": "",
+      "summary_kind": "unavailable",
+      "introduction": "Dal Sal 149",
+      "closing": "",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-11-19",
+      "liturgical_text_reference": "Sal 149",
       "preview_version": 1
     },
     {
@@ -18,10 +39,15 @@
       "label": "Vangelo",
       "reference": "Lc 19,41-44",
       "testament": "Nuovo Testamento",
-      "text": "",
+      "text": "In quel tempo, Gesù, quando fu vicino a Gerusalemme, alla vista della città pianse su di essa dicendo:\n«Se avessi compreso anche tu, in questo giorno, quello che porta alla pace! Ma ora è stato nascosto ai tuoi occhi.\nPer te verranno giorni in cui i tuoi nemici ti circonderanno di trincee, ti assedieranno e ti stringeranno da ogni parte; distruggeranno te e i tuoi figli dentro di te e non lasceranno in te pietra su pietra, perché non hai riconosciuto il tempo in cui sei stata visitata».",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261119",
       "summary": "Avvicinandosi a Gerusalemme, Gesù piange sulla città: vorrebbe che riconoscesse la strada della pace, ma ne annuncia la rovina.",
       "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Luca",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-11-19",
+      "liturgical_text_reference": "Lc 19,41-44",
       "preview_version": 1
     }
   ],
@@ -38,5 +64,6 @@
   },
   "updated_at": "2026-11-21T23:03:12.441987+01:00",
   "stale": false,
-  "reader_version": 2
+  "reader_version": 3,
+  "liturgical_color": "verde"
 }

@@ -7,10 +7,15 @@
       "label": "Prima Lettura",
       "reference": "Zc 2,14-17",
       "testament": "Antico Testamento",
-      "text": "",
+      "text": "Rallégrati, esulta, figlia di Sion,\nperché, ecco, io vengo ad abitare in mezzo a te.\nOracolo del Signore.\nNazioni numerose aderiranno in quel giorno al Signore\ne diverranno suo popolo,\ned egli dimorerà in mezzo a te\ne tu saprai che il Signore degli eserciti\nmi ha inviato a te.\nIl Signore si terrà Giuda\ncome eredità nella terra santa\ned eleggerà di nuovo Gerusalemme.\nTaccia ogni mortale davanti al Signore,\npoiché egli si è destato dalla sua santa dimora.",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261121",
       "summary": "Il profeta invita Gerusalemme a gioire: Dio promette di abitare in mezzo al suo popolo e di accogliere anche genti lontane.",
       "summary_kind": "preview",
+      "introduction": "Dal libro del profeta Zaccarìa",
+      "closing": "Parola di Dio.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-11-21",
+      "liturgical_text_reference": "Zc 2,14-17",
       "preview_version": 1
     },
     {
@@ -18,10 +23,15 @@
       "label": "Salmo Responsoriale",
       "reference": "Lc 1,46-55",
       "testament": "Nuovo Testamento",
-      "text": "",
+      "text": "R.\nIl Signore si è ricordato della sua misericordia.\nOppure:\nR.\nGrandi cose ha fatto per me l'Onnipotente.\nL’anima mia magnifica il Signore\ne il mio spirito esulta in Dio, mio salvatore.\nR.\nPerché ha guardato l’umiltà della sua serva.\nD’ora in poi tutte le generazioni mi chiameranno beata.\nGrandi cose ha fatto per me l’Onnipotente\ne Santo è il suo nome.\nR.\nDi generazione in generazione la sua misericordia\nper quelli che lo temono.\nHa spiegato la potenza del suo braccio,\nha disperso i superbi nei pensieri del loro cuore.\nR.\nHa rovesciato i potenti dai troni,\nha innalzato gli umili;\nha ricolmato di beni gli affamati,\nha rimandato i ricchi a mani vuote.\nR.\nHa soccorso Israele, suo servo,\nricordandosi della sua misericordia,\ncome aveva detto ai nostri padri,\nper Abramo e la sua discendenza, per sempre.\nR.",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261121",
       "summary": "Maria innalza il suo canto di gioia: ringrazia Dio perché guarda agli umili, rovescia i potenti e non dimentica le promesse fatte a Israele.",
       "summary_kind": "preview",
+      "introduction": "Da Lc 1,46-55",
+      "closing": "",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-11-21",
+      "liturgical_text_reference": "Lc 1,46-55",
       "preview_version": 1
     },
     {
@@ -29,10 +39,15 @@
       "label": "Vangelo",
       "reference": "Mt 12,46-50",
       "testament": "Nuovo Testamento",
-      "text": "",
+      "text": "In quel tempo, mentre Gesù parlava ancora alla folla, ecco, sua madre e i suoi fratelli stavano fuori e cercavano di parlargli.\nQualcuno gli disse: «Ecco, tua madre e i tuoi fratelli stanno fuori e cercano di parlarti».\nEd egli, rispondendo a chi gli parlava, disse: «Chi è mia madre e chi sono i miei fratelli?». Poi, tendendo la mano verso i suoi discepoli, disse: «Ecco mia madre e i miei fratelli! Perché chiunque fa la volontà del Padre mio che è nei cieli, egli è per me fratello, sorella e madre».",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261121",
       "summary": "Mentre sua madre e i suoi fratelli lo cercano, Gesù indica i discepoli e spiega che la sua famiglia è fatta di chi compie la volontà del Padre.",
       "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Matteo",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-11-21",
+      "liturgical_text_reference": "Mt 12,46-50",
       "preview_version": 1
     }
   ],
@@ -49,5 +64,6 @@
   },
   "updated_at": "2026-11-21T23:02:59.577313+01:00",
   "stale": false,
-  "reader_version": 2
+  "reader_version": 3,
+  "liturgical_color": "bianco"
 }

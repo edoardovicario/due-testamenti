@@ -8,10 +8,31 @@
       "label": "Prima Lettura",
       "reference": "Is 26,1-6",
       "testament": "Antico Testamento",
-      "text": "",
+      "text": "In quel giorno si canterà questo canto nella terra di Giuda:\n«Abbiamo una città forte;\nmura e bastioni egli ha posto a salvezza.\nAprite le porte:\nentri una nazione giusta,\nche si mantiene fedele.\nLa sua volontà è salda;\ntu le assicurerai la pace,\npace perché in te confida.\nConfidate nel Signore sempre,\nperché il Signore è una roccia eterna,\nperché egli ha abbattuto\ncoloro che abitavano in alto,\nha rovesciato la città eccelsa,\nl'ha rovesciata fino a terra,\nl'ha rasa al suolo.\nI piedi la calpestano:\nsono i piedi degli oppressi,\ni passi dei poveri».",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261203",
       "summary": "Il profeta immagina una città forte le cui porte si aprono ai giusti: chi confida nel Signore trova una pace stabile.",
       "summary_kind": "preview",
+      "introduction": "Dal libro del profeta Isaìa",
+      "closing": "Parola di Dio.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-03",
+      "liturgical_text_reference": "Is 26,1-6",
+      "preview_version": 1
+    },
+    {
+      "kind": "salmo responsoriale",
+      "label": "Salmo Responsoriale",
+      "reference": "Sal 117 (118)",
+      "testament": "Antico Testamento",
+      "text": "R.\nBenedetto colui che viene nel nome del Signore.\nRendete grazie al Signore perché è buono,\nperché il suo amore è per sempre.\nÈ meglio rifugiarsi nel Signore\nche confidare nell'uomo.\nÈ meglio rifugiarsi nel Signore\nche confidare nei potenti.\nR.\nApritemi le porte della giustizia:\nvi entrerò per ringraziare il Signore.\nÈ questa la porta del Signore:\nper essa entrano i giusti.\nTi rendo grazie, perché mi hai risposto,\nperché sei stato la mia salvezza.\nR.\nTi preghiamo, Signore: dona la salvezza!\nTi preghiamo, Signore: dona la vittoria!\nBenedetto colui che viene nel nome del Signore.\nVi benediciamo dalla casa del Signore.\nIl Signore è Dio, egli ci illumina.\nR.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261203",
+      "summary": "R. benedetto colui che viene nel nome del signore.",
+      "summary_kind": "preview",
+      "introduction": "Dal Sal 117 (118)",
+      "closing": "",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-03",
+      "liturgical_text_reference": "Sal 117 (118)",
       "preview_version": 1
     },
     {
@@ -19,10 +40,15 @@
       "label": "Vangelo",
       "reference": "Mt 7,21.24-27",
       "testament": "Nuovo Testamento",
-      "text": "",
+      "text": "In quel tempo, Gesù disse ai suoi discepoli:\n«Non chiunque mi dice: \"Signore, Signore\", entrerà nel regno dei cieli, ma colui che fa la volontà del Padre mio che è nei cieli.\nPerciò chiunque ascolta queste mie parole e le mette in pratica, sarà simile a un uomo saggio, che ha costruito la sua casa sulla roccia. Cadde la pioggia, strariparono i fiumi, soffiarono i venti e si abbatterono su quella casa, ma essa non cadde, perché era fondata sulla roccia.\nChiunque ascolta queste mie parole e non le mette in pratica, sarà simile a un uomo stolto, che ha costruito la sua casa sulla sabbia. Cadde la pioggia, strariparono i fiumi, soffiarono i venti e si abbatterono su quella casa, ed essa cadde e la sua rovina fu grande».",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261203",
       "summary": "Gesù paragona chi ascolta e mette in pratica le sue parole a un uomo che costruisce la casa sulla roccia: la tempesta non riesce ad abbatterla.",
       "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Matteo",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-03",
+      "liturgical_text_reference": "Mt 7,21.24-27",
       "preview_version": 1
     }
   ],
@@ -40,5 +66,5 @@
   },
   "updated_at": "2026-12-01T02:59:54.057024+01:00",
   "stale": false,
-  "reader_version": 2
+  "reader_version": 3
 }

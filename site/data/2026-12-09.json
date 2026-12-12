@@ -8,10 +8,31 @@
       "label": "Prima Lettura",
       "reference": "Is 40,25-31",
       "testament": "Antico Testamento",
-      "text": "",
+      "text": "«A chi potreste paragonarmi,\nquasi che io gli sia pari?» dice il Santo.\nLevate in alto i vostri occhi e guardate:\nchi ha creato tali cose?\nEgli fa uscire in numero preciso il loro esercito\ne le chiama tutte per nome;\nper la sua onnipotenza e il vigore della sua forza\nnon ne manca alcuna.\nPerché dici, Giacobbe,\ne tu, Israele, ripeti:\n«La mia via è nascosta al Signore\ne il mio diritto è trascurato dal mio Dio»?\nNon lo sai forse?\nNon l'hai udito?\nDio eterno è il Signore,\nche ha creato i confini della terra.\nEgli non si affatica né si stanca,\nla sua intelligenza è inscrutabile.\nEgli dà forza allo stanco\ne moltiplica il vigore allo spossato.\nAnche i giovani faticano e si stancano,\ngli adulti inciampano e cadono;\nma quanti sperano nel Signore riacquistano forza,\nmettono ali come aquile,\ncorrono senza affannarsi,\ncamminano senza stancarsi.",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261209",
       "summary": "Isaia ricorda che Dio ha creato e sostiene l’universo senza stancarsi. Chi spera in lui ritroverà la forza anche quando le proprie energie vengono meno.",
       "summary_kind": "preview",
+      "introduction": "Dal libro del profeta Isaìa",
+      "closing": "Parola di Dio.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-09",
+      "liturgical_text_reference": "Is 40,25-31",
+      "preview_version": 1
+    },
+    {
+      "kind": "salmo responsoriale",
+      "label": "Salmo Responsoriale",
+      "reference": "Sal 102 (103)",
+      "testament": "Antico Testamento",
+      "text": "R.\nBenedici il Signore, anima mia.\nBenedici il Signore, anima mia,\nquanto è in me benedica il suo santo nome.\nBenedici il Signore, anima mia,\nnon dimenticare tutti i suoi benefici.\nR.\nEgli perdona tutte le tue colpe,\nguarisce tutte le tue infermità,\nsalva dalla fossa la tua vita,\nti circonda di bontà e misericordia.\nR.\nMisericordioso e pietoso è il Signore,\nlento all'ira e grande nell'amore.\nNon ci tratta secondo i nostri peccati\ne non ci ripaga secondo le nostre colpe.\nR.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261209",
+      "summary": "",
+      "summary_kind": "unavailable",
+      "introduction": "Dal Sal 102 (103)",
+      "closing": "",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-09",
+      "liturgical_text_reference": "Sal 102 (103)",
       "preview_version": 1
     },
     {
@@ -19,10 +40,15 @@
       "label": "Vangelo",
       "reference": "Mt 11,28-30",
       "testament": "Nuovo Testamento",
-      "text": "",
+      "text": "In quel tempo, Gesù disse:\n«Venite a me, voi tutti che siete stanchi e oppressi, e io vi darò ristoro. Prendete il mio giogo sopra di voi e imparate da me, che sono mite e umile di cuore, e troverete ristoro per la vostra vita. Il mio giogo infatti è dolce e il mio peso leggero».",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261209",
       "summary": "Gesù invita chi è stanco e oppresso ad avvicinarsi a lui per trovare riposo. Chiede di imparare dalla sua mitezza e umiltà.",
       "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Matteo",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-09",
+      "liturgical_text_reference": "Mt 11,28-30",
       "preview_version": 1
     }
   ],
@@ -40,5 +66,5 @@
   },
   "updated_at": "2026-12-07T09:05:05.985381+01:00",
   "stale": false,
-  "reader_version": 2
+  "reader_version": 3
 }

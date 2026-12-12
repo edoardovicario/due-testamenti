@@ -8,10 +8,31 @@
       "label": "Prima Lettura",
       "reference": "Nm 24,2-7.15-17b",
       "testament": "Antico Testamento",
-      "text": "",
+      "text": "In quei giorni, Balaam alzò gli occhi e vide Israele accampato, tribù per tribù. Allora lo spirito di Dio fu sopra di lui. Egli pronunciò il suo poema e disse:\n«Oracolo di Balaam, figlio di Beor,\ne oracolo dell’uomo dall’occhio penetrante;\noracolo di chi ode le parole di Dio,\ndi chi vede la visione dell’Onnipotente,\ncade e gli è tolto il velo dagli occhi.\nCome sono belle le tue tende, Giacobbe,\nle tue dimore, Israele!\nSi estendono come vallate,\ncome giardini lungo un fiume,\ncome àloe, che il Signore ha piantato,\ncome cedri lungo le acque.\nFluiranno acque dalle sue secchie\ne il suo seme come acque copiose.\nIl suo re sarà più grande di Agag\ne il suo regno sarà esaltato».\nEgli pronunciò il suo poema e disse:\n«Oracolo di Balaam, figlio di Beor,\noracolo dell’uomo dall’occhio penetrante,\noracolo di chi ode le parole di Dio\ne conosce la scienza dell’Altissimo,\ndi chi vede la visione dell’Onnipotente,\ncade e gli è tolto il velo dagli occhi.\nIo lo vedo, ma non ora,\nio lo contemplo, ma non da vicino:\nuna stella spunta da Giacobbe\ne uno scettro sorge da Israele».",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261214",
       "summary": "Balaam contempla Israele e pronuncia una benedizione sul popolo. Nella sua profezia vede sorgere da Giacobbe una stella e uno scettro, segni di un futuro sovrano.",
       "summary_kind": "preview",
+      "introduction": "Dal libro dei Numeri",
+      "closing": "Parola di Dio.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-14",
+      "liturgical_text_reference": "Nm 24,2-7.15-17b",
+      "preview_version": 1
+    },
+    {
+      "kind": "salmo responsoriale",
+      "label": "Salmo Responsoriale",
+      "reference": "Sal 24 (25)",
+      "testament": "Antico Testamento",
+      "text": "R.\nFammi conoscere, Signore, le tue vie.\nOppure:\nR.\nSei tu, Signore, la via della vita.\nFammi conoscere, Signore, le tue vie,\ninsegnami i tuoi sentieri.\nGuidami nella tua fedeltà e istruiscimi,\nperché sei tu il Dio della mia salvezza.\nR.\nRicòrdati, Signore, della tua misericordia\ne del tuo amore, che è da sempre.\nRicòrdati di me nella tua misericordia,\nper la tua bontà, Signore.\nR.\nBuono e retto è il Signore,\nindica ai peccatori la via giusta;\nguida i poveri secondo giustizia,\ninsegna ai poveri la sua via.\nR.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261214",
+      "summary": "",
+      "summary_kind": "unavailable",
+      "introduction": "Dal Sal 24 (25)",
+      "closing": "",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-14",
+      "liturgical_text_reference": "Sal 24 (25)",
       "preview_version": 1
     },
     {
@@ -19,10 +40,15 @@
       "label": "Vangelo",
       "reference": "Mt 21,23-27",
       "testament": "Nuovo Testamento",
-      "text": "",
+      "text": "In quel tempo, Gesù entrò nel tempio e, mentre insegnava, gli si avvicinarono i capi dei sacerdoti e gli anziani del popolo e dissero: «Con quale autorità fai queste cose? E chi ti ha dato questa autorità?».\nGesù rispose loro: «Anch’io vi farò una sola domanda. Se mi rispondete, anch’io vi dirò con quale autorità faccio questo. Il battesimo di Giovanni da dove veniva? Dal cielo o dagli uomini?».\nEssi discutevano fra loro dicendo: «Se diciamo: “Dal cielo”, ci risponderà: “Perché allora non gli avete creduto?”. Se diciamo: “Dagli uomini”, abbiamo paura della folla, perché tutti considerano Giovanni un profeta».\nRispondendo a Gesù dissero: «Non lo sappiamo». Allora anch’egli disse loro: «Neanch’io vi dico con quale autorità faccio queste cose».",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261214",
       "summary": "I capi dei sacerdoti e gli anziani chiedono a Gesù con quale autorità agisca. Gesù li interroga a sua volta sull’origine del battesimo di Giovanni, ma essi evitano di rispondere.",
       "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Matteo",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-14",
+      "liturgical_text_reference": "Mt 21,23-27",
       "preview_version": 1
     }
   ],
@@ -39,5 +65,5 @@
   },
   "updated_at": "2026-12-12T10:32:17.433940+01:00",
   "stale": false,
-  "reader_version": 2
+  "reader_version": 3
 }

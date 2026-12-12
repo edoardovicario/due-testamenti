@@ -8,10 +8,31 @@
       "label": "Prima Lettura",
       "reference": "Is 29,17-24",
       "testament": "Antico Testamento",
-      "text": "",
+      "text": "Così dice il Signore Dio:\n«Certo, ancora un po'\ne il Libano si cambierà in un frutteto\ne il frutteto sarà considerato una selva.\nUdranno in quel giorno i sordi le parole del libro;\nliberati dall'oscurità e dalle tenebre,\ngli occhi dei ciechi vedranno.\nGli umili si rallegreranno di nuovo nel Signore,\ni più poveri gioiranno nel Santo d'Israele.\nPerché il tiranno non sarà più, sparirà l'arrogante,\nsaranno eliminati quanti tramano iniquità,\nquanti con la parola rendono colpevoli gli altri,\nquanti alla porta tendono tranelli al giudice\ne rovinano il giusto per un nulla.\nPertanto, dice alla casa di Giacobbe il Signore,\nche riscattò Abramo:\n\"D'ora in poi Giacobbe non dovrà più arrossire,\nil suo viso non impallidirà più,\npoiché vedendo i suoi figli l'opera delle mie mani tra loro,\nsantificheranno il mio nome,\nsantificheranno il Santo di Giacobbe\ne temeranno il Dio d'Israele.\nGli spiriti traviati apprenderanno la sapienza,\nquelli che mormorano impareranno la lezione\"».",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261204",
       "summary": "Isaia annuncia un tempo di rinnovamento in cui ciechi e sordi potranno vedere e ascoltare. I poveri gioiranno nel Signore e gli oppressori perderanno il loro potere.",
       "summary_kind": "preview",
+      "introduction": "Dal libro del profeta Isaìa",
+      "closing": "Parola di Dio.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-04",
+      "liturgical_text_reference": "Is 29,17-24",
+      "preview_version": 1
+    },
+    {
+      "kind": "salmo responsoriale",
+      "label": "Salmo Responsoriale",
+      "reference": "Sal 26 (27)",
+      "testament": "Antico Testamento",
+      "text": "R.\nIl Signore è mia luce e mia salvezza.\nIl Signore è mia luce e mia salvezza:\ndi chi avrò timore?\nIl Signore è difesa della mia vita:\ndi chi avrò paura?\nR.\nUna cosa ho chiesto al Signore,\nquesta sola io cerco:\nabitare nella casa del Signore\ntutti i giorni della mia vita,\nper contemplare la bellezza del Signore\ne ammirare il suo santuario.\nR.\nSono certo di contemplare la bontà del Signore\nnella terra dei viventi.\nSpera nel Signore, sii forte,\nsi rinsaldi il tuo cuore e spera nel Signore.\nR.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261204",
+      "summary": "",
+      "summary_kind": "unavailable",
+      "introduction": "Dal Sal 26 (27)",
+      "closing": "",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-04",
+      "liturgical_text_reference": "Sal 26 (27)",
       "preview_version": 1
     },
     {
@@ -19,10 +40,15 @@
       "label": "Vangelo",
       "reference": "Mt 9,27-31",
       "testament": "Nuovo Testamento",
-      "text": "",
+      "text": "In quel tempo, mentre Gesù si allontanava, due ciechi lo seguirono gridando: «Figlio di Davide, abbi pietà di noi!».\nEntrato in casa, i ciechi gli si avvicinarono e Gesù disse loro: «Credete che io possa fare questo?». Gli risposero: «Sì, o Signore!».\nAllora toccò loro gli occhi e disse: «Avvenga per voi secondo la vostra fede». E si aprirono loro gli occhi.\nQuindi Gesù li ammonì dicendo: «Badate che nessuno lo sappia!». Ma essi, appena usciti, ne diffusero la notizia in tutta quella regione.",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261204",
       "summary": "Due ciechi seguono Gesù chiedendogli misericordia. Dopo aver ascoltato la loro professione di fede, Gesù restituisce loro la vista.",
       "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Matteo",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-04",
+      "liturgical_text_reference": "Mt 9,27-31",
       "preview_version": 1
     }
   ],
@@ -40,5 +66,5 @@
   },
   "updated_at": "2026-12-02T03:23:48.249173+01:00",
   "stale": false,
-  "reader_version": 2
+  "reader_version": 3
 }

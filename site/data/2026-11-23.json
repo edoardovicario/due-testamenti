@@ -7,10 +7,31 @@
       "label": "Prima Lettura",
       "reference": "Ap 14,1-3.4b-5",
       "testament": "Nuovo Testamento",
-      "text": "",
+      "text": "Io, Giovanni, vidi: ecco l’Agnello in piedi sul monte Sion, e insieme a lui centoquarantaquattromila persone, che recavano scritto sulla fronte il suo nome e il nome del Padre suo.\nE udii una voce che veniva dal cielo, come un fragore di grandi acque e come un rimbombo di forte tuono. La voce che udii era come quella di suonatori di cetra che si accompagnano nel canto con le loro cetre. Essi cantano come un canto nuovo davanti al trono e davanti ai quattro esseri viventi e agli anziani. E nessuno poteva comprendere quel canto se non i centoquarantaquattromila, i redenti della terra.\nEssi sono coloro che seguono l’Agnello dovunque vada. Questi sono stati redenti tra gli uomini come primizie per Dio e per l’Agnello. Non fu trovata menzogna sulla loro bocca: sono senza macchia.",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261123",
       "summary": "Giovanni vede l’Agnello sul monte Sion insieme a coloro che gli sono rimasti fedeli. Davanti al trono risuona un canto nuovo.",
       "summary_kind": "preview",
+      "introduction": "Dal libro dell’Apocalisse di san Giovanni apostolo",
+      "closing": "Parola di Dio.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-11-23",
+      "liturgical_text_reference": "Ap 14,1-3.4b-5",
+      "preview_version": 1
+    },
+    {
+      "kind": "salmo responsoriale",
+      "label": "Salmo Responsoriale",
+      "reference": "Sal 23 (24)",
+      "testament": "Antico Testamento",
+      "text": "R.\nEcco la generazione che cerca il tuo volto, Signore.\nDel Signore è la terra e quanto contiene:\nil mondo, con i suoi abitanti.\nÈ lui che l’ha fondato sui mari\ne sui fiumi l’ha stabilito.\nR.\nChi potrà salire il monte del Signore?\nChi potrà stare nel suo luogo santo?\nChi ha mani innocenti e cuore puro,\nchi non si rivolge agli idoli.\nR.\nEgli otterrà benedizione dal Signore,\ngiustizia da Dio sua salvezza.\nEcco la generazione che lo cerca,\nche cerca il tuo volto, Dio di Giacobbe.\nR.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261123",
+      "summary": "R. ecco la generazione che cerca il tuo volto, dio di giacobbe.",
+      "summary_kind": "preview",
+      "introduction": "Dal Sal 23 (24)",
+      "closing": "",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-11-23",
+      "liturgical_text_reference": "Sal 23 (24)",
       "preview_version": 1
     },
     {
@@ -18,10 +39,15 @@
       "label": "Vangelo",
       "reference": "Lc 21,1-4",
       "testament": "Nuovo Testamento",
-      "text": "",
+      "text": "In quel tempo, Gesù alzàti gli occhi, vide i ricchi che gettavano le loro offerte nel tesoro del tempio.\nVide anche una vedova povera, che vi gettava due monetine, e disse: «In verità vi dico: questa vedova, così povera, ha gettato più di tutti. Tutti costoro, infatti, hanno gettato come offerta parte del loro superfluo. Ella invece, nella sua miseria, ha gettato tutto quello che aveva per vivere».",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261123",
       "summary": "Gesù osserva una vedova che lascia due monetine nel tesoro del tempio. Il suo piccolo dono vale più delle grandi offerte dei ricchi.",
       "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Luca",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-11-23",
+      "liturgical_text_reference": "Lc 21,1-4",
       "preview_version": 1
     }
   ],
@@ -38,5 +64,6 @@
   },
   "updated_at": "2026-11-21T23:03:13.523556+01:00",
   "stale": false,
-  "reader_version": 2
+  "reader_version": 3,
+  "liturgical_color": "verde"
 }

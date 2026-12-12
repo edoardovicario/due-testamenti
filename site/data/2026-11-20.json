@@ -7,10 +7,31 @@
       "label": "Prima Lettura",
       "reference": "Ap 10,8-11",
       "testament": "Nuovo Testamento",
-      "text": "",
+      "text": "Io, Giovanni, udii una voce dal cielo che diceva: «Va’, prendi il libro aperto dalla mano dell’angelo che sta in piedi sul mare e sulla terra».\nAllora mi avvicinai all’angelo e lo pregai di darmi il piccolo libro. Ed egli mi disse: «Prendilo e divoralo; ti riempirà di amarezza le viscere, ma in bocca ti sarà dolce come il miele».\nPresi quel piccolo libro dalla mano dell’angelo e lo divorai; in bocca lo sentii dolce come il miele, ma come l’ebbi inghiottito ne sentii nelle viscere tutta l’amarezza. Allora mi fu detto: «Devi profetizzare ancora su molti popoli, nazioni, lingue e re».",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261120",
       "summary": "Giovanni riceve l’ordine di mangiare un piccolo libro: è dolce in bocca e amaro nello stomaco. Poi deve tornare a profetizzare.",
       "summary_kind": "preview",
+      "introduction": "Dal libro dell’Apocalisse di san Giovanni apostolo",
+      "closing": "Parola di Dio.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-11-20",
+      "liturgical_text_reference": "Ap 10,8-11",
+      "preview_version": 1
+    },
+    {
+      "kind": "salmo responsoriale",
+      "label": "Salmo Responsoriale",
+      "reference": "Sal 118 (119)",
+      "testament": "Antico Testamento",
+      "text": "R.\nQuanto sono dolci al mio palato le tue promesse!\nOppure:\nR.\nNelle tue parole, Signore, è la mia gioia.\nNella via dei tuoi insegnamenti è la mia gioia,\npiù che in tutte le ricchezze.\nI tuoi insegnamenti sono la mia delizia:\nsono essi i miei consiglieri.\nR.\nBene per me è la legge della tua bocca,\npiù di mille pezzi d’oro e d’argento.\nQuanto sono dolci al mio palato le tue promesse,\npiù del miele per la mia bocca.\nR.\nMia eredità per sempre sono i tuoi insegnamenti,\nperché sono essi la gioia del mio cuore.\nApro anelante la mia bocca,\nperché ho sete dei tuoi comandi.\nR.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261120",
+      "summary": "",
+      "summary_kind": "unavailable",
+      "introduction": "Dal Sal 118 (119)",
+      "closing": "",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-11-20",
+      "liturgical_text_reference": "Sal 118 (119)",
       "preview_version": 1
     },
     {
@@ -18,10 +39,15 @@
       "label": "Vangelo",
       "reference": "Lc 19,45-48",
       "testament": "Nuovo Testamento",
-      "text": "",
+      "text": "In quel tempo, Gesù, entrato nel tempio, si mise a scacciare quelli che vendevano, dicendo loro: «Sta scritto: “La mia casa sarà casa di preghiera”. Voi invece ne avete fatto un covo di ladri».\nOgni giorno insegnava nel tempio. I capi dei sacerdoti e gli scribi cercavano di farlo morire e così anche i capi del popolo; ma non sapevano che cosa fare, perché tutto il popolo pendeva dalle sue labbra nell’ascoltarlo.",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261120",
       "summary": "Gesù entra nel tempio e manda via i venditori. Mentre insegna alla folla, i capi religiosi cercano il modo di fermarlo.",
       "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Luca",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-11-20",
+      "liturgical_text_reference": "Lc 19,45-48",
       "preview_version": 1
     }
   ],
@@ -38,5 +64,6 @@
   },
   "updated_at": "2026-11-21T23:03:11.313282+01:00",
   "stale": false,
-  "reader_version": 2
+  "reader_version": 3,
+  "liturgical_color": "verde"
 }
