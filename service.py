@@ -1,10 +1,11 @@
 """Daily Roman-rite readings and conservative matching of Epicoco articles."""
 import re, os, unicodedata, logging, json, time, sqlite3
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 from urllib.parse import urljoin, urlparse, urlencode
 from difflib import SequenceMatcher
 from pathlib import Path
+from functools import lru_cache
 import httpx
 from bs4 import BeautifulSoup, Comment
 from reader import brief, verified_cei_reading, CEI_TEXT_VERSION
@@ -251,6 +252,159 @@ def fc_article_text(doc):
     return text if len(paragraphs)>=3 and 600<=len(text)<=15000 else None
 
 
+# Reviewed archive URLs: the date is checked against the actual publisher page again.
+FC_ARCHIVE_SEEDS = {
+    'mt17,10-13': [('2025-12-13',FC+'/la-vera-luce-ci-guida-anche-al-buio-12-dicembre-2025-tjp8vzdu')],
+    'mt21,23-27': [('2024-12-16',FC+'/disfattismo-e-superbia-sono-i-veri-ostacoli-al-dialogo-con-dio-oepmy28t')],
+}
+DATE_WORDS=re.compile(r'\b(\d{1,2})\s+('+'|'.join(MONTHS)+r')\s+(\d{4})\b',re.I)
+def text_dates(s):
+    out=[]
+    for m in DATE_WORDS.finditer(s):
+        try: out.append(date(int(m[3]),MONTHS.index(m[2].lower())+1,int(m[1])))
+        except ValueError: pass
+    return out
+
+def fc_article_dates(doc,ref):
+    """Liturgical day and original publication day, not the site's current header or modified date."""
+    article=doc.select_one('article.article-opinion') or doc.find('article')
+    if article is None: return None,None
+    published=None
+    meta=doc.select_one('meta[property="article:published_time"],meta[itemprop="datePublished"]')
+    if meta:
+        try: published=date.fromisoformat(meta.get('content','')[:10])
+        except ValueError: pass
+    if published is None:
+        for tag in article.select('time'):
+            try: published=date.fromisoformat(tag.get('datetime','')[:10]);break
+            except ValueError: pass
+    if published is None:
+        for line in lines(article):
+            if 'aggiornamento' not in line.lower() and re.search(r'\d{1,2}:\d{2}',line):
+                dates=text_dates(line)
+                if dates: published=dates[0];break
+    # Prefer the liturgical day printed alongside the exact Gospel reference.
+    for line in lines(article):
+        if any(refkey(m.group(1)+' '+m.group(2)+','+m.group(3))==refkey(ref) for m in GREF.finditer(line)):
+            dates=text_dates(line)
+            if dates: return dates[0],published
+    # Related official daily Gospel link explicitly identifies the liturgical date.
+    for a in article.find_all('a',href=True)+doc.find_all('a',href=True):
+        if '/fede-spiritualita/vangelo-del-giorno/' not in a['href']: continue
+        if not allowed_url(urljoin(FC,a['href']),{'www.famigliacristiana.it','famigliacristiana.it'}): continue
+        label=a.get_text(' ',strip=True)
+        dates=text_dates(label) or text_dates(a['href'].replace('-',' '))
+        if dates and published and abs((dates[0]-published).days)<=1: return dates[0],published
+    h=article.find('h1') or doc.find('h1')
+    dates=text_dates(h.get_text(' ',strip=True)) if h else []
+    if dates and (published is None or abs((dates[0]-published).days)<=1): return dates[0],published
+    return None,published
+
+def fc_result(doc,d,ref,url,archive=False,expected=None):
+    if not safe_fc(url) or not has_reference(doc,ref): return None
+    article=doc.select_one('article.article-opinion') or doc.find('article')
+    if article is None or 'don luigi maria epicoco' not in norm(article.get_text(' ',strip=True)): return None
+    lit,pub=fc_article_dates(doc,ref)
+    if lit is None and not archive and fc_matches(doc,d,ref):
+        # Older templates have no machine-readable date, but the article itself
+        # must contain the full date and the title the corresponding day/month.
+        if d in text_dates(article.get_text(' ',strip=True)) and (pub is None or abs((d-pub).days)<=1): lit=d
+    if lit is None and archive and expected and pub and abs((expected-pub).days)<=1:
+        # A reviewed candidate is accepted only with source date evidence.
+        if expected in text_dates(doc.get_text(' ',strip=True)): lit=expected
+    if lit is None or (archive and (lit.year>=d.year or lit>=d)) or (not archive and lit!=d): return None
+    if pub and pub>d and archive: return None
+    body=fc_article_text(doc)
+    if not body: return None
+    return dict(status='matched',author='don Luigi Maria Epicoco',reference=ref,url=url,source='Famiglia Cristiana',
+                archived=archive,text=body,comment_date=lit.isoformat(),published_date=pub.isoformat() if pub else None,
+                permission='Riproduzione autorizzata secondo quanto comunicato dal gestore dell’app',
+                method='Data liturgica e riferimento evangelico verificati sulla pagina originale')
+
+def current_fc(comment,d):
+    return comment.get('status')=='matched' and comment.get('source')=='Famiglia Cristiana' and safe_fc(comment.get('url','')) and bool(comment.get('text')) and not comment.get('archived') and comment.get('comment_date')==d.isoformat()
+
+def archived_fc(comment,d,ref):
+    try: day=date.fromisoformat(comment.get('comment_date',''))
+    except (ValueError,TypeError): return False
+    return (comment.get('status')=='matched' and comment.get('source')=='Famiglia Cristiana' and safe_fc(comment.get('url',''))
+            and bool(comment.get('text')) and refkey(comment.get('reference',''))==refkey(ref) and day.year<d.year)
+
+def local_fc_archive(d,ref):
+    """Reuse previously verified original publisher articles, preserving their date."""
+    for p in (ROOT/'site'/'data').glob('????-??-??.json'):
+        try:
+            comment=json.loads(p.read_text(encoding='utf-8')).get('comment',{})
+            if archived_fc(comment,d,ref):
+                yield dict(comment,archived=True,reference=ref)
+        except (OSError,ValueError,TypeError): continue
+
+def fc_sitemap_urls(client,d):
+    """Bounded discovery from the publisher's public sitemap, not an external proxy."""
+    root='https://www.famigliacristiana.it'
+    allowed={'www.famigliacristiana.it','famigliacristiana.it'}
+    maps=[root+'/sitemap.xml']
+    try:
+        # robots.txt is plain text; fetch applies the same host and size restrictions.
+        robots=fetch(client,root+'/robots.txt').get_text()
+        maps.extend(re.findall(r'(?im)^sitemap:\s*(https://[^\s]+)',robots))
+    except Exception: pass
+    seen=set(); found=set(); depth=0
+    while maps and depth<24:
+        url=maps.pop(0)
+        if url in seen or not allowed_url(url,allowed): continue
+        seen.add(url);depth+=1
+        try: doc=fetch(client,url)
+        except Exception: continue
+        for item in doc.find_all('sitemap'):
+            loc=item.find('loc')
+            if not loc: continue
+            link=loc.get_text(strip=True)
+            if allowed_url(link,allowed) and link not in seen: maps.append(link)
+        # Prioritize the relevant year's dated/monthly maps over unrelated maps.
+        maps.sort(key=lambda u: (not any(str(d.year-i) in u for i in range(1,5)),not any(s in u.lower() for s in ('article','news','sitemap')),u))
+        for item in doc.find_all('url'):
+            loc=item.find('loc')
+            if not loc: continue
+            link=loc.get_text(strip=True)
+            if not safe_fc(link) or link in found: continue
+            found.add(link)
+            dates=text_dates(urlparse(link).path.replace('-',' '))
+            if dates and dates[0].year<d.year:
+                delta=abs((dates[0].month-d.month)*31+dates[0].day-d.day)
+                if min(delta,372-delta)<=45: yield link,dates[0]
+            elif not dates:
+                last=item.find('lastmod')
+                try: changed=date.fromisoformat(last.get_text(strip=True)[:10])
+                except (AttributeError,ValueError): continue
+                delta=abs((changed.month-d.month)*31+changed.day-d.day)
+                if changed.year<d.year and min(delta,372-delta)<=45: yield link,None
+
+def find_fc_archive(client,d,ref,existing=None):
+    best=max(local_fc_archive(d,ref),key=lambda c:c['comment_date'],default=None)
+    if existing and archived_fc(existing,d,ref) and (best is None or existing['comment_date']>best['comment_date']):
+        best=dict(existing,archived=True)
+    for day,url in FC_ARCHIVE_SEEDS.get(refkey(ref),[]):
+        expected=date.fromisoformat(day)
+        if expected.year>=d.year or (best and day<=best['comment_date']): continue
+        try:
+            result=fc_result(fetch(client,url),d,ref,url,archive=True,expected=expected)
+            if result and (not best or result['comment_date']>best['comment_date']): best=result
+        except Exception as exc: LOG.info('FC archive seed %s: %s',url,exc)
+    # A verified previous-year match is retained until the daily article appears.
+    # Avoid repeatedly downloading a large archive once a usable match exists.
+    if best: return best
+    try:
+        candidates=list(fc_sitemap_urls(client,d))
+        candidates.sort(key=lambda pair:(pair[1] or date.min,pair[0]),reverse=True)
+        for url,expected in candidates[:36]:
+            try:
+                result=fc_result(fetch(client,url),d,ref,url,archive=True)
+                if result and (not best or result['comment_date']>best['comment_date']): best=result
+            except Exception as exc: LOG.info('FC archive article %s: %s',url,exc)
+    except Exception as exc: LOG.info('FC archive unavailable: %s',exc)
+    return best
+
 def find_fc_comment(client,d,ref):
     """Retrieve original source URL, not the protected commentary itself."""
     if not re.fullmatch(r'(?:Mt|Mc|Lc|Gv)\s*\d{1,2}\s*,\s*\d{1,2}[a-z]?(?:\s*[-–.]\s*\d{1,2}[a-z]?)*',ref):
@@ -275,16 +429,8 @@ def find_fc_comment(client,d,ref):
         seen.add(url)
         try:
             page=fetch(client,url)
-            if fc_matches(page,d,ref):
-                body=fc_article_text(page)
-                if body is None:
-                    LOG.warning('Article structure changed or incomplete: %s',url)
-                    continue
-                return dict(status='matched',author='don Luigi Maria Epicoco',
-                            reference=ref,url=url,source='Famiglia Cristiana',
-                            archived=False,text=body,
-                            permission='Riproduzione autorizzata secondo quanto comunicato dal gestore dell’app',
-                            method='Data liturgica, Vangelo e testo editoriale verificati')
+            result=fc_result(page,d,ref,url)
+            if result: return result
         except Exception as exc:
             LOG.info('FC article %s: %s',url,exc)
     return None
@@ -316,6 +462,8 @@ def find_comment(client,d,ref,gospel):
         return dict(status='pending',reference=ref,message='Riferimento evangelico complesso: nessun abbinamento automatico sicuro.')
     publisher=find_fc_comment(client,d,ref)
     if publisher: return publisher
+    archive=find_fc_archive(client,d,ref)
+    if archive: return archive
     # Individually reviewed source, also revalidated when reachable.
     manual={'mt12,46-50':'https://www.cercoiltuovolto.it/vangelo-del-giorno-martedi-24-luglio-2018-don-luigi-maria-epicoco/?amp=1'}
     seen=set(); attempts=0
@@ -344,7 +492,7 @@ def save_cache(d,data):
         con.execute('INSERT OR REPLACE INTO days VALUES (?,?,?)',(d.isoformat(),time.time(),json.dumps(data,ensure_ascii=False)))
 def refresh(d):
     ts,cached=read_cache(d)
-    ttl=1800 if not cached or cached['comment']['status']!='matched' else 12*3600
+    ttl=12*3600 if cached and current_fc(cached['comment'],d) else 1800
     if cached and time.time()-ts<ttl and (not FULL_CEI or all(verified_cei_reading(r,d.isoformat()) for r in cached.get('readings',[]))): return cached
     try:
         with httpx.Client(timeout=httpx.Timeout(8,connect=5),headers={'User-Agent':'DueTestamenti/2.0 (personal liturgy reader; respectful cached requests)'}) as client:

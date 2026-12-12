@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 # Limit publication to validated passages from the official dated CEI page.
 os.environ['AUTHORIZED_CEI_TEXT'] = '1'
 os.environ['AUTHORIZED_EPICOCO_TEXT'] = '0'
-from service import refresh, today, ROME, ROOT, refkey, allowed_url, safe_ep, safe_fc, find_fc_comment, fetch, date_url, parse_cei, LITURGICAL_COLORS
+from service import refresh, today, ROME, ROOT, refkey, allowed_url, safe_ep, safe_fc, find_fc_comment, find_fc_archive, current_fc, archived_fc, fetch, date_url, parse_cei, LITURGICAL_COLORS
 from reader import enrich_readings, VERSION, verified_cei_reading
 
 DATA = ROOT / 'site' / 'data'
@@ -80,11 +80,12 @@ def update(d):
     if old and old['comment']['status']=='matched' and not old.get('stale'):
         # Upgrade an already verified card to the user's chosen publisher
         # only when that original page matches the exact Gospel and date.
-        if old['comment'].get('source')!='Famiglia Cristiana' or not old['comment'].get('text'):
+        if not current_fc(old['comment'],d):
             try:
                 ref=next(r['reference'] for r in old['readings'] if r['kind']=='vangelo')
                 with httpx.Client(timeout=httpx.Timeout(8,connect=5),headers={'User-Agent':'DueTestamenti/2.0 (educational reader)'}) as client:
                     source=find_fc_comment(client,d,ref)
+                    if not source: source=find_fc_archive(client,d,ref,existing=old['comment'])
                 if source: old['comment']=source
             except Exception as exc:
                 LOG.info('FC fallback: %s',exc)
@@ -99,7 +100,7 @@ def update(d):
     try:
         obj = refresh(d)
         if not valid(obj,d): raise ValueError('Scheda non valida per la data richiesta')
-        if old and old['comment']['status']=='matched' and (obj['comment']['status']!='matched' or obj.get('stale')):
+        if old and old['comment']['status']=='matched' and (obj['comment']['status']!='matched' or obj.get('stale') or (current_fc(old['comment'],d) and not current_fc(obj['comment'],d)) or (archived_fc(old['comment'],d,obj['comment'].get('reference','')) and not current_fc(obj['comment'],d) and (not archived_fc(obj['comment'],d,obj['comment'].get('reference','')) or old['comment']['comment_date']>obj['comment']['comment_date']))):
             if obj.get('stale') or refkey(old['comment']['reference'])!=refkey(obj['comment']['reference']):
                 return 'matched (archivio conservato)'
             obj['comment']=old['comment']

@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths-ignore: ['site/data/**']
   schedule:
-    - cron: '17 0,6,12,18 * * *'
+    - cron: '17 */2 * * *'
 concurrency:
   group: due-testamenti-pages
   cancel-in-progress: false
@@ -110,9 +110,11 @@ jobs:
                   assert 'TITOLO LITURGICO' not in js.upper()
                   assert 'r.liturgical_text_date===data.date' in js
                   assert 'liturgical-passage' in js
+                  assert 'Meditazione d’archivio del ' in js
+                  assert 'id="comment-archive"' in html
                   assert 'DueBibleGet.get' not in js
                   assert 'cei_reader.js' not in html
-                  assert 'due-testamenti-gratis-v44' in get('sw.js')
+                  assert 'due-testamenti-gratis-v45' in get('sw.js')
                   assert "r.summary_kind==='preview'" in js
                   assert 'Riassunto non disponibile al momento' in js
                   today=get('data/2026-12-12.json')
