@@ -89,7 +89,10 @@ jobs:
                   css_version=re.search(r'style\.css\?v=(\d+)',html).group(1)
                   css=get('style.css?v='+css_version)
                   assert 'font-size:21px;max-width:580px;margin:0 auto 4px' in css
-                  assert '.intro{padding:19px 5px 10px}' in css
+                  assert '.intro{padding:19px 5px 18px}' in css
+                  assert '.intro-top{margin-bottom:28px}' in css
+                  assert '.intro h1{font-size:clamp(34px,10vw,45px);margin:21px auto 21px}' in css
+                  assert '.section-caption{margin:16px 0 20px}' in css
                   js=get('app.js?v='+version)
                   assert "function syncNavigationDate(d)" in js
                   assert "syncNavigationDate(d);const id=++requestId;" in js
