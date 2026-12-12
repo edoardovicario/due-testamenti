@@ -114,7 +114,7 @@ jobs:
                   assert 'id="comment-archive"' in html
                   assert 'DueBibleGet.get' not in js
                   assert 'cei_reader.js' not in html
-                  assert 'due-testamenti-gratis-v45' in get('sw.js')
+                  assert 'due-testamenti-gratis-v46' in get('sw.js')
                   assert "r.summary_kind==='preview'" in js
                   assert 'Riassunto non disponibile al momento' in js
                   today=get('data/2026-12-12.json')

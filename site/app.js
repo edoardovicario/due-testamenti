@@ -180,7 +180,7 @@ function render(data,offline=false){
  const archiveNotice=authorized&&c.archived&&archiveDate&&archiveDate<data.date?'Meditazione d’archivio del '+printDate(archiveDate)+(c.published_date&&c.published_date!==archiveDate&&/^\d{4}-\d{2}-\d{2}$/.test(c.published_date)&&Number.isFinite(Date.parse(c.published_date+'T12:00:00Z'))?' (pubblicata il '+printDate(c.published_date)+')':'')+'. In attesa del commento della data selezionata.':'';
  $('comment-archive').textContent=archiveNotice;$('comment-archive').hidden=!archiveNotice;
  const editor=c.source==='Famiglia Cristiana'?'Famiglia Cristiana (Gruppo Editoriale San Paolo)':'Cerco il Tuo volto';
- $('ep-reader-note').textContent='Testo integrale del commento di don Luigi Maria Epicoco. Fonte: Famiglia Cristiana. Il testo è riprodotto sulla base dell’autorizzazione comunicata al gestore di Due Testamenti.'+(archiveNotice?' '+archiveNotice:'');
+ $('ep-reader-note').textContent='Testo integrale del commento di don Luigi Maria Epicoco. Fonte: Famiglia Cristiana.'+(archiveNotice?' '+archiveNotice:'');
  $('ep-rights').textContent='© Don Luigi Maria Epicoco / '+editor+'. Diritti riservati ai rispettivi titolari. '+(authorized?'Commento integrale riprodotto in Due Testamenti su autorizzazione dichiarata dal gestore.':'Testo non disponibile nell’app per questa data: consulta la fonte originale.');
  $('ep-rights').hidden=c.status!=='matched'||!epHref;
  $('ep-link').textContent=c.source==='Famiglia Cristiana'?'Apri il commento su Famiglia Cristiana ↗':'Apri il commento sul sito originale ↗';
