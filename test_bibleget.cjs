@@ -76,10 +76,17 @@ test('public dated archives contain no legacy reader content',()=>{
  for(const name of names){
   const day=JSON.parse(fs.readFileSync(path.join(data,name),'utf8'));
   for(const entry of day.readings) {
-   assert.equal(entry.text||'','',name);
    assert.equal(Object.hasOwn(entry,'reader'),false,name);
+   if(entry.text){
+    assert.equal(entry.liturgical_text_version,1,name);
+    assert.equal(entry.liturgical_text_date,day.date,name);
+    assert.equal(entry.liturgical_text_reference,entry.reference,name);
+    assert.equal(entry.url,'https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia='+day.date.replaceAll('-',''),name);
+    assert.ok(entry.introduction,name);
+    assert.equal((entry.closing||'').replace(/\.$/,''),entry.kind==='salmo responsoriale'?'':entry.kind==='vangelo'?'Parola del Signore':'Parola di Dio',name);
+   }
   }
-  assert.equal(day.reader_version,2,name);
+  assert.ok([2,3].includes(day.reader_version),name);
  }
 });
 
