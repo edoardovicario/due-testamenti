@@ -65,3 +65,32 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
+      - name: Verifica online della navigazione per data
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          python3 - <<'PY'
+          import os, re, time, urllib.request
+          base = os.environ['PAGES_URL'].rstrip('/')+'/'
+          for attempt in range(12):
+              try:
+                  def get(path):
+                      sep='&' if '?' in path else '?'
+                      req=urllib.request.Request(base+path+sep+'check='+str(time.time_ns()),headers={'Cache-Control':'no-cache','User-Agent':'DueTestamenti deployment verification'})
+                      with urllib.request.urlopen(req,timeout=12) as res:
+                          return res.read().decode('utf-8')
+                  html=get('')
+                  assert re.search(r'id="selected-day"[^>]*>--/--</button>',html)
+                  version=re.search(r'app\.js\?v=(\d+)',html).group(1)
+                  js=get('app.js?v='+version)
+                  assert "function syncNavigationDate(d)" in js
+                  assert "syncNavigationDate(d);const id=++requestId;" in js
+                  assert " $('selected-day').onclick" in js or "$('selected-day').onclick" in js
+                  print('Verifica sito pubblico riuscita, versione',version)
+                  break
+              except Exception as exc:
+                  print('Verifica',attempt+1,repr(exc),flush=True)
+                  if attempt==11: raise
+                  time.sleep(10)
+          PY
+

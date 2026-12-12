@@ -43,9 +43,9 @@ test('Invalid date rejected; selection applied before data fetch',()=>{
  assert.ok(app.indexOf('DueLiturgicalTheme.apply(d)')<app.indexOf("const res=await fetch('./data/'"));
  assert.match(html,/liturgical_theme\.js\?v=29/);
  assert.match(html,/id="liturgical-season"/);
- assert.match(sw,/due-testamenti-gratis-v32/);
- assert.match(sw,/app\.js\?v=32/);
- assert.match(html,/app\.js\?v=32/);
+ assert.match(sw,/due-testamenti-gratis-v33/);
+ assert.match(sw,/app\.js\?v=33/);
+ assert.match(html,/app\.js\?v=33/);
  const css=fs.readFileSync('site/style.css','utf8');
  for(const color of ['verde','viola','bianco','rosso','rosa'])assert.ok(css.includes('html[data-liturgical-color="'+color+'"]'),color);
 });
@@ -77,8 +77,9 @@ test('Bottom navigation shows selected date in DD/MM and retains return-to-today
  assert.ok(formatter);
  const shortDate=vm.runInNewContext(formatter+';printShortDate');
  for(const [date,label] of [['2026-12-12','12/12'],['2026-12-11','11/12'],['2026-12-01','01/12'],['2026-11-30','30/11'],['2027-01-01','01/01']])assert.equal(shortDate(date),label);
- assert.ok(app.includes("$('today').textContent=printShortDate(d);"));
- assert.ok(app.indexOf("$('today').textContent=printShortDate(d);")<app.indexOf("const res=await fetch('./data/'"));
- assert.ok(app.includes("$('today').onclick=()=>load(romeDay());"));
- assert.match(html,/id="today"[^>]*>--\/--<\/button>/);
+ assert.ok(app.includes("function syncNavigationDate(d){$('selected-day').textContent=printShortDate(d);}"));
+ assert.ok(app.includes('syncNavigationDate(d);const id=++requestId;'));
+ assert.ok(app.indexOf('syncNavigationDate(d);const id=++requestId;')<app.indexOf("const res=await fetch('./data/'"));
+ assert.ok(app.includes("$('selected-day').onclick=()=>load(romeDay());"));
+ assert.match(html,/id="selected-day"[^>]*>--\/--<\/button>/);
 });
