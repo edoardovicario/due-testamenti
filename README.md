@@ -141,3 +141,5 @@ Il generatore cerca prima il commento originale della data liturgica selezionata
 
 ### Domeniche senza articolo esatto
 Se manca un commento integrale autorizzato sul riferimento completo, il lettore può usare una meditazione verificata su un sottoinsieme significativo dei versetti del Vangelo, mostrando la citazione originale e la data. Il 13 dicembre 2026 (Gv 1,6-8.19-28) dispone di un riferimento originale di Famiglia Cristiana del 2 gennaio 2025 (Gv 1,19-28). Il commento esatto corrente ha comunque precedenza. Non vengono attribuiti all'autore testi inventati.
+
+Come ultima alternativa, se non esiste una meditazione verificata su versetti coincidenti, l'app sceglie un commento originale già archiviato, privilegiando la pertinenza tematica e indicando esplicitamente che si tratta di un approfondimento su un altro passo. La scelta resta subordinata all'articolo del giorno e alle corrispondenze scritturistiche.

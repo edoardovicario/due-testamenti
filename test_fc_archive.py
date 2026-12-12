@@ -50,3 +50,22 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(c['match_kind'],'overlap')
         self.assertTrue(archived_fc(c,d,target))
         self.assertLess(archive_priority(c,target),archive_priority(dict(c,source_reference=target),target))
+
+
+    def test_general_fallback_preserves_original_reference(self):
+        from service import find_fc_general, archive_priority
+        from pathlib import Path
+        import tempfile,json
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); data=root/'site'/'data'; data.mkdir(parents=True)
+            c=fc_result(page(),DAY,REF,URL,archive=True)
+            self.assertIsNotNone(c)
+            (data/'2025-12-13.json').write_text(json.dumps({'date':'2025-12-13','comment':c}))
+            with patch('service.ROOT',root):
+                result=find_fc_general(date(2026,12,13),'Lc 1,26-38')
+            self.assertEqual(result['match_kind'],'general')
+            self.assertEqual(result['source_reference'],REF)
+            self.assertEqual(result['reference'],'Lc 1,26-38')
+            self.assertEqual(result['text'],c['text'])
+            self.assertTrue(archived_fc(result,date(2026,12,13),'Lc 1,26-38'))
+            self.assertEqual(archive_priority(result,'Lc 1,26-38')[0],1)

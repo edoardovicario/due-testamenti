@@ -354,6 +354,38 @@ def archive_priority(comment,ref):
     return (3 if exact else 2 if comment.get('match_kind')=='overlap' else 1,
             1 if exact else overlap_score(ref,original),comment.get('comment_date',''))
 
+def find_fc_general(d,ref,existing=None):
+    """Last resort: a genuinely published meditation, never attributed to the
+    selected Gospel when its reference differs. Prefer relevant themes."""
+    stop=set('della delle degli dello nella nelle nello dalla dalle dalla alla alle allo come quando questo questa quello quella sono essere anche dalla della giorno vangelo gesu signore dio dice ogni tutto tutti fatto fare loro nostro nella quello'.split())
+    def words(value):
+        return {w for w in norm(value).split() if len(w)>=5 and w not in stop}
+    target=brief(ref)[0]
+    try:
+        card=json.loads((ROOT/'site'/'data'/(d.isoformat()+'.json')).read_text(encoding='utf-8'))
+        target+=' '+next((r.get('summary','') for r in card.get('readings',[]) if r.get('kind')=='vangelo'),'')
+    except (OSError,ValueError,TypeError): pass
+    tokens=words(target)
+    options=[]
+    if existing and archived_fc(existing,d,ref):
+        options.append(((0,False,existing['comment_date']),existing))
+    for p in (ROOT/'site'/'data').glob('????-??-??.json'):
+        try:
+            card=json.loads(p.read_text(encoding='utf-8')); c=card.get('comment',{})
+            if c.get('status')!='matched' or c.get('source')!='Famiglia Cristiana' or not safe_fc(c.get('url','')) or not c.get('text'): continue
+            original=c.get('source_reference',c.get('reference',''))
+            day=c.get('comment_date') or (card['date'] if not c.get('archived') else None)
+            if not day or date.fromisoformat(day)>=d or not original: continue
+            exact=refkey(ref)==refkey(original)
+            overlap=overlap_score(ref,original)
+            kind='exact' if exact else 'overlap' if overlap>=0.25 else 'general'
+            candidate=dict(c,reference=ref,source_reference=original,comment_date=day,archived=True,match_kind=kind)
+            common=len(tokens & words(c['text']))
+            rank=(common,original.split()[0]==ref.split()[0],day)
+            options.append((rank,candidate))
+        except (OSError,ValueError,TypeError,KeyError,IndexError): continue
+    return max(options,key=lambda pair:(archive_priority(pair[1],ref)[:2],pair[0]),default=(None,None))[1]
+
 def find_fc_related(client,d,ref,existing=None):
     """Use a real authorized reflection on an overlapping passage; otherwise a
     clearly separate thematic reflection, never claim that it covers today's Gospel."""
@@ -382,7 +414,7 @@ def find_fc_related(client,d,ref,existing=None):
             candidate=dict(c,reference=ref,source_reference=original,comment_date=original_day,archived=True,match_kind=kind)
             if archive_priority(candidate,ref)>archive_priority(best,ref): best=candidate
         except (OSError,ValueError,TypeError,KeyError): continue
-    if existing and archived_fc(existing,d,ref) and archive_priority(existing,ref)>archive_priority(best,ref):
+    if existing and archived_fc(existing,d,ref) and archive_priority(existing,ref)[0]>=2 and archive_priority(existing,ref)>archive_priority(best,ref):
         best=existing
     return best
 
@@ -394,7 +426,7 @@ def archived_fc(comment,d,ref):
     try: day=date.fromisoformat(comment.get('comment_date',''))
     except (ValueError,TypeError): return False
     return (comment.get('status')=='matched' and comment.get('source')=='Famiglia Cristiana' and safe_fc(comment.get('url',''))
-            and bool(comment.get('text')) and refkey(comment.get('reference',''))==refkey(ref) and day<d and (not comment.get('source_reference') or refkey(comment['source_reference'])==refkey(ref) or (comment.get('match_kind')=='overlap' and overlap_score(ref,comment['source_reference'])>=0.25)))
+            and bool(comment.get('text')) and refkey(comment.get('reference',''))==refkey(ref) and day<d and (not comment.get('source_reference') or refkey(comment['source_reference'])==refkey(ref) or (comment.get('match_kind')=='overlap' and overlap_score(ref,comment['source_reference'])>=0.25) or (comment.get('match_kind')=='general' and bool(comment.get('source_reference')))))
 
 def local_fc_archive(d,ref):
     """Reuse previously verified original publisher articles, preserving their date."""
@@ -473,7 +505,7 @@ def find_fc_archive(client,d,ref,existing=None):
                 if result and (not best or result['comment_date']>best['comment_date']): best=result
             except Exception as exc: LOG.info('FC archive article %s: %s',url,exc)
     except Exception as exc: LOG.info('FC archive unavailable: %s',exc)
-    return best or related
+    return best or related or find_fc_general(d,ref,existing=existing)
 
 def find_fc_comment(client,d,ref,existing_url=None):
     """Retrieve original source URL, not the protected commentary itself."""
