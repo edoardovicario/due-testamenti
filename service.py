@@ -201,13 +201,17 @@ def matches(body,gospel):
     blocks=SequenceMatcher(None,a,b,autojunk=False).get_matching_blocks()
     return any(x.size>=9 for x in blocks) or sum(x.size for x in blocks if x.size>=5)>=13
 
+def gospel_refs(s):
+    # A spaced dash preceding the date or heading is not a verse range.
+    s=re.split(r'\s+[-–—]\s+(?=\D|\d{1,2}\s+[A-Za-z])',s,maxsplit=1)[0]
+    return [refkey(m.group(1)+' '+m.group(2)+','+m.group(3)) for m in GREF.finditer(s)]
+
 def has_reference(doc,ref):
     key=refkey(ref)
     for tag in doc.find_all(['a','h2','h3','p','strong']):
         s=tag.get_text(' ',strip=True)
         if len(s)>170: continue
-        for m in GREF.finditer(s):
-            if refkey(m.group(1)+' '+m.group(2)+','+m.group(3))==key: return True
+        if key in gospel_refs(s): return True
     return False
 
 def safe_ep(url):
@@ -285,7 +289,7 @@ def fc_article_dates(doc,ref):
                 if dates: published=dates[0];break
     # Prefer the liturgical day printed alongside the exact Gospel reference.
     for line in lines(article):
-        if any(refkey(m.group(1)+' '+m.group(2)+','+m.group(3))==refkey(ref) for m in GREF.finditer(line)):
+        if refkey(ref) in gospel_refs(line):
             dates=text_dates(line)
             if dates: return dates[0],published
     # Related official daily Gospel link explicitly identifies the liturgical date.
@@ -322,9 +326,10 @@ def fc_result(doc,d,ref,url,archive=False,expected=None):
                 method='Data liturgica e riferimento evangelico verificati sulla pagina originale')
 
 def current_fc(comment,d):
-    return comment.get('status')=='matched' and comment.get('source')=='Famiglia Cristiana' and safe_fc(comment.get('url','')) and bool(comment.get('text')) and not comment.get('archived') and comment.get('comment_date')==d.isoformat()
+    return isinstance(comment,dict) and comment.get('status')=='matched' and comment.get('source')=='Famiglia Cristiana' and safe_fc(comment.get('url','')) and bool(comment.get('text')) and not comment.get('archived') and comment.get('comment_date')==d.isoformat()
 
 def archived_fc(comment,d,ref):
+    if not isinstance(comment,dict): return False
     try: day=date.fromisoformat(comment.get('comment_date',''))
     except (ValueError,TypeError): return False
     return (comment.get('status')=='matched' and comment.get('source')=='Famiglia Cristiana' and safe_fc(comment.get('url',''))
@@ -405,11 +410,11 @@ def find_fc_archive(client,d,ref,existing=None):
     except Exception as exc: LOG.info('FC archive unavailable: %s',exc)
     return best
 
-def find_fc_comment(client,d,ref):
+def find_fc_comment(client,d,ref,existing_url=None):
     """Retrieve original source URL, not the protected commentary itself."""
     if not re.fullmatch(r'(?:Mt|Mc|Lc|Gv)\s*\d{1,2}\s*,\s*\d{1,2}[a-z]?(?:\s*[-–.]\s*\d{1,2}[a-z]?)*',ref):
         return None
-    candidates=[]
+    candidates=[existing_url] if existing_url and safe_fc(existing_url) else []
     verified=FC_VERIFIED.get(d.isoformat())
     if verified and refkey(verified[0])==refkey(ref):
         candidates.append(verified[1])

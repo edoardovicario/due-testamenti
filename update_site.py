@@ -84,8 +84,10 @@ def update(d):
             try:
                 ref=next(r['reference'] for r in old['readings'] if r['kind']=='vangelo')
                 with httpx.Client(timeout=httpx.Timeout(8,connect=5),headers={'User-Agent':'DueTestamenti/2.0 (educational reader)'}) as client:
-                    source=find_fc_comment(client,d,ref)
-                    if not source: source=find_fc_archive(client,d,ref,existing=old['comment'])
+                    source=find_fc_comment(client,d,ref,existing_url=old['comment'].get('url'))
+                    # Do not replace a previously verified current-day FC article with older material if the site is temporarily unreachable.
+                    legacy_current=old['comment'].get('source')=='Famiglia Cristiana' and safe_fc(old['comment'].get('url','')) and old['comment'].get('text') and not old['comment'].get('archived') and not old['comment'].get('comment_date')
+                    if not source and not legacy_current: source=find_fc_archive(client,d,ref,existing=old['comment'])
                 if source: old['comment']=source
             except Exception as exc:
                 LOG.info('FC fallback: %s',exc)
