@@ -88,7 +88,22 @@ def update(d):
         LOG.warning('%s: %s',d,exc)
         return (old['comment']['status']+' (archivio conservato)') if old else 'non disponibile'
 
+def repair_archived_titles():
+    """Remove obsolete CEI accessibility labels from every dated archive."""
+    for p in DATA.glob('????-??-??.json'):
+        try:
+            obj=json.loads(p.read_text(encoding='utf-8'))
+            title=obj.get('celebration')
+            key=' '.join(title.split()).casefold() if isinstance(title,str) else ''
+            if key in {'','grandezza testo','liturgia del giorno','messa del giorno','la parola di oggi','la parola del giorno'}:
+                if title!='La Parola del Giorno':
+                    obj['celebration']='La Parola del Giorno'
+                    write_json(p,obj)
+        except (OSError,ValueError,TypeError,AttributeError) as exc:
+            LOG.warning('Archive title repair %s: %s',p,exc)
+
 def main():
+    repair_archived_titles()
     parser=argparse.ArgumentParser(); parser.add_argument('--date',type=date.fromisoformat); args=parser.parse_args()
     now=today(); days=[args.date] if args.date else [now+timedelta(days=n) for n in (0,1,2,-1,-2)]
     # Initialize SQLite before starting threads.

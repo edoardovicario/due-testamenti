@@ -85,7 +85,7 @@ def parse_cei(doc,d):
         if norm(row) in {'prima lettura','seconda lettura','salmo responsoriale','vangelo'}:
             break
         header_rows.append(row)
-    observance=re.compile(r'\b(?:domenica|solennit[aà]|festa|memoria|feria|settimana\s+di\s+(?:avvento|quaresima|pasqua)|(?:sant[oaie]|beat[oaie])\b)', re.I)
+    observance=re.compile(r'\b(?:domenica|solennit[aà]|festa|memoria|feria|settimana\s+di\s+(?:avvento|quaresima|pasqua)|(?:sant(?:[oaie])?|beat[oaie])\b)', re.I)
     celebration=next((x for x in header_rows if len(x)<160 and observance.search(x) and norm(x) not in HEADS), 'La Parola del Giorno')
     result=[]; evidence=''
     for i,label in enumerate(rows):

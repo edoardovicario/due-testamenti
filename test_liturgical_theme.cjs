@@ -43,9 +43,9 @@ test('Invalid date rejected; selection applied before data fetch',()=>{
  assert.ok(app.indexOf('DueLiturgicalTheme.apply(d)')<app.indexOf("const res=await fetch('./data/'"));
  assert.match(html,/liturgical_theme\.js\?v=29/);
  assert.match(html,/id="liturgical-season"/);
- assert.match(sw,/due-testamenti-gratis-v30/);
- assert.match(sw,/app\.js\?v=30/);
- assert.match(html,/app\.js\?v=30/);
+ assert.match(sw,/due-testamenti-gratis-v31/);
+ assert.match(sw,/app\.js\?v=31/);
+ assert.match(html,/app\.js\?v=31/);
  const css=fs.readFileSync('site/style.css','utf8');
  for(const color of ['verde','viola','bianco','rosso','rosa'])assert.ok(css.includes('html[data-liturgical-color="'+color+'"]'),color);
 });
@@ -57,4 +57,16 @@ test('CEI celebration overrides season and survives same-date refresh',()=>{
  assert.equal(theme.apply('2026-12-01').color,'viola');
  assert.equal(theme.apply('2026-11-29',{...day}).color,'viola');
  assert.equal(theme.apply('2026-12-08',{date:'2026-12-08',liturgical_color:'bianco'}).color,'bianco');
+});
+
+test('Daily title falls back for missing or invalid CEI labels; preserves named celebrations',()=>{
+ const app=fs.readFileSync('site/app.js','utf8');
+ const start=app.indexOf('function dailyTitle('),end=app.indexOf('function render(data,offline=false)',start);
+ assert.ok(start>=0&&end>start);
+ const title=vm.runInNewContext(app.slice(start,end)+';dailyTitle');
+ for(const value of [undefined,null,'','  ','Grandezza Testo',' GRANDEZZA   TESTO ','Liturgia del giorno','Messa del giorno','La Parola di oggi'])
+  assert.equal(title(value),'La Parola del Giorno');
+ for(const value of ["III DOMENICA DI AVVENTO","SANT’ANDREA APOSTOLO - FESTA","IMMACOLATA CONCEZIONE"])
+  assert.equal(title(value),value);
+ assert.match(app,/textContent=dailyTitle\(data\.celebration\)/);
 });

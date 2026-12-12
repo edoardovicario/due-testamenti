@@ -125,11 +125,14 @@ async function renderPodcast(data){
  }
 }
 
+function dailyTitle(value){
+ const title=typeof value==='string'?value.trim().replace(/\s+/g,' '):'';
+ const invalid=/^(?:grandezza\s+testo|liturgia\s+del\s+giorno|la\s+parola\s+(?:di\s+oggi|del\s+giorno)|messa\s+del\s+giorno)$/i;
+ return title&&!invalid.test(title)?title:'La Parola del Giorno';
+}
 function render(data,offline=false){
  globalThis.DueLiturgicalTheme.apply(data.date,data);
- const celebration=typeof data.celebration==='string'?data.celebration.trim():'';
- const invalidTitle=/^(?:grandezza\s+testo|liturgia\s+del\s+giorno|la\s+parola\s+(?:di\s+oggi|del\s+giorno)|messa\s+del\s+giorno)$/i;
- $('title').textContent=celebration&&!invalidTitle.test(celebration)?celebration:'La Parola del Giorno';
+ $('title').textContent=dailyTitle(data.celebration);
  const openReadings=new Set([...$('readings').querySelectorAll('details[open]')].map(el=>el.dataset.key));
  $('readings').replaceChildren();
  for(const r of data.readings){
@@ -213,7 +216,16 @@ async function load(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;const id=++reque
  catch(e){if(id!==requestId)return;let cached=null;try{if(offlineOpt)cached=JSON.parse(store.get('due-testamenti:day:'+d));}catch{}if(cached&&cached.date===d)render(cached,true);else $('status').textContent='Scheda non ancora disponibile per questa data. Puoi leggere i testi ufficiali CEI dal collegamento qui sotto. Gli aggiornamenti automatici vengono eseguiti più volte al giorno. Non mostriamo letture di un giorno diverso.';}
  finally{if(id===requestId)loadingDay=null;}}
 $('choose').onchange=e=>{if(e.target.value)load(e.target.value);};$('prev').onclick=()=>load(add(selected,-1));$('next').onclick=()=>load(add(selected,1));$('today').onclick=()=>load(romeDay());$('retry').onclick=()=>load(selected);
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
+if('serviceWorker' in navigator){
+ const previousController=navigator.serviceWorker.controller;
+ let reloading=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(previousController&&!reloading&&navigator.onLine!==false){
+   reloading=true;window.location.reload();
+  }
+ });
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
+}
 // Always start on today's Roman-calendar date, including restored PWA windows.
 function openToday(){
  const now=romeDay();lastToday=now;
