@@ -78,7 +78,15 @@ def parse_cei(doc,d):
     if expected not in title and expected not in before: raise ValueError('Data CEI non confermata')
     rows=[clean(str(x)) for x in h.next_elements if isinstance(x,str) and x.parent.name not in {'script','style'} and clean(str(x))]
     if rows and norm(rows[0])=='messa del giorno': rows=rows[1:]
-    celebration=next((x for x in rows if len(x)>8 and norm(x) not in HEADS),'Liturgia del giorno')
+    # Only use a real liturgical observance, not accessibility or navigation labels
+    # (e.g. "Grandezza Testo") accidentally scraped from the CEI page.
+    header_rows=[]
+    for row in rows:
+        if norm(row) in {'prima lettura','seconda lettura','salmo responsoriale','vangelo'}:
+            break
+        header_rows.append(row)
+    observance=re.compile(r'\\b(?:domenica|solennit[aà]|festa|memoria|feria|settimana\\s+di\\s+(?:avvento|quaresima|pasqua)|(?:sant[oaie]|beat[oaie])\\b)', re.I)
+    celebration=next((x for x in header_rows if len(x)<160 and observance.search(x) and norm(x) not in HEADS), 'La Parola del Giorno')
     result=[]; evidence=''
     for i,label in enumerate(rows):
         if norm(label) not in {'prima lettura','seconda lettura','salmo responsoriale','vangelo'}: continue
