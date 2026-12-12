@@ -7,6 +7,12 @@
   "catalog_scope": "verified_seed_and_feed",
   "videos": [
     {
+      "id": "lIbusiI1w_w",
+      "title": "Monte, valle, strada. Una conversione d’Avvento - don Luigi Maria Epicoco",
+      "description": "Incontro tenuto nella Parrocchia San Clemente Papa a Roma, l'11 dicembre 2026.",
+      "published": "2026-12-11T20:39:49+00:00"
+    },
+    {
       "id": "6V6aTjMQUSI",
       "title": "“Nell’attesa della sua venuta”. Tre conversioni dall’Avvento - don Luigi Maria Epicoco",
       "description": "Catechesi tenuta nella Chiesa di San Flaviano a Basciano (TE), il 10 dicembre 2026.",
@@ -205,5 +211,5 @@
       "published": "2026-01-12"
     }
   ],
-  "updated_at": "2026-12-10T22:38:48.784672+00:00"
+  "updated_at": "2026-12-12T09:32:21.756261+00:00"
 }

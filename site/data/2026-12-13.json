@@ -17,7 +17,7 @@
     {
       "kind": "salmo responsoriale",
       "label": "Salmo Responsoriale",
-      "reference": "Lc 1,46-50.53-54",
+      "reference": "Lc 1,46-54",
       "testament": "Nuovo Testamento",
       "text": "",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261213",
@@ -55,7 +55,7 @@
     "message": "Nessuna meditazione con corrispondenza sufficientemente verificabile. Nuovo tentativo automatico.",
     "text": ""
   },
-  "updated_at": "2026-12-11T16:02:52.982853+01:00",
+  "updated_at": "2026-12-12T10:32:21.394185+01:00",
   "stale": false,
   "reader_version": 2
 }
