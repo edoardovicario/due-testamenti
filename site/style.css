@@ -73,3 +73,6 @@ html[data-liturgical-color] .topbar,html[data-liturgical-color] .bottom-nav{back
 html[data-liturgical-color] .day-meta>span{background:var(--lit-pill);color:var(--lit-pill-ink)}
 
 html[data-liturgical-color="nero"]{--bg:#d9d9d9;--green:#424242;--green-2:#515151;--sage:#e5e5e5;--warm:#eeeeee;--border:#c9c9c9;--lit-glow:#c8c8c8;--lit-pill:#e0e0e0;--lit-pill-ink:#353535}
+
+/* Liturgical metadata and date picker above the privacy panel. */
+.main > .day-meta{margin:24px auto 16px;padding:0 6px;max-width:900px}

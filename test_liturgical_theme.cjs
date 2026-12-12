@@ -43,9 +43,9 @@ test('Invalid date rejected; selection applied before data fetch',()=>{
  assert.ok(app.indexOf('DueLiturgicalTheme.apply(d)')<app.indexOf("const res=await fetch('./data/'"));
  assert.match(html,/liturgical_theme\.js\?v=29/);
  assert.match(html,/id="liturgical-season"/);
- assert.match(sw,/due-testamenti-gratis-v33/);
- assert.match(sw,/app\.js\?v=33/);
- assert.match(html,/app\.js\?v=33/);
+ assert.match(sw,/due-testamenti-gratis-v34/);
+ assert.match(sw,/app\.js\?v=34/);
+ assert.match(html,/app\.js\?v=34/);
  const css=fs.readFileSync('site/style.css','utf8');
  for(const color of ['verde','viola','bianco','rosso','rosa'])assert.ok(css.includes('html[data-liturgical-color="'+color+'"]'),color);
 });
@@ -82,4 +82,16 @@ test('Bottom navigation shows selected date in DD/MM and retains return-to-today
  assert.ok(app.indexOf('syncNavigationDate(d);const id=++requestId;')<app.indexOf("const res=await fetch('./data/'"));
  assert.ok(app.includes("$('selected-day').onclick=()=>load(romeDay());"));
  assert.match(html,/id="selected-day"[^>]*>--\/--<\/button>/);
+});
+
+test('Liturgical metadata and date picker sit immediately above the privacy section',()=>{
+ const html=fs.readFileSync('site/index.html','utf8');
+ const meta=html.match(/<div class="day-meta">[\s\S]*?<\/div>/g);
+ assert.equal(meta.length,1);
+ assert.match(meta[0],/Calendario romano · CEI/);
+ assert.match(meta[0],/id="liturgical-season"/);
+ assert.match(meta[0],/id="choose" type="date"/);
+ assert.ok(html.indexOf(meta[0])>html.indexOf('id="content"'));
+ assert.match(html,/<div class="day-meta">[\s\S]*?<\/div>\s*<section class="section-panel" aria-labelledby="privacy-heading">/);
+ assert.doesNotMatch(html.match(/<section class="intro">[\s\S]*?<\/section>/)[0],/day-meta/);
 });

@@ -80,6 +80,10 @@ jobs:
                       with urllib.request.urlopen(req,timeout=12) as res:
                           return res.read().decode('utf-8')
                   html=get('')
+                  assert re.search(r'<div class="day-meta">[\s\S]*?</div>\s*<section class="section-panel" aria-labelledby="privacy-heading">',html)
+                  intro=re.search(r'<section class="intro">[\s\S]*?</section>',html).group(0)
+                  assert 'day-meta' not in intro
+
                   assert re.search(r'id="selected-day"[^>]*>--/--</button>',html)
                   version=re.search(r'app\.js\?v=(\d+)',html).group(1)
                   js=get('app.js?v='+version)
