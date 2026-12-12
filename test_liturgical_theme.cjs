@@ -43,9 +43,9 @@ test('Invalid date rejected; selection applied before data fetch',()=>{
  assert.ok(app.indexOf('DueLiturgicalTheme.apply(d)')<app.indexOf("const res=await fetch('./data/'"));
  assert.match(html,/liturgical_theme\.js\?v=29/);
  assert.match(html,/id="liturgical-season"/);
- assert.match(sw,/due-testamenti-gratis-v38/);
- assert.match(sw,/app\.js\?v=38/);
- assert.match(html,/app\.js\?v=38/);
+ assert.match(sw,/due-testamenti-gratis-v39/);
+ assert.match(sw,/app\.js\?v=39/);
+ assert.match(html,/app\.js\?v=39/);
  const css=fs.readFileSync('site/style.css','utf8');
  for(const color of ['verde','viola','bianco','rosso','rosa'])assert.ok(css.includes('html[data-liturgical-color="'+color+'"]'),color);
 });
@@ -107,8 +107,8 @@ test('Intro subtitle remains large with compact desktop and roomier mobile spaci
  assert.match(css,/\.intro h1\{font-size:clamp\(34px,10vw,45px\);margin:21px auto 21px\}/);
  assert.match(css,/\.intro h1\{font:normal[^}]*margin:14px auto 13px/);
  assert.match(css,/\.section-caption\{margin:16px 0 20px\}/);
- assert.match(html,/style\.css\?v=38/);
- assert.match(sw,/style\.css\?v=38/);
+ assert.match(html,/style\.css\?v=39/);
+ assert.match(sw,/style\.css\?v=39/);
 });
 
 test('Mobile meditation and podcast preserve desktop side-by-side layout',()=>{
@@ -123,4 +123,15 @@ test('Mobile meditation and podcast preserve desktop side-by-side layout',()=>{
  assert.doesNotMatch(css,/\.podcast-card\{flex-direction:column/);
  assert.match(css,/\.epicoco\{display:flex;gap:25px/);
  assert.match(css,/\.podcast-card\{display:flex;align-items:flex-start;gap:25px/);
+});
+
+test('Podcast microphone uses the exact application background in every liturgical color',()=>{
+ const css=fs.readFileSync('site/style.css','utf8');
+ assert.match(css,/body\{margin:0;background:var\(--bg\)/);
+ assert.match(css,/\.podcast-icon\{[^}]*background:var\(--bg\);color:#9e783a/);
+ for(const color of ['verde','viola','bianco','rosso','rosa','nero']){
+  assert.ok(css.includes('html[data-liturgical-color="'+color+'"]{--bg:'),color);
+ }
+ const mobile=css.slice(css.lastIndexOf('@media(max-width:680px)'));
+ assert.doesNotMatch(mobile,/\.podcast-icon\{[^}]*background:/);
 });

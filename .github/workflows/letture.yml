@@ -95,6 +95,7 @@ jobs:
                   assert '.section-caption{margin:16px 0 20px}' in css
                   assert '.epicoco,.podcast-card{display:flex;flex-direction:row;align-items:flex-start' in css
                   assert '.epicoco-content,.podcast-content{display:block;flex:1;min-width:0' in css
+                  assert re.search(r'\.podcast-icon\{[^}]*background:var\(--bg\);color:#9e783a',css)
                   js=get('app.js?v='+version)
                   assert "function syncNavigationDate(d)" in js
                   assert "syncNavigationDate(d);const id=++requestId;" in js
