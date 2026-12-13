@@ -7,6 +7,12 @@
   "catalog_scope": "verified_seed_and_feed",
   "videos": [
     {
+      "id": "uf4jbu8wx4k",
+      "title": "Quale sinodalità per le aggregazioni laicali? di Don Luigi Maria Epicoco",
+      "description": "Quale sinodalità per le aggregazioni laicali? di Don Luigi Maria Epicoco\nincontro tenuto 10 dicembre 2022 presso la parrocchia dei Santi Fabiano e Venanzio a Roma",
+      "published": "2026-12-12T15:30:58+00:00"
+    },
+    {
       "id": "lIbusiI1w_w",
       "title": "Monte, valle, strada. Una conversione d’Avvento - don Luigi Maria Epicoco",
       "description": "Incontro tenuto nella Parrocchia San Clemente Papa a Roma, l'11 dicembre 2026.",
@@ -211,5 +217,5 @@
       "published": "2026-01-12"
     }
   ],
-  "updated_at": "2026-12-12T09:32:21.756261+00:00"
+  "updated_at": "2026-12-13T05:42:11.796075+00:00"
 }
