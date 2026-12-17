@@ -93,6 +93,11 @@ SUMMARIES.update({
     "Nm 24,2-7.15-17b": "Balaam contempla Israele e pronuncia una benedizione sul popolo. Nella sua profezia vede sorgere da Giacobbe una stella e uno scettro, segni di un futuro sovrano.",
     "Mt 21,23-27": "I capi dei sacerdoti e gli anziani chiedono a Gesù con quale autorità agisca. Gesù li interroga a sua volta sull’origine del battesimo di Giovanni, ma essi evitano di rispondere."
 })
+SUMMARIES.update({
+    "Sof 3,1-2.9-13": "Sofonia denuncia la ribellione della città e annuncia che Dio purificherà i popoli. In Israele resterà un popolo umile e povero, che vivrà nella fiducia e nella giustizia.",
+    "Sal 33 (34)": "Il salmista invita a lodare il Signore, che ascolta il grido dei poveri e libera chi è in difficoltà. Dio è vicino a chi soffre e offre rifugio ai suoi fedeli.",
+    "Mt 21,28-32": "Gesù racconta di due figli invitati dal padre a lavorare nella vigna: uno cambia idea e obbedisce, l’altro promette ma non va. Mostra così il valore della conversione rispetto alle sole parole."
+})
 SUMMARIES = {key(reference): preview for reference, preview in SUMMARIES.items()}
 # Only high-confidence, content-grounded scenarios. No generic keyword/theme labels.
 SCENES = (

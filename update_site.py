@@ -156,6 +156,9 @@ def repair_archived_previews():
                         if summary: r.update(summary=summary,summary_kind='preview')
                 except Exception as exc:
                     LOG.warning('Preview source unavailable %s: %s',d,exc)
+            for r in obj['readings']:
+                if r.get('summary_kind')!='preview':
+                    LOG.warning('Preview still unavailable after repair: %s %s; retry at next update',d,r.get('reference'))
             write_json(p,obj)
         except (OSError,ValueError,TypeError,KeyError,AttributeError) as exc:
             LOG.warning('Archive preview repair %s: %s',p,exc)
