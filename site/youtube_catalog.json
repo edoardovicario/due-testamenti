@@ -7,6 +7,36 @@
   "catalog_scope": "verified_seed_and_feed",
   "videos": [
     {
+      "id": "SxHAJKo-PfY",
+      "title": "L'Annunciazione come pedagogia del Natale - don Luigi Maria Epicoco",
+      "description": "Catechesi tenuta nella Cattedrale di Altamura, il 16 dicembre 2026.",
+      "published": "2026-12-16T21:59:36+00:00"
+    },
+    {
+      "id": "JurN0lkzTGM",
+      "title": "Sinodalità cuore della vita consacrata - Don Luigi Maria Epicoco",
+      "description": "\"Sinodalità cuore della vita consacrata\" di Don Luigi Maria Epicoco, catechesi tenuta al Convegno della missione apostolica delle Pie Discepole del Divin Maestro - Provincia Italia, 8 ottobre 2022 a Roma",
+      "published": "2026-12-16T17:59:05+00:00"
+    },
+    {
+      "id": "_m97AhhSm7U",
+      "title": "Un posto dove accogliere Gesù - Don Luigi Maria Epicoco",
+      "description": "",
+      "published": "2026-12-15T17:02:29+00:00"
+    },
+    {
+      "id": "nmEqPkxzWlU",
+      "title": "Che cos'è la gioia cristiana? - Don Luigi Maria Epicoco",
+      "description": "\"Che cos'è la gioia cristiana?\" - Don Luigi Maria Epicoco catechesi tenuta a Roma il 25 settembre 2022",
+      "published": "2026-12-14T11:20:15+00:00"
+    },
+    {
+      "id": "nicEQEmWvLM",
+      "title": "Omelia di don Luigi Maria Epicoco - III Domenica di Avvento",
+      "description": "Omelia di don Luigi Maria Epicoco - III Domenica di Avvento, tenuta nella Parrocchia San Francesco di Paola a L'Aquila, il 13 dicembre 2026.",
+      "published": "2026-12-13T11:11:32+00:00"
+    },
+    {
       "id": "uf4jbu8wx4k",
       "title": "Quale sinodalità per le aggregazioni laicali? di Don Luigi Maria Epicoco",
       "description": "Quale sinodalità per le aggregazioni laicali? di Don Luigi Maria Epicoco\nincontro tenuto 10 dicembre 2022 presso la parrocchia dei Santi Fabiano e Venanzio a Roma",
@@ -217,5 +247,5 @@
       "published": "2026-01-12"
     }
   ],
-  "updated_at": "2026-12-13T05:42:11.796075+00:00"
+  "updated_at": "2026-12-17T19:22:48.272732+00:00"
 }
