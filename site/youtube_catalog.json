@@ -7,6 +7,12 @@
   "catalog_scope": "verified_seed_and_feed",
   "videos": [
     {
+      "id": "caDCCpjMUtU",
+      "title": "Dio ci ha amati per primo - don Luigi Maria Epicoco",
+      "description": "",
+      "published": "2026-12-18T14:41:18+00:00"
+    },
+    {
       "id": "SxHAJKo-PfY",
       "title": "L'Annunciazione come pedagogia del Natale - don Luigi Maria Epicoco",
       "description": "Catechesi tenuta nella Cattedrale di Altamura, il 16 dicembre 2026.",
@@ -247,5 +253,5 @@
       "published": "2026-01-12"
     }
   ],
-  "updated_at": "2026-12-17T19:22:48.272732+00:00"
+  "updated_at": "2026-12-18T19:04:18.614035+00:00"
 }
