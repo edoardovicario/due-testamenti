@@ -43,9 +43,9 @@ test('Invalid date rejected; selection applied before data fetch',()=>{
  assert.ok(app.indexOf('DueLiturgicalTheme.apply(d)')<app.indexOf("const res=await fetch('./data/'"));
  assert.match(html,/liturgical_theme\.js\?v=29/);
  assert.match(html,/id="liturgical-season"/);
- assert.match(sw,/due-testamenti-gratis-v48/);
- assert.match(sw,/app\.js\?v=48/);
- assert.match(html,/app\.js\?v=48/);
+ assert.match(sw,/due-testamenti-gratis-v49/);
+ assert.match(sw,/app\.js\?v=49/);
+ assert.match(html,/app\.js\?v=49/);
  const css=fs.readFileSync('site/style.css','utf8');
  for(const color of ['verde','viola','bianco','rosso','rosa'])assert.ok(css.includes('html[data-liturgical-color="'+color+'"]'),color);
 });
@@ -144,13 +144,13 @@ test('Reading cards display narrative previews and never scraped titles or techn
  const start=app.indexOf("const preview=make('div','reading-preview');");
  const end=app.indexOf("const details=make('details'",start);
  assert.ok(start>=0&&end>start);
- const snippet=app.slice(start,end);
+ const snippet=app.slice(app.indexOf("function passagePreview("),app.indexOf("function render(data"))+app.slice(start,end);
  const render=vm.runInNewContext('(r)=>{const a={children:[],append(x){this.children.push(x)}};const make=(tag,cls,text)=>({tag,cls,text,children:[],append(x){this.children.push(x)}});'+snippet+'return a.children;}');
  const preview=render({summary:'Elia compie prodigi e annuncia la riconciliazione del popolo.',summary_kind:'preview'});
  assert.equal(preview[0].children[0].text,'ANTEPRIMA');
  assert.match(preview[0].children[1].text,/Elia/);
  for(const r of [{summary:'display subtitle/ if di controllo.',summary_kind:'heading'},{summary:'display subtitle/ if di controllo.',summary_kind:'preview'},{summary:'',summary_kind:'unavailable'}]){
-  assert.match(render(r)[0].children[1].text,/Riassunto non disponibile/);
+  const text="Il salmista ricorda con gioia le promesse fatte al suo popolo."; assert.equal(render({...r,text})[0].children[1].text,text);
  }
 });
 
@@ -159,4 +159,20 @@ test('Meditation reader retains source credit but omits authorization sentence',
  const js=require('node:fs').readFileSync(require('node:path').join(__dirname,'site','app.js'),'utf8');
  assert.ok(js.includes("Testo integrale del commento di don Luigi Maria Epicoco. Fonte: Famiglia Cristiana."));
  assert.ok(!js.includes("Il testo è riprodotto sulla base dell’autorizzazione comunicata al gestore di Due Testamenti."));
+});
+
+test('Reject mixed days and comments on another Gospel even in local copies',()=>{
+ const js=fs.readFileSync('site/app.js','utf8');
+ const {validCard,gospelComment}=vm.runInNewContext(js.slice(js.indexOf('function validCard('),js.indexOf('function render(data'))+';({validCard,gospelComment})');
+ const data=JSON.parse(fs.readFileSync('site/data/2026-12-20.json','utf8'));
+ assert.ok(validCard(data,data.date));
+ data.readings[0].liturgical_text_date='2026-12-19';
+ assert.equal(validCard(data,data.date),false);
+ const reference=data.readings.find(r=>r.kind==='vangelo').reference;
+ data.comment={reference,status:'matched',source:'Famiglia Cristiana',comment_date:'2026-12-08',archived:true};
+ assert.equal(gospelComment(data).status,'matched');
+ for(const match_kind of ['general','overlap','exact']){
+  Object.assign(data.comment,{match_kind,source_reference:'Mt 1,18-24'});
+  assert.equal(gospelComment(data).status,'pending');
+ }
 });
