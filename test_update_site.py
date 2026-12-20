@@ -36,6 +36,13 @@ class UpdateTests(unittest.TestCase):
         patcher=patch.object(u,'DATA',Path(self.tmp.name));patcher.start();self.addCleanup(patcher.stop)
         self.d=date(2026,11,21)
         self.obj=json.loads((u.ROOT/'verified_example.json').read_text())
+    def test_archive_link_date(self):
+        c=self.obj['comment']
+        c.update(source='Cerco il Tuo volto',url='https://www.cercoiltuovolto.it/don-luigi-maria-epicoco-commento-al-vangelo-del-21-dicembre-2018/')
+        u.date_archive_link(self.obj)
+        self.assertEqual(self.obj['comment']['comment_date'],'2018-12-21')
+        self.assertTrue(self.obj['comment']['archived'])
+
     def test_mismatched_reference_rejected(self):
         self.obj['comment']['reference']='Lc 21,1-4'
         self.assertFalse(u.valid(self.obj,self.d))

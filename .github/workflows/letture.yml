@@ -116,7 +116,7 @@ jobs:
                   assert 'key(c.source_reference??c.reference)===key(ref)' in js
                   assert 'DueBibleGet.get' not in js
                   assert 'cei_reader.js' not in html
-                  assert 'due-testamenti-gratis-v49' in get('sw.js')
+                  assert 'due-testamenti-gratis-v50' in get('sw.js')
                   assert "r.summary_kind==='preview'" in js
                   assert 'passagePreview(r)' in js
                   from datetime import datetime

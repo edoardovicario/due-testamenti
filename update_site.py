@@ -7,7 +7,8 @@ from concurrent.futures import ThreadPoolExecutor
 # Limit publication to validated passages from the official dated CEI page.
 os.environ['AUTHORIZED_CEI_TEXT'] = '1'
 os.environ['AUTHORIZED_EPICOCO_TEXT'] = '0'
-from service import exact_comment, refresh, today, ROME, ROOT, refkey, allowed_url, safe_ep, safe_fc, find_fc_comment, find_fc_archive, current_fc, archived_fc, archive_priority, fetch, date_url, parse_cei, LITURGICAL_COLORS
+from urllib.parse import urlparse
+from service import text_dates, exact_comment, refresh, today, ROME, ROOT, refkey, allowed_url, safe_ep, safe_fc, find_fc_comment, find_fc_archive, current_fc, archived_fc, archive_priority, fetch, date_url, parse_cei, LITURGICAL_COLORS
 from reader import enrich_readings, VERSION, verified_cei_reading
 
 DATA = ROOT / 'site' / 'data'
@@ -18,6 +19,13 @@ def check_comment(obj):
     c=obj.get('comment') or {}
     if not exact_comment(c,ref):
         obj['comment']=dict(status='pending',reference=ref,message='In attesa di una meditazione verificata su questo passo.')
+
+def date_archive_link(obj):
+    c=obj.get('comment') or {}
+    if c.get('source')=='Cerco il Tuo volto' and safe_ep(c.get('url','')):
+        dates=text_dates(urlparse(c['url']).path.replace('-',' '))
+        if len(dates)==1 and dates[0].isoformat()<=obj['date']:
+            c.update(comment_date=dates[0].isoformat(),archived=dates[0].isoformat()<obj['date'])
 
 def read_day(d):
     try:
@@ -151,6 +159,7 @@ def repair_archived_previews():
             obj=json.loads(p.read_text(encoding='utf-8'))
             d=date.fromisoformat(p.stem)
             check_comment(obj)
+            date_archive_link(obj)
             if not valid(obj,d): continue
             backfill_readings(obj,d)
             enrich_readings(obj)

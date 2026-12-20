@@ -194,7 +194,7 @@ function render(data,offline=false){
  }
  const c=data.comment; $('comment-ref').textContent='Vangelo: '+c.reference; $('comment-text').textContent=''; const epHref=safeLink(c.url,'ep'); const authorized=c.status==='matched'&&c.source==='Famiglia Cristiana'&&epHref&&typeof c.text==='string'&&c.text.trim();setMeditation(c.status==='matched'&&epHref?epHref:null,authorized?c.text:null);$('ep-link').hidden=c.status!=='matched'||!epHref;$('ep-link').removeAttribute('href');
  const archiveDate=typeof c.comment_date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(c.comment_date)&&Number.isFinite(Date.parse(c.comment_date+'T12:00:00Z'))?c.comment_date:null;
- const archiveNotice=authorized&&c.archived&&archiveDate?'Meditazione d’archivio del '+printDate(archiveDate)+' sullo stesso passo. In attesa del commento della data selezionata.':'';
+ const archiveNotice=epHref&&c.archived&&archiveDate?'Meditazione d’archivio del '+printDate(archiveDate)+' sullo stesso passo. In attesa del commento della data selezionata.':'';
  $('comment-archive').textContent=archiveNotice;$('comment-archive').hidden=!archiveNotice;
  const editor=c.source==='Famiglia Cristiana'?'Famiglia Cristiana (Gruppo Editoriale San Paolo)':'Cerco il Tuo volto';
  $('ep-reader-note').textContent='Testo integrale del commento di don Luigi Maria Epicoco. Fonte: Famiglia Cristiana.'+(archiveNotice?' '+archiveNotice:'');
