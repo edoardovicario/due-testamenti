@@ -51,6 +51,10 @@ class Checks(unittest.TestCase):
         self.assertIsNone(liturgical_color(['Prima Lettura','Colore Liturgico rosso']))
         data,_=parse_cei(soup(CEI.replace('Festa di prova</h3>','Festa di prova</h3><p>Colore Liturgico <span>Rosso</span></p>')),date(2026,11,21))
         self.assertEqual(data['liturgical_color'],'rosso')
+    def test_first_is_not_twenty_first(self):
+        with self.assertRaises(ValueError):
+            parse_cei(soup(CEI),date(2026,11,1))
+
     def test_wrong_date(self):
         with self.assertRaises(ValueError):parse_cei(soup(CEI),date(2026,11,22))
     def test_wrong_comment_even_if_gospel_present(self):

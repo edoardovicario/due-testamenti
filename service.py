@@ -135,10 +135,9 @@ def parse_cei(doc,d):
     # Verify date in the liturgical content or document title, never the header's current date alone.
     h=next((x for x in doc.find_all(['h1','h2','h3']) if norm(x.get_text(' ',strip=True))=='messa del giorno'),None)
     if h is None: raise ValueError('Messa del giorno assente')
-    expected=f'{d.day} {MONTHS[d.month-1]} {d.year}'
     title=norm(doc.title.get_text(' ',strip=True)) if doc.title else ''
     before=' '.join(norm(str(x)) for x in list(h.previous_elements)[:35] if isinstance(x,str))
-    if expected not in title and expected not in before: raise ValueError('Data CEI non confermata')
+    if d not in (text_dates(title) or text_dates(before)): raise ValueError('Data CEI non confermata')
     rows=[clean(str(x)) for x in h.next_elements if isinstance(x,str) and not isinstance(x,Comment) and x.parent.name not in {'script','style'} and clean(str(x))]
     rows=[row for row in rows if not re.search(r'display\s+subtitle|if\s+di\s+controllo|^grandezza\s+testo$',row,re.I)]
     if rows and norm(rows[0])=='messa del giorno': rows=rows[1:]
@@ -235,10 +234,10 @@ FC_VERIFIED = {
 def fc_matches(doc,d,ref):
     """Exact liturgical day, year, author and Gospel reference: no text copied."""
     h=doc.find('h1')
-    if not h or f'{d.day} {MONTHS[d.month-1]}' not in norm(h.get_text(' ',strip=True)):
+    if not h or not re.search(r'\b0?'+str(d.day)+' '+MONTHS[d.month-1]+r'\b',norm(h.get_text(' ',strip=True))):
         return False
     content=norm(doc.get_text(' ',strip=True))
-    return (f'{d.day} {MONTHS[d.month-1]} {d.year}' in content
+    return (d in text_dates(content)
             and 'don luigi maria epicoco' in content
             and has_reference(doc,ref))
 
@@ -443,7 +442,7 @@ def find_fc_comment(client,d,ref,existing_url=None):
         day=f'{d.day}-{MONTHS[d.month-1]}'
         for a in index.find_all('a',href=True):
             url=urljoin(FC+'/',a['href'])
-            if safe_fc(url) and day in urlparse(url).path:
+            if safe_fc(url) and re.search(r'(?<!\d)0?'+day+r'\b',urlparse(url).path):
                 candidates.append(url)
     except Exception as exc:
         LOG.info('FC listing unavailable: %s',exc)
