@@ -133,7 +133,29 @@ function dailyTitle(value){
  const invalid=/^(?:grandezza\s+testo|liturgia\s+del\s+giorno|la\s+parola\s+(?:di\s+oggi|del\s+giorno)|messa\s+del\s+giorno)$/i;
  return title&&!invalid.test(title)?title:'La Parola del Giorno';
 }
+function validCard(data,d){
+ if(data?.date!==d||!Array.isArray(data.readings))return false;
+ const href='https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia='+d.replaceAll('-','');
+ return ['prima lettura','vangelo'].every(kind=>data.readings.some(r=>r.kind===kind))&&
+  data.readings.every(r=>r.liturgical_text_version===1&&r.liturgical_text_date===data.date&&r.liturgical_text_reference===r.reference&&r.url===href&&typeof r.text==='string'&&r.text.trim()&&typeof r.introduction==='string'&&r.introduction.trim()&&(r.kind==='salmo responsoriale'?r.closing==='':typeof r.closing==='string'&&r.closing.replace(/\.$/,'')===(r.kind==='vangelo'?'Parola del Signore':'Parola di Dio')));
+}
+function gospelComment(data){
+ const ref=data.readings.find(r=>r.kind==='vangelo').reference;
+ const key=s=>String(s||'').toLowerCase().replace(/\s/g,'').replaceAll('–','-').replaceAll(':',',');
+ const c=data.comment;
+ if(c?.status==='matched'&&(!c.match_kind||c.match_kind==='exact')&&key(c.reference)===key(ref)
+    &&key(c.source_reference??c.reference)===key(ref)
+    &&(c.archived?/^\d{4}-\d{2}-\d{2}$/.test(c.comment_date)&&c.comment_date<data.date:
+       c.comment_date===data.date||(!c.comment_date&&c.source!=='Famiglia Cristiana')))return c;
+ return {reference:ref,status:'pending',message:'In attesa di una meditazione di don Luigi Maria Epicoco su '+ref+'.'};
+}
+function passagePreview(r){
+ const body=r.text.replace(/^R\.\s*/gm,'').replace(/\s+/g,' ').trim();
+ const sentence=body.split(/(?<=[.!?])\s+/).find(s=>s.length>=45&&s.length<=300);
+ return sentence||(body.length<=300?body:body.slice(0,300).replace(/\s+\S*$/,'')+'…');
+}
 function render(data,offline=false){
+ data={...data,comment:gospelComment(data)};
  globalThis.DueLiturgicalTheme.apply(data.date,data);
  $('title').textContent=dailyTitle(data.celebration);
  const openReadings=new Set([...$('readings').querySelectorAll('details[open]')].map(el=>el.dataset.key));
@@ -145,8 +167,8 @@ function render(data,offline=false){
   const preview=make('div','reading-preview');
   preview.append(make('p','overline','ANTEPRIMA'));
   const summary=typeof r.summary==='string'?r.summary.trim():'';
-  const validPreview=r.summary_kind==='preview'&&summary&&!/display\s+subtitle|if\s+di\s+controllo|grandezza\s+testo|nel brano emergono questi temi/i.test(summary);
-  preview.append(make('p','reading-summary',validPreview?summary:'Riassunto non disponibile al momento. Puoi leggere il brano completo qui sotto.'));
+  const validPreview=r.summary_kind==='preview'&&summary.length>=35&&!/riassunto non disponibile|display\s+subtitle|if\s+di\s+controllo|grandezza\s+testo|nel brano emergono questi temi/i.test(summary);
+  preview.append(make('p','reading-summary',validPreview?summary:passagePreview(r)));
   a.append(preview);
   const details=make('details','reading-details');details.dataset.key=data.date+'|'+r.kind+'|'+r.reference;details.open=openReadings.has(details.dataset.key);
   const toggle=make('summary','reader-toggle','Leggi il testo');details.append(toggle);
@@ -161,11 +183,6 @@ function render(data,offline=false){
   function openReader(){
    if(attempted)return;
    attempted=true;
-   const verified=r.liturgical_text_version===1&&r.liturgical_text_date===data.date&&r.liturgical_text_reference===r.reference&&r.url===href&&typeof r.text==='string'&&r.text.trim()&&typeof r.introduction==='string'&&r.introduction.trim()&&(r.kind==='salmo responsoriale'?r.closing==='':typeof r.closing==='string'&&r.closing.replace(/\.$/,'')===(r.kind==='vangelo'?'Parola del Signore':'Parola di Dio'));
-   if(!verified){
-    status.textContent='Il testo ufficiale di questa lettura non è ancora stato sincronizzato. Aggiorna la scheda; non vengono mostrati versetti ricostruiti.';
-    return;
-   }
    passage.replaceChildren(make('p','reading-introduction',r.introduction),make('div','body-reading liturgical-passage',r.text));
    if(r.closing)passage.append(make('p','reading-introduction',r.closing));
    credit.hidden=false;
@@ -177,8 +194,7 @@ function render(data,offline=false){
  }
  const c=data.comment; $('comment-ref').textContent='Vangelo: '+c.reference; $('comment-text').textContent=''; const epHref=safeLink(c.url,'ep'); const authorized=c.status==='matched'&&c.source==='Famiglia Cristiana'&&epHref&&typeof c.text==='string'&&c.text.trim();setMeditation(c.status==='matched'&&epHref?epHref:null,authorized?c.text:null);$('ep-link').hidden=c.status!=='matched'||!epHref;$('ep-link').removeAttribute('href');
  const archiveDate=typeof c.comment_date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(c.comment_date)&&Number.isFinite(Date.parse(c.comment_date+'T12:00:00Z'))?c.comment_date:null;
- const relatedRef=['overlap','general'].includes(c.match_kind)&&typeof c.source_reference==='string'&&c.source_reference!==c.reference?c.source_reference:null;
- const archiveNotice=authorized&&c.archived&&archiveDate&&archiveDate<data.date?'Meditazione d’archivio del '+printDate(archiveDate)+(relatedRef?(c.match_kind==='general'?' · Meditazione di approfondimento su '+relatedRef+' (non è il commento specifico al Vangelo del giorno)':' · Commento su '+relatedRef+' (versetti in comune con il Vangelo del giorno)'):'')+(c.published_date&&c.published_date!==archiveDate&&/^\d{4}-\d{2}-\d{2}$/.test(c.published_date)&&Number.isFinite(Date.parse(c.published_date+'T12:00:00Z'))?' (pubblicata il '+printDate(c.published_date)+')':'')+'. In attesa del commento della data selezionata.':'';
+ const archiveNotice=authorized&&c.archived&&archiveDate?'Meditazione d’archivio del '+printDate(archiveDate)+' sullo stesso passo. In attesa del commento della data selezionata.':'';
  $('comment-archive').textContent=archiveNotice;$('comment-archive').hidden=!archiveNotice;
  const editor=c.source==='Famiglia Cristiana'?'Famiglia Cristiana (Gruppo Editoriale San Paolo)':'Cerco il Tuo volto';
  $('ep-reader-note').textContent='Testo integrale del commento di don Luigi Maria Epicoco. Fonte: Famiglia Cristiana.'+(archiveNotice?' '+archiveNotice:'');
@@ -192,8 +208,8 @@ function render(data,offline=false){
  $('content').hidden=false; $('status').hidden=!(offline||data.stale); $('status').textContent='Copia disponibile per questa stessa data. La verifica o la connessione online non è al momento disponibile.';
 }
 async function load(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;syncNavigationDate(d);const id=++requestId;resetPodcast();loadingDay=d;if(d!==selected)setMeditation(null);selected=d;onToday=d===romeDay();globalThis.DueLiturgicalTheme.apply(d);$('date').textContent=printDate(d);$('choose').value=d;$('cei').href='https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia='+d.replaceAll('-','');$('status').hidden=false;$('status').textContent='Caricamento delle letture e della meditazione…';$('content').hidden=true;$('title').textContent='La Parola del Giorno';
- try{const res=await fetch('./data/'+d+'.json',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(15000):undefined});if(!res.ok)throw Error('Fonti non disponibili');const data=await res.json();if(data.date!==d)throw Error('Data diversa');if(offlineOpt)store.set('due-testamenti:day:'+d,JSON.stringify(data));if(id===requestId)render(data);}
- catch(e){if(id!==requestId)return;let cached=null;try{if(offlineOpt)cached=JSON.parse(store.get('due-testamenti:day:'+d));}catch{}if(cached&&cached.date===d)render(cached,true);else $('status').textContent='Scheda non ancora disponibile per questa data. Puoi leggere i testi ufficiali CEI dal collegamento qui sotto. Gli aggiornamenti automatici vengono eseguiti più volte al giorno. Non mostriamo letture di un giorno diverso.';}
+ try{const res=await fetch('./data/'+d+'.json',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(15000):undefined});if(!res.ok)throw Error('Fonti non disponibili');const data=await res.json();if(id!==requestId)return;if(!validCard(data,d))throw Error('Data diversa');if(offlineOpt)store.set('due-testamenti:day:'+d,JSON.stringify(data));if(id===requestId)render(data);}
+ catch(e){if(id!==requestId)return;let cached=null;try{if(offlineOpt)cached=JSON.parse(store.get('due-testamenti:day:'+d));}catch{}if(validCard(cached,d))render(cached,true);else $('status').textContent='Scheda non ancora disponibile per questa data. Puoi leggere i testi ufficiali CEI dal collegamento qui sotto. Gli aggiornamenti automatici vengono eseguiti più volte al giorno. Non mostriamo letture di un giorno diverso.';}
  finally{if(id===requestId)loadingDay=null;}}
 $('choose').onchange=e=>{if(e.target.value)load(e.target.value);};$('prev').onclick=()=>load(add(selected,-1));$('next').onclick=()=>load(add(selected,1));$('selected-day').onclick=()=>load(romeDay());$('retry').onclick=()=>load(selected);
 if('serviceWorker' in navigator){
@@ -214,11 +230,20 @@ function openToday(){
 }
 function tick(){
  const now=romeDay();
- if(now!==lastToday){lastToday=now;if(onToday&&!document.hidden)openToday();}
+ if(now!==lastToday&&!document.hidden)openToday();
 }
+function scheduleMidnight(){
+ const now=new Date();
+ const parts=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(now);
+ const {hour,minute,second}=Object.fromEntries(parts.map(p=>[p.type,Number(p.value)]));
+ const delay=(86400-hour*3600-minute*60-second)*1000-now.getMilliseconds();
+ setTimeout(()=>{tick();scheduleMidnight();},Math.min(delay+50,3600000));
+}
+scheduleMidnight();
 setInterval(tick,15000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(onToday)openToday();else globalThis.DueLiturgicalTheme.apply(selected);}});
-window.addEventListener('pageshow',e=>{if(e.persisted){if(onToday)openToday();else globalThis.DueLiturgicalTheme.apply(selected);}});
+window.addEventListener('focus',tick);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(onToday||romeDay()!==lastToday)openToday();else globalThis.DueLiturgicalTheme.apply(selected);}});
+window.addEventListener('pageshow',e=>{if(e.persisted){if(onToday||romeDay()!==lastToday)openToday();else globalThis.DueLiturgicalTheme.apply(selected);}});
 window.addEventListener('online',()=>{if(onToday&&!document.hidden)openToday();});
 setInterval(()=>{if(onToday&&!document.hidden)openToday();},1800000);
 openToday();

@@ -225,6 +225,8 @@ def safe_fc(url):
 
 # Preverified original pages: only reference URLs, no article text.
 FC_VERIFIED = {
+    '2026-12-18': ('Mt 1,18-24', FC+'/la-fede-comincia-nel-cuore-per-arrivare-sino-alle-mani-18-dicembre-uksv4fud'),
+    '2026-12-19': ('Lc 1,5-25', FC+'/affidarsi-non-rassegnarsi-19-dicembre-uksv4fud'),
     '2026-11-24': ('Lc 21,5-11', FC+'/lamore-che-abbiamo-dato-ci-sopravvivra-24-novembre-uksv4fud'),
     '2026-11-25': ('Lc 21,12-19', FC+'/dio-si-prende-cura-di-noi-mentre-siamo-nella-tempesta-25-novembre-uksv4fud'),
     '2026-11-26': ('Lc 21,20-28', FC+'/il-signore-non-ci-lascia-soli-nel-buio-26-novembre-uksv4fud'),
@@ -292,6 +294,17 @@ def fc_article_dates(doc,ref):
         if refkey(ref) in gospel_refs(line):
             dates=text_dates(line)
             if dates: return dates[0],published
+    # Titoli e rubriche spesso omettono l’anno e vengono pubblicati la sera prima.
+    if published:
+        h=article.find('h1') or doc.find('h1')
+        labels=[line for line in lines(article) if refkey(ref) in gospel_refs(line)]
+        if h: labels.append(h.get_text(' ',strip=True))
+        for label in labels:
+            if text_dates(label): continue
+            for delta in (0,1,-1):
+                day=published+timedelta(days=delta)
+                if re.search(r'\b0?'+str(day.day)+r'\s+'+MONTHS[day.month-1]+r'\b',label,re.I):
+                    return day,published
     # Related official daily Gospel link explicitly identifies the liturgical date.
     for a in article.find_all('a',href=True)+doc.find_all('a',href=True):
         if '/fede-spiritualita/vangelo-del-giorno/' not in a['href']: continue
@@ -305,9 +318,9 @@ def fc_article_dates(doc,ref):
     return None,published
 
 def fc_result(doc,d,ref,url,archive=False,expected=None):
-    if not safe_fc(url) or not has_reference(doc,ref): return None
+    if not safe_fc(url): return None
     article=doc.select_one('article.article-opinion') or doc.find('article')
-    if article is None or 'don luigi maria epicoco' not in norm(article.get_text(' ',strip=True)): return None
+    if article is None or not has_reference(article,ref) or 'don luigi maria epicoco' not in norm(article.get_text(' ',strip=True)): return None
     lit,pub=fc_article_dates(doc,ref)
     if lit is None and not archive and fc_matches(doc,d,ref):
         # Older templates have no machine-readable date, but the article itself
@@ -325,108 +338,22 @@ def fc_result(doc,d,ref,url,archive=False,expected=None):
                 permission='Riproduzione autorizzata secondo quanto comunicato dal gestore dell’app',
                 method='Data liturgica e riferimento evangelico verificati sulla pagina originale')
 
-def gospel_verses(ref):
-    """Expand simple, single-chapter Gospel references for comparison only."""
-    m=re.fullmatch(r'(Mt|Mc|Lc|Gv)\s*(\d{1,2})\s*,\s*(\d{1,3}(?:-\d{1,3})?(?:[.;]\d{1,3}(?:-\d{1,3})?)*)',ref.strip(),re.I)
-    if not m: return set()
-    verses=set()
-    for part in re.split(r'[.;]',m[3]):
-        start,_,end=part.partition('-')
-        lo=int(start); hi=int(end or start)
-        if not 1<=lo<=hi<=200: return set()
-        verses.update((m[1].lower(),int(m[2]),n) for n in range(lo,hi+1))
-    return verses
-
-# Manually checked publisher URL for the main passage of the third Sunday of Advent B.
-FC_RELATED_SEEDS={
-    'gv1,6-8.19-28': [('2025-01-02','Gv 1,19-28',FC+'/riconoscersi-segno-e-non-fine-per-una-vita-autentica-dffx7ews')],
-}
-
-def overlap_score(target,original):
-    a,b=gospel_verses(target),gospel_verses(original)
-    if not a or not b: return 0
-    return len(a&b)/len(a|b)
+def exact_comment(c,ref):
+    return (c.get('match_kind','exact')=='exact' and refkey(c.get('reference',''))==refkey(ref)
+            and refkey(c.get('source_reference',c.get('reference','')))==refkey(ref))
 
 def archive_priority(comment,ref):
-    if not comment: return (0,0,'')
-    original=comment.get('source_reference',comment.get('reference',''))
-    exact=refkey(original)==refkey(ref)
-    return (3 if exact else 2 if comment.get('match_kind')=='overlap' else 1,
-            1 if exact else overlap_score(ref,original),comment.get('comment_date',''))
-
-def find_fc_general(d,ref,existing=None):
-    """Last resort: a genuinely published meditation, never attributed to the
-    selected Gospel when its reference differs. Prefer relevant themes."""
-    stop=set('della delle degli dello nella nelle nello dalla dalle dalla alla alle allo come quando questo questa quello quella sono essere anche dalla della giorno vangelo gesu signore dio dice ogni tutto tutti fatto fare loro nostro nella quello'.split())
-    def words(value):
-        return {w for w in norm(value).split() if len(w)>=5 and w not in stop}
-    target=brief(ref)[0]
-    try:
-        card=json.loads((ROOT/'site'/'data'/(d.isoformat()+'.json')).read_text(encoding='utf-8'))
-        target+=' '+next((r.get('summary','') for r in card.get('readings',[]) if r.get('kind')=='vangelo'),'')
-    except (OSError,ValueError,TypeError): pass
-    tokens=words(target)
-    options=[]
-    if existing and archived_fc(existing,d,ref):
-        options.append(((0,False,existing['comment_date']),existing))
-    for p in (ROOT/'site'/'data').glob('????-??-??.json'):
-        try:
-            card=json.loads(p.read_text(encoding='utf-8')); c=card.get('comment',{})
-            if c.get('status')!='matched' or c.get('source')!='Famiglia Cristiana' or not safe_fc(c.get('url','')) or not c.get('text'): continue
-            original=c.get('source_reference',c.get('reference',''))
-            day=c.get('comment_date') or (card['date'] if not c.get('archived') else None)
-            if not day or date.fromisoformat(day)>=d or not original: continue
-            exact=refkey(ref)==refkey(original)
-            overlap=overlap_score(ref,original)
-            kind='exact' if exact else 'overlap' if overlap>=0.25 else 'general'
-            candidate=dict(c,reference=ref,source_reference=original,comment_date=day,archived=True,match_kind=kind)
-            common=len(tokens & words(c['text']))
-            rank=(common,original.split()[0]==ref.split()[0],day)
-            options.append((rank,candidate))
-        except (OSError,ValueError,TypeError,KeyError,IndexError): continue
-    return max(options,key=lambda pair:(archive_priority(pair[1],ref)[:2],pair[0]),default=(None,None))[1]
-
-def find_fc_related(client,d,ref,existing=None):
-    """Use a real authorized reflection on an overlapping passage; otherwise a
-    clearly separate thematic reflection, never claim that it covers today's Gospel."""
-    best=None
-    for day,original,url in FC_RELATED_SEEDS.get(refkey(ref),[]):
-        if date.fromisoformat(day)>=d: continue
-        try:
-            candidate=fc_result(fetch(client,url),d,original,url,archive=True,expected=date.fromisoformat(day))
-            if candidate and overlap_score(ref,original)>0:
-                candidate.update(reference=ref,source_reference=original,match_kind='overlap')
-                best=candidate
-        except Exception as exc: LOG.info('FC related seed %s: %s',url,exc)
-    # Reuse known, verified FC articles stored locally, including from earlier
-    # days of this year. Preserve the source date instead of the card date.
-    for p in (ROOT/'site'/'data').glob('????-??-??.json'):
-        try:
-            card=json.loads(p.read_text(encoding='utf-8')); c=card.get('comment',{})
-            if c.get('source')!='Famiglia Cristiana' or c.get('status')!='matched' or not safe_fc(c.get('url','')) or not c.get('text'): continue
-            original=c.get('source_reference',c.get('reference',''))
-            original_day=c.get('comment_date') or (card['date'] if not c.get('archived') else None)
-            if not original_day or date.fromisoformat(original_day)>=d: continue
-            score=overlap_score(ref,original)
-            if refkey(original)==refkey(ref): kind='exact'
-            elif score>=0.25: kind='overlap'
-            else: continue
-            candidate=dict(c,reference=ref,source_reference=original,comment_date=original_day,archived=True,match_kind=kind)
-            if archive_priority(candidate,ref)>archive_priority(best,ref): best=candidate
-        except (OSError,ValueError,TypeError,KeyError): continue
-    if existing and archived_fc(existing,d,ref) and archive_priority(existing,ref)[0]>=2 and archive_priority(existing,ref)>archive_priority(best,ref):
-        best=existing
-    return best
+    return (exact_comment(comment,ref),comment.get('comment_date',''))
 
 def current_fc(comment,d):
-    return isinstance(comment,dict) and comment.get('status')=='matched' and comment.get('source')=='Famiglia Cristiana' and safe_fc(comment.get('url','')) and bool(comment.get('text')) and not comment.get('archived') and comment.get('comment_date')==d.isoformat()
+    return isinstance(comment,dict) and comment.get('status')=='matched' and comment.get('source')=='Famiglia Cristiana' and safe_fc(comment.get('url','')) and bool(comment.get('text')) and exact_comment(comment,comment.get('reference','')) and not comment.get('archived') and comment.get('comment_date')==d.isoformat()
 
 def archived_fc(comment,d,ref):
     if not isinstance(comment,dict): return False
     try: day=date.fromisoformat(comment.get('comment_date',''))
     except (ValueError,TypeError): return False
     return (comment.get('status')=='matched' and comment.get('source')=='Famiglia Cristiana' and safe_fc(comment.get('url',''))
-            and bool(comment.get('text')) and refkey(comment.get('reference',''))==refkey(ref) and day<d and (not comment.get('source_reference') or refkey(comment['source_reference'])==refkey(ref) or (comment.get('match_kind')=='overlap' and overlap_score(ref,comment['source_reference'])>=0.25) or (comment.get('match_kind')=='general' and bool(comment.get('source_reference')))))
+            and bool(comment.get('text')) and exact_comment(comment,ref) and day<d)
 
 def local_fc_archive(d,ref):
     """Reuse previously verified original publisher articles, preserving their date."""
@@ -479,8 +406,8 @@ def fc_sitemap_urls(client,d):
                 if changed.year<d.year and min(delta,372-delta)<=45: yield link,None
 
 def find_fc_archive(client,d,ref,existing=None):
-    best=max((c for c in local_fc_archive(d,ref) if archive_priority(c,ref)[0]==3),key=lambda c:c['comment_date'],default=None)
-    if existing and archived_fc(existing,d,ref) and archive_priority(existing,ref)[0]==3 and (best is None or existing['comment_date']>best['comment_date']):
+    best=max((c for c in local_fc_archive(d,ref)),key=lambda c:c['comment_date'],default=None)
+    if existing and archived_fc(existing,d,ref) and (best is None or existing['comment_date']>best['comment_date']):
         best=dict(existing,archived=True)
     for day,url in FC_ARCHIVE_SEEDS.get(refkey(ref),[]):
         expected=date.fromisoformat(day)
@@ -492,10 +419,6 @@ def find_fc_archive(client,d,ref,existing=None):
     # A verified previous-year match is retained until the daily article appears.
     # Avoid repeatedly downloading a large archive once a usable match exists.
     if best: return best
-    # For verified overlapping passages, avoid re-scanning the full sitemap on every refresh.
-    related=find_fc_related(client,d,ref,existing=existing)
-    if related and archive_priority(related,ref)[0]==3: return related
-    if related and refkey(ref) in FC_RELATED_SEEDS: return related
     try:
         candidates=list(fc_sitemap_urls(client,d))
         candidates.sort(key=lambda pair:(pair[1] or date.min,pair[0]),reverse=True)
@@ -505,7 +428,7 @@ def find_fc_archive(client,d,ref,existing=None):
                 if result and (not best or result['comment_date']>best['comment_date']): best=result
             except Exception as exc: LOG.info('FC archive article %s: %s',url,exc)
     except Exception as exc: LOG.info('FC archive unavailable: %s',exc)
-    return best or related or find_fc_general(d,ref,existing=existing)
+    return best
 
 def find_fc_comment(client,d,ref,existing_url=None):
     """Retrieve original source URL, not the protected commentary itself."""

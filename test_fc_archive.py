@@ -36,36 +36,15 @@ class ArchiveTests(unittest.TestCase):
             self.assertEqual(find_comment(object(),DAY,REF,'testo'),c)
 
 
-    def test_sunday_overlap_fallback(self):
-        from service import find_fc_related, overlap_score, archive_priority
-        target='Gv 1,6-8.19-28'; source='Gv 1,19-28'
-        d=date(2026,12,13)
-        self.assertAlmostEqual(overlap_score(target,source),10/13)
-        self.assertEqual(overlap_score(target,'Mt 1,19-28'),0)
-        with patch('service.fetch',return_value=page(ref=source,day='2 gennaio 2025',published='2025-01-01')):
-            c=find_fc_related(object(),d,target)
-        self.assertEqual(c['source_reference'],source)
-        self.assertEqual(c['reference'],target)
-        self.assertEqual(c['comment_date'],'2025-01-02')
-        self.assertEqual(c['match_kind'],'overlap')
-        self.assertTrue(archived_fc(c,d,target))
-        self.assertLess(archive_priority(c,target),archive_priority(dict(c,source_reference=target),target))
-
-
-    def test_general_fallback_preserves_original_reference(self):
-        from service import find_fc_general, archive_priority
-        from pathlib import Path
-        import tempfile,json
-        with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp); data=root/'site'/'data'; data.mkdir(parents=True)
+    def test_only_exact_archive(self):
+        for kind in ('overlap','general','exact'):
             c=fc_result(page(),DAY,REF,URL,archive=True)
-            self.assertIsNotNone(c)
-            (data/'2025-12-13.json').write_text(json.dumps({'date':'2025-12-13','comment':c}))
-            with patch('service.ROOT',root):
-                result=find_fc_general(date(2026,12,13),'Lc 1,26-38')
-            self.assertEqual(result['match_kind'],'general')
-            self.assertEqual(result['source_reference'],REF)
-            self.assertEqual(result['reference'],'Lc 1,26-38')
-            self.assertEqual(result['text'],c['text'])
-            self.assertTrue(archived_fc(result,date(2026,12,13),'Lc 1,26-38'))
-            self.assertEqual(archive_priority(result,'Lc 1,26-38')[0],1)
+            c.update(match_kind=kind,source_reference='Mt 17,10-12')
+            self.assertFalse(archived_fc(c,DAY,REF))
+            with patch('service.local_fc_archive',return_value=iter([])),patch('service.fetch',side_effect=RuntimeError()),patch('service.fc_sitemap_urls',return_value=[]):
+                self.assertIsNone(find_fc_archive(object(),DAY,REF,existing=c))
+
+    def test_day_without_year(self):
+        doc=page(day='Feria propria del 19 dicembre',published='2026-12-18')
+        self.assertIsNotNone(fc_result(doc,date(2026,12,19),REF,URL))
+        self.assertIsNone(fc_result(doc,date(2026,12,18),REF,URL))

@@ -7,17 +7,24 @@ from concurrent.futures import ThreadPoolExecutor
 # Limit publication to validated passages from the official dated CEI page.
 os.environ['AUTHORIZED_CEI_TEXT'] = '1'
 os.environ['AUTHORIZED_EPICOCO_TEXT'] = '0'
-from service import refresh, today, ROME, ROOT, refkey, allowed_url, safe_ep, safe_fc, find_fc_comment, find_fc_archive, current_fc, archived_fc, archive_priority, fetch, date_url, parse_cei, LITURGICAL_COLORS
+from service import exact_comment, refresh, today, ROME, ROOT, refkey, allowed_url, safe_ep, safe_fc, find_fc_comment, find_fc_archive, current_fc, archived_fc, archive_priority, fetch, date_url, parse_cei, LITURGICAL_COLORS
 from reader import enrich_readings, VERSION, verified_cei_reading
 
 DATA = ROOT / 'site' / 'data'
 LOG = logging.getLogger(__name__)
 
+def check_comment(obj):
+    ref=next(r['reference'] for r in obj['readings'] if r['kind']=='vangelo')
+    c=obj.get('comment') or {}
+    if not exact_comment(c,ref):
+        obj['comment']=dict(status='pending',reference=ref,message='In attesa di una meditazione verificata su questo passo.')
+
 def read_day(d):
     try:
         obj = json.loads((DATA / (d.isoformat()+'.json')).read_text(encoding='utf-8'))
+        check_comment(obj)
         return obj if valid(obj, d) else None
-    except (OSError, ValueError, TypeError, KeyError):
+    except (OSError, ValueError, TypeError, KeyError, StopIteration, AttributeError):
         return None
 
 def valid(obj, d):
@@ -77,7 +84,7 @@ def backfill_readings(obj,d):
 def update(d):
     old = read_day(d)
     # Preserve verified archived cards; retry pending cards and missing dates.
-    if old and old['comment']['status']=='matched' and not old.get('stale'):
+    if old and old['comment']['status']=='matched' and not old.get('stale') and (d!=today() or complete_cei(old,d)):
         # Upgrade an already verified card to the user's chosen publisher
         # only when that original page matches the exact Gospel and date.
         if not current_fc(old['comment'],d):
@@ -101,6 +108,7 @@ def update(d):
         return 'matched (archivio)'
     try:
         obj = refresh(d)
+        check_comment(obj)
         if not valid(obj,d): raise ValueError('Scheda non valida per la data richiesta')
         if old and old['comment']['status']=='matched' and (obj['comment']['status']!='matched' or obj.get('stale') or (current_fc(old['comment'],d) and not current_fc(obj['comment'],d)) or (archived_fc(old['comment'],d,obj['comment'].get('reference','')) and not current_fc(obj['comment'],d) and (not archived_fc(obj['comment'],d,obj['comment'].get('reference','')) or archive_priority(old['comment'],obj['comment']['reference'])>archive_priority(obj['comment'],obj['comment']['reference'])))):
             if obj.get('stale') or refkey(old['comment']['reference'])!=refkey(obj['comment']['reference']):
@@ -142,6 +150,7 @@ def repair_archived_previews():
         try:
             obj=json.loads(p.read_text(encoding='utf-8'))
             d=date.fromisoformat(p.stem)
+            check_comment(obj)
             if not valid(obj,d): continue
             backfill_readings(obj,d)
             enrich_readings(obj)
@@ -160,7 +169,7 @@ def repair_archived_previews():
                 if r.get('summary_kind')!='preview':
                     LOG.warning('Preview still unavailable after repair: %s %s; retry at next update',d,r.get('reference'))
             write_json(p,obj)
-        except (OSError,ValueError,TypeError,KeyError,AttributeError) as exc:
+        except (OSError,ValueError,TypeError,KeyError,AttributeError,StopIteration) as exc:
             LOG.warning('Archive preview repair %s: %s',p,exc)
 
 def main():

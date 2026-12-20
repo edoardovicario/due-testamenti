@@ -11,9 +11,18 @@ CEI_TEXT_VERSION=1
 PREVIEW_VERSION=1
 
 def key(s):
-    return re.sub(r'\W+', '', unicodedata.normalize('NFKD', s.lower()).encode('ascii','ignore').decode())
+    return re.sub(r'\s+', '', unicodedata.normalize('NFKD', s.lower()).encode('ascii','ignore').decode())
 
 SUMMARIES = {
+    "Ger 23,5-8": "Geremia annuncia che dalla stirpe di Davide nascerà un re giusto. Il Signore ricondurrà il suo popolo dalle terre in cui era stato disperso.",
+    "Mt 1,18-24": "Giuseppe pensa di lasciare Maria in segreto. In sogno un angelo gli rivela l’origine del bambino e Giuseppe accoglie Maria nella sua casa.",
+    "Gdc 13,2-7.24-25a": "Un angelo annuncia alla moglie di Manòach che avrà un figlio consacrato a Dio. Nasce Sansone, che inizierà a liberare Israele dai Filistei.",
+    "Lc 1,5-25": "Nel tempio Gabriele annuncia a Zaccaria che Elisabetta avrà un figlio, Giovanni. Zaccaria dubita e rimane muto fino al compimento della promessa.",
+    "2Sam 7,1-5.8b-12.14a.16": "Davide vuole costruire una casa per il Signore. Per mezzo di Natan, Dio gli promette che sarà lui a dare stabilità alla casa di Davide e al suo regno.",
+    "Sal 88 (89)": "Il salmista canta l’amore fedele del Signore e ricorda la promessa fatta a Davide di rendere stabile il suo trono per tutte le generazioni.",
+    "Rm 16,25-27": "Paolo rende gloria a Dio per il suo progetto, rimasto a lungo nascosto e ora rivelato a tutti i popoli attraverso l’annuncio di Gesù Cristo.",
+    "Ct 2,8-14": "La giovane riconosce la voce dell’amato che arriva saltando sui monti. È finito l’inverno e lui la invita a uscire con lui tra i fiori e le viti in fiore.",
+    "1Sam 1,24-28": "Anna porta il piccolo Samuele al santuario di Silo. Ricorda a Eli la preghiera con cui aveva chiesto quel figlio e lo affida al Signore per tutta la vita.",
     "Is 63,16b-17.19b;64,2-7": "Isaia si rivolge a Dio come a un padre e gli chiede di tornare vicino al suo popolo. Riconosce le colpe di Israele e ricorda che tutti sono nelle mani di Dio come l’argilla in quelle del vasaio.",
     "1Cor 1,3-9": "Paolo ringrazia Dio per i doni ricevuti dalla comunità di Corinto. Incoraggia i cristiani ad attendere la venuta di Gesù con fiducia, ricordando che Dio li sostiene ed è fedele.",
     "Mc 13,33-37": "Gesù racconta di un uomo che parte per un viaggio e affida la sua casa ai servi, chiedendo al portiere di vigilare. Invita tutti a restare pronti, perché nessuno sa quando il padrone tornerà.",
@@ -189,17 +198,28 @@ def verified_cei_reading(reading, day):
 def enrich_readings(obj):
     for reading in obj.get('readings',[]):
         reading.pop('reader',None)
-        original=reading.get('text','')
+
         if not verified_cei_reading(reading,obj.get('date')):
             reading['text']=''
             for field in ('introduction','closing','liturgical_text_version','liturgical_text_date','liturgical_text_reference'):
                 reading.pop(field,None)
         known=SUMMARIES.get(key(reading['reference']))
         if known:
+            reading.pop('summary_extract',None)
             reading['summary'],reading['summary_kind']=known,'preview'
         elif reading.get('summary_kind')!='preview' or not usable_preview(reading.get('summary','')):
             # Never keep a source heading or an interface string as a teaser.
-            reading['summary'],reading['summary_kind']=brief(reading['reference'],original)
+            reading['summary'],reading['summary_kind']=brief(reading['reference'],reading['text'])
+            if not reading['summary'] and reading['text']:
+                # Keep an extract grounded in the verified passage when the model is offline.
+                body=re.sub(r'(?m)^R[.]\s*','',reading['text'])
+                body=' '.join(body.split())
+                sentences=re.split(r'(?<=[.!?])\s+',body)
+                excerpt=next((x for x in sentences if 8<=len(x.split())<=55 and len(x)<=300),body)
+                if len(excerpt)>300 or len(excerpt.split())>55:
+                    excerpt=' '.join(excerpt.split()[:55])[:300].rsplit(' ',1)[0]+'…'
+                if not BAD_PREVIEW.search(excerpt) and len(excerpt.split())>=8:
+                    reading.update(summary=excerpt,summary_kind='preview',summary_extract=True)
         reading['preview_version']=PREVIEW_VERSION
     obj['reader_version']=VERSION
     return obj

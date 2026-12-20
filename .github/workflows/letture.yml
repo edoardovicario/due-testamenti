@@ -112,17 +112,20 @@ jobs:
                   assert 'liturgical-passage' in js
                   assert 'Meditazione d’archivio del ' in js
                   assert 'id="comment-archive"' in html
-                  assert 'Commento su ' in js
-                  assert 'Meditazione di approfondimento su ' in js
+                  assert 'gospelComment(data)' in js
+                  assert 'key(c.source_reference??c.reference)===key(ref)' in js
                   assert 'DueBibleGet.get' not in js
                   assert 'cei_reader.js' not in html
-                  assert 'due-testamenti-gratis-v48' in get('sw.js')
+                  assert 'due-testamenti-gratis-v49' in get('sw.js')
                   assert "r.summary_kind==='preview'" in js
-                  assert 'Riassunto non disponibile al momento' in js
-                  today=get('data/2026-12-12.json')
+                  assert 'passagePreview(r)' in js
+                  from datetime import datetime
+                  from zoneinfo import ZoneInfo
+                  day=datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()
+                  today=get('data/'+day+'.json')
                   import json
-                  assert all(r.get('summary_kind')=='preview' and r.get('summary') for r in json.loads(today)['readings'] if r['kind']!='salmo responsoriale')
-                  assert all(r.get('text') and r.get('introduction') and r.get('liturgical_text_date')=='2026-12-12' for r in json.loads(today)['readings'])
+                  assert all(r.get('summary_kind')=='preview' and r.get('summary') for r in json.loads(today)['readings'])
+                  assert all(r.get('text') and r.get('introduction') and r.get('liturgical_text_date')==day for r in json.loads(today)['readings'])
                   assert "function syncNavigationDate(d)" in js
                   assert "syncNavigationDate(d);const id=++requestId;" in js
                   assert " $('selected-day').onclick" in js or "$('selected-day').onclick" in js
