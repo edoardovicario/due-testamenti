@@ -7,6 +7,12 @@
   "catalog_scope": "verified_seed_and_feed",
   "videos": [
     {
+      "id": "YEA8TAxWNDU",
+      "title": "Le condizioni del Natale - Don Luigi Maria Epicoco",
+      "description": "Catechesi tenuta nella parrocchia Santa Maria dei Vergini a Napoli, il 19 dicembre 2026.",
+      "published": "2026-12-20T11:07:28+00:00"
+    },
+    {
       "id": "caDCCpjMUtU",
       "title": "Dio ci ha amati per primo - don Luigi Maria Epicoco",
       "description": "",
@@ -253,5 +259,5 @@
       "published": "2026-01-12"
     }
   ],
-  "updated_at": "2026-12-18T19:04:18.614035+00:00"
+  "updated_at": "2026-12-20T12:36:31.072959+00:00"
 }
