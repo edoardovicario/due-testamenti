@@ -25,14 +25,15 @@
       "testament": "Antico Testamento",
       "text": "R.\nQuanto sono dolci al mio palato le tue promesse!\nOppure:\nR.\nNelle tue parole, Signore, è la mia gioia.\nNella via dei tuoi insegnamenti è la mia gioia,\npiù che in tutte le ricchezze.\nI tuoi insegnamenti sono la mia delizia:\nsono essi i miei consiglieri.\nR.\nBene per me è la legge della tua bocca,\npiù di mille pezzi d’oro e d’argento.\nQuanto sono dolci al mio palato le tue promesse,\npiù del miele per la mia bocca.\nR.\nMia eredità per sempre sono i tuoi insegnamenti,\nperché sono essi la gioia del mio cuore.\nApro anelante la mia bocca,\nperché ho sete dei tuoi comandi.\nR.",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261120",
-      "summary": "",
-      "summary_kind": "unavailable",
+      "summary": "Quanto sono dolci al mio palato le tue promesse!",
+      "summary_kind": "preview",
       "introduction": "Dal Sal 118 (119)",
       "closing": "",
       "liturgical_text_version": 1,
       "liturgical_text_date": "2026-11-20",
       "liturgical_text_reference": "Sal 118 (119)",
-      "preview_version": 1
+      "preview_version": 1,
+      "summary_extract": true
     },
     {
       "kind": "vangelo",

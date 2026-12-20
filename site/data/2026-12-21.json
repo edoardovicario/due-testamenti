@@ -54,11 +54,16 @@
   ],
   "source": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261221",
   "comment": {
-    "status": "pending",
+    "status": "matched",
+    "author": "don Luigi Maria Epicoco",
     "reference": "Lc 1,39-45",
-    "message": "In attesa di una meditazione verificata su questo passo."
+    "url": "https://www.cercoiltuovolto.it/don-luigi-maria-epicoco-commento-al-vangelo-del-21-dicembre-2018/",
+    "source": "Cerco il Tuo volto",
+    "archived": true,
+    "text": "",
+    "method": "Riferimento esatto e confronto testuale del commento"
   },
-  "updated_at": "2026-12-19T00:46:48.734081+01:00",
+  "updated_at": "2026-12-20T14:56:20.729760+01:00",
   "stale": false,
   "reader_version": 3
 }

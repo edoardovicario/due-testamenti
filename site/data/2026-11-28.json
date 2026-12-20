@@ -25,14 +25,15 @@
       "testament": "Antico Testamento",
       "text": "R.\nMarána tha! Vieni, Signore Gesù!\nOppure:\nR.\nVieni, Signore Gesù!\nVenite, cantiamo al Signore,\nacclamiamo la roccia della nostra salvezza.\nAccostiamoci a lui per rendergli grazie,\na lui acclamiamo con canti di gioia.\nR.\nPerché grande Dio è il Signore,\ngrande re sopra tutti gli dèi.\nNella sua mano sono gli abissi della terra,\nsono sue le vette dei monti.\nSuo è il mare, è lui che l’ha fatto;\nle sue mani hanno plasmato la terra.\nR.\nEntrate: prostràti, adoriamo,\nin ginocchio davanti al Signore che ci ha fatti.\nÈ lui il nostro Dio\ne noi il popolo del suo pascolo,\nil gregge che egli conduce.\nR.",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261128",
-      "summary": "",
-      "summary_kind": "unavailable",
+      "summary": "Venite, cantiamo al Signore, acclamiamo la roccia della nostra salvezza.",
+      "summary_kind": "preview",
       "introduction": "Dal Sal 94 (95)",
       "closing": "",
       "liturgical_text_version": 1,
       "liturgical_text_date": "2026-11-28",
       "liturgical_text_reference": "Sal 94 (95)",
-      "preview_version": 1
+      "preview_version": 1,
+      "summary_extract": true
     },
     {
       "kind": "vangelo",

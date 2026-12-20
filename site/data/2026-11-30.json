@@ -25,14 +25,15 @@
       "testament": "Antico Testamento",
       "text": "R.\nPer tutta la terra si diffonde il loro annuncio.\nI cieli narrano la gloria di Dio,\nl’opera delle sue mani annuncia il firmamento.\nIl giorno al giorno ne affida il racconto\ne la notte alla notte ne trasmette notizia.\nR.\nSenza linguaggio, senza parole,\nsenza che si oda la loro voce,\nper tutta la terra si diffonde il loro annuncio\ne ai confini del mondo il loro messaggio.\nR.",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261130",
-      "summary": "",
-      "summary_kind": "unavailable",
+      "summary": "Per tutta la terra si diffonde il loro annuncio.",
+      "summary_kind": "preview",
       "introduction": "Dal Sal 18 (19)",
       "closing": "",
       "liturgical_text_version": 1,
       "liturgical_text_date": "2026-11-30",
       "liturgical_text_reference": "Sal 18 (19)",
-      "preview_version": 1
+      "preview_version": 1,
+      "summary_extract": true
     },
     {
       "kind": "vangelo",

@@ -25,14 +25,15 @@
       "testament": "Antico Testamento",
       "text": "R.\nHai fatto di noi, per il nostro Dio, un regno e sacerdoti.\nCantate al Signore un canto nuovo;\nla sua lode nell’assemblea dei fedeli.\nGioisca Israele nel suo creatore,\nesultino nel loro re i figli di Sion.\nR.\nLodino il suo nome con danze,\ncon tamburelli e cetre gli cantino inni.\nIl Signore ama il suo popolo,\nincorona i poveri di vittoria.\nR.\nEsultino i fedeli nella gloria,\nfacciano festa sui loro giacigli.\nLe lodi di Dio sulla loro bocca:\nquesto è un onore per tutti i suoi fedeli.\nR.",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261119",
-      "summary": "",
-      "summary_kind": "unavailable",
+      "summary": "Hai fatto di noi, per il nostro Dio, un regno e sacerdoti.",
+      "summary_kind": "preview",
       "introduction": "Dal Sal 149",
       "closing": "",
       "liturgical_text_version": 1,
       "liturgical_text_date": "2026-11-19",
       "liturgical_text_reference": "Sal 149",
-      "preview_version": 1
+      "preview_version": 1,
+      "summary_extract": true
     },
     {
       "kind": "vangelo",

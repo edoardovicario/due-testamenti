@@ -54,11 +54,19 @@
   ],
   "source": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261218",
   "comment": {
-    "status": "pending",
+    "status": "matched",
+    "author": "don Luigi Maria Epicoco",
     "reference": "Mt 1,18-24",
-    "message": "In attesa di una meditazione verificata su questo passo."
+    "url": "https://www.famigliacristiana.it/riflessioni/epicoco-parola-del-giorno/la-fede-comincia-nel-cuore-per-arrivare-sino-alle-mani-18-dicembre-uksv4fud",
+    "source": "Famiglia Cristiana",
+    "archived": false,
+    "text": "Mt 1,18-24 - Feria propria del 18 dicembre\n\n«Giuseppe suo sposo, poiché era uomo giusto e non voleva accusarla pubblicamente, pensò di ripudiarla in segreto». Matteo racconta la nascita di Gesù tutta con gli occhi di Giuseppe . Sono il suo sgomento, la sua crisi e alla fine la sua fede a cambiare il destino umano di Gesù e di sua madre. Il Vangelo lo chiama «uomo giusto».\n\nE la parola dice molto più della semplice bontà. Giuseppe è un uomo di Dio, un uomo in contatto profondo con il Signore. Per questo Dio può istruirlo di continuo. Lo fa attraverso i sogni, ma in fondo il Vangelo ci dice che la parte più intima di Giuseppe è sempre in ascolto. Ed è proprio grazie a questo ascolto che, in mezzo alle contraddizioni della vita, riesce a trovare una via d’uscita. Quando tutto sembrava chiudersi, la voce dell’angelo gli apre una strada: «Giuseppe, figlio di Davide, non temere di prendere con te Maria, tua sposa». Eppure Giuseppe non è un uomo che vive fra le nuvole. Forse per questo il racconto si chiude con un’annotazione molto concreta: «Quando si destò dal sonno, Giuseppe fece come gli aveva ordinato l’angelo del Signore e prese con sé la sua sposa». Appena sveglio, mette in pratica ciò che ha ricevuto nella notte. E non è una decisione facile: significa esporsi agli sguardi e alle chiacchiere della gente, rinunciare a un progetto che aveva immaginato in un altro modo.\n\nGiuseppe sa sognare, ma sa anche svegliarsi e darsi da fare. È questo l’equilibrio della vera fede . C’è chi ascolta Dio ma poi non muove un passo, e chi corre di qua e di là senza mai fermarsi ad ascoltare. Giuseppe tiene insieme le due cose, e ci insegna che la fede comincia nel cuore ma deve arrivare fino alle mani. Chiediamo anche noi di avere un cuore capace di ascoltare e il coraggio di alzarci quando arriva il momento.",
+    "comment_date": "2026-12-18",
+    "published_date": "2026-12-17",
+    "permission": "Riproduzione autorizzata secondo quanto comunicato dal gestore dell’app",
+    "method": "Data liturgica e riferimento evangelico verificati sulla pagina originale"
   },
-  "updated_at": "2026-12-17T20:18:50.022162+01:00",
+  "updated_at": "2026-12-20T14:56:28.106491+01:00",
   "stale": false,
   "reader_version": 3
 }
