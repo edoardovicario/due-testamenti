@@ -60,7 +60,8 @@
     "source": "Cerco il Tuo volto",
     "archived": true,
     "text": "",
-    "method": "Riferimento esatto e confronto testuale del commento"
+    "method": "Riferimento esatto e confronto testuale del commento",
+    "comment_date": "2026-07-21"
   },
   "updated_at": "2026-11-21T23:02:59.577313+01:00",
   "stale": false,
