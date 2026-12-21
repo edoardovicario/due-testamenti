@@ -54,12 +54,17 @@
   ],
   "source": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261222",
   "comment": {
-    "status": "pending",
+    "status": "matched",
+    "author": "don Luigi Maria Epicoco",
     "reference": "Lc 1,46-55",
-    "message": "Nessuna meditazione con corrispondenza sufficientemente verificabile. Nuovo tentativo automatico.",
-    "text": ""
+    "url": "https://www.cercoiltuovolto.it/vangelo-del-giorno-22-dicembre-2017-don-luigi-maria-epicoco/",
+    "source": "Cerco il Tuo volto",
+    "archived": true,
+    "text": "",
+    "method": "Riferimento esatto e confronto testuale del commento",
+    "comment_date": "2017-12-22"
   },
-  "updated_at": "2026-12-20T19:34:50.942597+01:00",
+  "updated_at": "2026-12-21T16:42:17.539867+01:00",
   "stale": false,
   "reader_version": 3
 }

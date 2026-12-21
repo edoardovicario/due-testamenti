@@ -7,6 +7,12 @@
   "catalog_scope": "verified_seed_and_feed",
   "videos": [
     {
+      "id": "Z_ETKnK-BVo",
+      "title": "Il Natale dalla parte di Giuseppe - Don Luigi Maria Epicoco",
+      "description": "Incontro tenuto da don Luigi Maria Epicoco il 14 dicembre a San Giorgio Jonico (TA) presso la parrocchia M.SS. IMMACOLATA.",
+      "published": "2026-12-21T12:58:23+00:00"
+    },
+    {
       "id": "YEA8TAxWNDU",
       "title": "Le condizioni del Natale - Don Luigi Maria Epicoco",
       "description": "Catechesi tenuta nella parrocchia Santa Maria dei Vergini a Napoli, il 19 dicembre 2026.",
@@ -259,5 +265,5 @@
       "published": "2026-01-12"
     }
   ],
-  "updated_at": "2026-12-20T12:36:31.072959+00:00"
+  "updated_at": "2026-12-21T15:42:44.740776+00:00"
 }

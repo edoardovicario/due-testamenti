@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-23",
+  "celebration": "Feria propria del 23 Dicembre",
+  "liturgical_color": "viola",
+  "readings": [
+    {
+      "kind": "prima lettura",
+      "label": "Prima Lettura",
+      "reference": "Ml 3,1-4.23-24",
+      "testament": "Antico Testamento",
+      "text": "Così dice il Signore:\n«Ecco, io manderò un mio messaggero a preparare la via davanti a me e subito entrerà nel suo tempio il Signore che voi cercate; e l'angelo dell'alleanza, che voi sospirate, eccolo venire, dice il Signore degli eserciti.\nChi sopporterà il giorno della sua venuta? Chi resisterà al suo apparire? Egli è come il fuoco del fonditore e come la lisciva dei lavandai. Siederà per fondere e purificare l'argento; purificherà i figli di Levi, li affinerà come oro e argento, perché possano offrire al Signore un'offerta secondo giustizia. Allora l'offerta di Giuda e di Gerusalemme sarà gradita al Signore come nei giorni antichi, come negli anni lontani.\nEcco, io invierò il profeta Elìa prima che giunga\nil giorno grande e terribile del Signore:\negli convertirà il cuore dei padri verso i figli\ne il cuore dei figli verso i padri,\nperché io, venendo,\nnon colpisca\nla terra con lo sterminio».",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261223",
+      "summary": "Così dice il Signore: «Ecco, io manderò un mio messaggero a preparare la via davanti a me e subito entrerà nel suo tempio il Signore che voi cercate; e l'angelo dell'alleanza, che voi sospirate, eccolo venire, dice il Signore degli eserciti.",
+      "summary_kind": "preview",
+      "introduction": "Dal libro del profeta Malachìa",
+      "closing": "Parola di Dio.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-23",
+      "liturgical_text_reference": "Ml 3,1-4.23-24",
+      "summary_extract": true,
+      "preview_version": 1
+    },
+    {
+      "kind": "salmo responsoriale",
+      "label": "Salmo Responsoriale",
+      "reference": "Sal 24 (25)",
+      "testament": "Antico Testamento",
+      "text": "R.\nLeviamo il capo: è vicina la nostra salvezza.\nFammi conoscere, Signore, le tue vie,\ninsegnami i tuoi sentieri.\nGuidami nella tua fedeltà e istruiscimi,\nperché sei tu il Dio della mia salvezza.\nR.\nBuono e retto è il Signore,\nindica ai peccatori la via giusta;\nguida i poveri secondo giustizia,\ninsegna ai poveri la sua via.\nR.\nTutti i sentieri del Signore sono amore e fedeltà\nper chi custodisce la sua alleanza e i suoi precetti.\nIl Signore si confida con chi lo teme:\ngli fa conoscere la sua alleanza.\nR.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261223",
+      "summary": "Il salmista chiede al Signore di insegnargli le sue vie, ricordarsi della propria misericordia e guidare gli umili sulla strada giusta.",
+      "summary_kind": "preview",
+      "introduction": "Dal Sal 24 (25)",
+      "closing": "",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-23",
+      "liturgical_text_reference": "Sal 24 (25)",
+      "preview_version": 1
+    },
+    {
+      "kind": "vangelo",
+      "label": "Vangelo",
+      "reference": "Lc 1,57-66",
+      "testament": "Nuovo Testamento",
+      "text": "In quei giorni, per Elisabetta si compì il tempo del parto e diede alla luce un figlio. I vicini e i parenti udirono che il Signore aveva manifestato in lei la sua grande misericordia, e si rallegravano con lei.\nOtto giorni dopo vennero per circoncidere il bambino e volevano chiamarlo con il nome di suo padre, Zaccarìa. Ma sua madre intervenne: «No, si chiamerà Giovanni». Le dissero: «Non c'è nessuno della tua parentela che si chiami con questo nome».\nAllora domandavano con cenni a suo padre come voleva che si chiamasse. Egli chiese una tavoletta e scrisse: «Giovanni è il suo nome». Tutti furono meravigliati. All'istante gli si aprì la bocca e gli si sciolse la lingua, e parlava benedicendo Dio.\nTutti i loro vicini furono presi da timore, e per tutta la regione montuosa della Giudea si discorreva di tutte queste cose. Tutti coloro che le udivano, le custodivano in cuor loro, dicendo: «Che sarà mai questo bambino?». E davvero la mano del Signore era con lui.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261223",
+      "summary": "Il signore era con lei, ed egli lo chiamò giovanni. i vicini e i parenti udirono la sua grande misericordia e si rallegravano con lui.",
+      "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Luca",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-23",
+      "liturgical_text_reference": "Lc 1,57-66",
+      "preview_version": 1
+    }
+  ],
+  "source": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261223",
+  "comment": {
+    "status": "matched",
+    "author": "don Luigi Maria Epicoco",
+    "reference": "Lc 1,57-66",
+    "url": "https://www.cercoiltuovolto.it/don-luigi-maria-epicoco-commento-al-vangelo-del-23-dicembre-2025/",
+    "source": "Cerco il Tuo volto",
+    "archived": true,
+    "text": "",
+    "method": "Riferimento esatto e confronto testuale del commento",
+    "comment_date": "2025-12-23"
+  },
+  "updated_at": "2026-12-21T16:42:38.158294+01:00",
+  "stale": false,
+  "reader_version": 3
+}
