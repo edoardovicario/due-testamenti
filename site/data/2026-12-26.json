@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-26",
+  "celebration": "SANTO STEFANO, PRIMO MARTIRE – FESTA",
+  "liturgical_color": "rosso",
+  "readings": [
+    {
+      "kind": "prima lettura",
+      "label": "Prima Lettura",
+      "reference": "At 6,8-10.12;7,54-60",
+      "testament": "Nuovo Testamento",
+      "text": "In quei giorni, Stefano, pieno di grazia e di potenza, faceva grandi prodigi e segni tra il popolo. Allora alcuni della sinagoga detta dei Liberti, dei Cirenei, degli Alessandrini e di quelli della Cilìcia e dell'Asia, si alzarono a discutere con Stefano, ma non riuscivano a resistere alla sapienza e allo Spirito con cui egli parlava. E così sollevarono il popolo, gli anziani e gli scribi, gli piombarono addosso, lo catturarono e lo condussero davanti al Sinedrio.\nTutti quelli che sedevano nel Sinedrio, [udendo le sue parole,] erano furibondi in cuor loro e digrignavano i denti contro Stefano. Ma egli, pieno di Spirito Santo, fissando il cielo, vide la gloria di Dio e Gesù che stava alla destra di Dio e disse: «Ecco, contemplo i cieli aperti e il Figlio dell'uomo che sta alla destra di Dio».\nAllora, gridando a gran voce, si turarono gli orecchi e si scagliarono tutti insieme contro di lui, lo trascinarono fuori della città e si misero a lapidarlo. E i testimoni deposero i loro mantelli ai piedi di un giovane, chiamato Saulo. E lapidavano Stefano, che pregava e diceva: «Signore Gesù, accogli il mio spirito». Poi piegò le ginocchia e gridò a gran voce: «Signore, non imputare loro questo peccato». Detto questo, morì.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261226",
+      "summary": "In quei giorni, Stefano, pieno di grazia e di potenza, faceva grandi prodigi e segni tra il popolo.",
+      "summary_kind": "preview",
+      "introduction": "Dagli Atti degli Apostoli",
+      "closing": "Parola di Dio.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-26",
+      "liturgical_text_reference": "At 6,8-10.12;7,54-60",
+      "summary_extract": true,
+      "preview_version": 1
+    },
+    {
+      "kind": "salmo responsoriale",
+      "label": "Salmo Responsoriale",
+      "reference": "Sal 30 (31)",
+      "testament": "Antico Testamento",
+      "text": "R.\nAlle tue mani, Signore, affido il mio spirito.\nSii per me una roccia di rifugio,\nun luogo fortificato che mi salva.\nPerché mia rupe e mia fortezza tu sei,\nper il tuo nome guidami e conducimi.\nR\n.\nAlle tue mani affido il mio spirito;\ntu mi hai riscattato, Signore, Dio fedele.\nEsulterò e gioirò per la tua grazia,\nperché hai guardato alla mia miseria.\nR.\nLiberami dalla mano dei miei nemici\ne dai miei persecutori:\nsul tuo servo fa' splendere il tuo volto,\nsalvami per la tua misericordia.\nR.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261226",
+      "summary": "R . alle tue mani, signore, affido il mio spirito.",
+      "summary_kind": "preview",
+      "introduction": "Dal Sal 30 (31)",
+      "closing": "",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-26",
+      "liturgical_text_reference": "Sal 30 (31)",
+      "preview_version": 1
+    },
+    {
+      "kind": "vangelo",
+      "label": "Vangelo",
+      "reference": "Mt 10,17-22",
+      "testament": "Nuovo Testamento",
+      "text": "In quel tempo, Gesù disse ai suoi apostoli:\n«Guardatevi dagli uomini, perché vi consegneranno ai tribunali e vi flagelleranno nelle loro sinagoghe; e sarete condotti davanti a governatori e re per causa mia, per dare testimonianza a loro e ai pagani.\nMa, quando vi consegneranno, non preoccupatevi di come o di che cosa direte, perché vi sarà dato in quell'ora ciò che dovrete dire: infatti non siete voi a parlare, ma è lo Spirito del Padre vostro che parla in voi.\nIl fratello farà morire il fratello e il padre il figlio, e i figli si alzeranno ad accusare i genitori e li uccideranno. Sarete odiati da tutti a causa del mio nome. Ma chi avrà perseverato fino alla fine sarà salvato»",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261226",
+      "summary": "In quel tempo, Gesù disse ai suoi apostoli: «Guardatevi dagli uomini, perché vi consegneranno ai tribunali e vi flagelleranno nelle loro sinagoghe; e sarete condotti davanti a governatori e re per causa mia, per dare testimonianza a loro e ai pagani.",
+      "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Matteo",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-26",
+      "liturgical_text_reference": "Mt 10,17-22",
+      "summary_extract": true,
+      "preview_version": 1
+    }
+  ],
+  "source": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261226",
+  "comment": {
+    "status": "matched",
+    "author": "don Luigi Maria Epicoco",
+    "reference": "Mt 10,17-22",
+    "url": "https://www.cercoiltuovolto.it/don-luigi-maria-epicoco-commento-al-vangelo-del-26-dicembre-2025/",
+    "source": "Cerco il Tuo volto",
+    "archived": true,
+    "text": "",
+    "method": "Riferimento esatto e confronto testuale del commento",
+    "comment_date": "2025-12-26"
+  },
+  "updated_at": "2026-12-24T01:31:48.206280+01:00",
+  "stale": false,
+  "reader_version": 3
+}
