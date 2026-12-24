@@ -1,22 +1,22 @@
 {
   "date": "2026-12-24",
-  "celebration": "NATALE DEL SIGNORE (MESSA VESPERTINA NELLA VIGILIA) – SOLENNITÀ",
-  "liturgical_color": "bianco",
+  "celebration": "FERIA PROPRIA DEL 24 DICEMBRE - MESSA DEL MATTINO",
+  "liturgical_color": "viola",
   "readings": [
     {
       "kind": "prima lettura",
       "label": "Prima Lettura",
-      "reference": "Is 62,1-5",
+      "reference": "2Sam 7,1-5.8b-12.14a.16",
       "testament": "Antico Testamento",
-      "text": "Per amore di Sion non tacerò,\nper amore di Gerusalemme non mi concederò riposo,\nfinché non sorga come aurora la sua giustizia\ne la sua salvezza non risplenda come lampada.\nAllora le genti vedranno la tua giustizia,\ntutti i re la tua gloria;\nsarai chiamata con un nome nuovo,\nche la bocca del Signore indicherà.\nSarai una magnifica corona nella mano del Signore,\nun diadema regale nella palma del tuo Dio.\nNessuno ti chiamerà più Abbandonata,\nné la tua terra sarà più detta Devastata,\nma sarai chiamata Mia Gioia\ne la tua terra Sposata,\nperché il Signore troverà in te la sua delizia\ne la tua terra avrà uno sposo.\nSì, come un giovane sposa una vergine,\ncosì ti sposeranno i tuoi figli;\ncome gioisce lo sposo per la sposa,\ncosì il tuo Dio gioirà per te.",
+      "text": "Il re Davide, quando si fu stabilito nella sua casa, e il Signore gli ebbe dato riposo da tutti i suoi nemici all'intorno, disse al profeta Natan: «Vedi, io abito in una casa di cedro, mentre l'arca di Dio sta sotto i teli di una tenda». Natan rispose al re: «Va', fa' quanto hai in cuor tuo, perché il Signore è con te».\nMa quella stessa notte fu rivolta a Natan questa parola del Signore: «Va', e di' al mio servo Davide: \"Così dice il Signore: Forse tu mi costruirai una casa, perché io vi abiti? Io ti ho preso dal pascolo, mentre seguivi il gregge, perché tu fossi capo del mio popolo Israele. Sono stato con te dovunque sei andato, ho distrutto tutti i tuoi nemici davanti a te e renderò il tuo nome grande come quello dei grandi che sono sulla terra. Fisserò un luogo per Israele, mio popolo, e ve lo pianterò perché vi abiti e non tremi più e i malfattori non lo opprimano come in passato e come dal giorno in cui avevo stabilito dei giudici sul mio popolo Israele. Ti darò riposo da tutti i tuoi nemici. Il Signore ti annuncia che farà a te una casa.\nQuando i tuoi giorni saranno compiuti e tu dormirai con i tuoi padri, io susciterò un tuo discendente dopo di te, uscito dalle tue viscere, e renderò stabile il suo regno. Io sarò per lui padre ed egli sarà per me figlio.\nLa tua casa e il tuo regno saranno saldi per sempre davanti a te, il tuo trono sarà reso stabile per sempre\"».",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261224",
-      "summary": "Il signore troverà in te la sua giustizia e la tua terra avrà uno sposo. e per amore di sion non mi concederò riposo, perché i re vedranno la loro giustizia, finché non sorga come aurora l’eternità della sua salvezza non risplenda come lampada.",
+      "summary": "Davide vuole costruire una casa per il Signore. Per mezzo di Natan, Dio gli promette che sarà lui a dare stabilità alla casa di Davide e al suo regno.",
       "summary_kind": "preview",
-      "introduction": "Dal libro del profeta Isaìa",
+      "introduction": "Dal secondo libro di Samuèle",
       "closing": "Parola di Dio.",
       "liturgical_text_version": 1,
       "liturgical_text_date": "2026-12-24",
-      "liturgical_text_reference": "Is 62,1-5",
+      "liturgical_text_reference": "2Sam 7,1-5.8b-12.14a.16",
       "preview_version": 1
     },
     {
@@ -24,7 +24,7 @@
       "label": "Salmo Responsoriale",
       "reference": "Sal 88 (89)",
       "testament": "Antico Testamento",
-      "text": "R.\nCanterò per sempre l'amore del Signore.\n«Ho stretto un’alleanza con il mio eletto,\nho giurato a Davide, mio servo.\nStabilirò per sempre la tua discendenza,\ndi generazione in generazione edificherò il tuo trono».\nR.\nBeato il popolo che ti sa acclamare:\ncamminerà, Signore, alla luce del tuo volto;\nesulta tutto il giorno nel tuo nome,\nsi esalta nella tua giustizia.\nR.\n«Egli mi invocherà: \"Tu sei mio padre,\nmio Dio e roccia della mia salvezza\".\nGli conserverò sempre il mio amore,\nla mia alleanza gli sarà fedele».\nR.",
+      "text": "R.\nCanterò per sempre l'amore del Signore.\nCanterò in eterno l'amore del Signore,\ndi generazione in generazione\nfarò conoscere con la mia bocca la tua fedeltà,\nperché ho detto: «È un amore edificato per sempre;\nnel cielo rendi stabile la tua fedeltà».\nR.\n«Ho stretto un'alleanza con il mio eletto,\nho giurato a Davide, mio servo.\nStabilirò per sempre la tua discendenza,\ndi generazione in generazione edificherò il tuo trono».\nR.\n«Egli mi invocherà: \"Tu sei mio padre,\nmio Dio e roccia della mia salvezza\".\nGli conserverò sempre il mio amore,\nla mia alleanza gli sarà fedele».\nR.",
       "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261224",
       "summary": "Il salmista canta l’amore fedele del Signore e ricorda la promessa fatta a Davide di rendere stabile il suo trono per tutte le generazioni.",
       "summary_kind": "preview",
@@ -33,6 +33,23 @@
       "liturgical_text_version": 1,
       "liturgical_text_date": "2026-12-24",
       "liturgical_text_reference": "Sal 88 (89)",
+      "preview_version": 1
+    },
+    {
+      "kind": "vangelo",
+      "label": "Vangelo",
+      "reference": "Lc 1,67-79",
+      "testament": "Nuovo Testamento",
+      "text": "In quel tempo, Zaccarìa, padre di Giovanni, fu colmato di Spirito Santo e profetò dicendo:\n«Benedetto il Signore, Dio d'Israele,\nperché ha visitato e redento il suo popolo,\ne ha suscitato per noi un Salvatore potente\nnella casa di Davide, suo servo,\ncome aveva detto\nper bocca dei suoi santi profeti d'un tempo:\nsalvezza dai nostri nemici,\ne dalle mani di quanti ci odiano.\nCosì egli ha concesso misericordia ai nostri padri\ne si è ricordato della sua santa alleanza,\ndel giuramento fatto ad Abramo, nostro padre,\ndi concederci, liberati dalle mani dei nemici,\ndi servirlo senza timore, in santità e giustizia\nal suo cospetto, per tutti i nostri giorni.\nE tu, bambino, sarai chiamato profeta dell'Altissimo\nperché andrai innanzi al Signore a preparargli le strade,\nper dare al suo popolo la conoscenza della salvezza\nnella remissione dei suoi peccati.\nGrazie alla tenerezza e misericordia del nostro Dio,\nci visiterà un sole che sorge dall'alto,\nper risplendere su quelli che stanno nelle tenebre\ne nell'ombra di morte,\ne dirigere i nostri passi\nsulla via della pace».",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261224",
+      "summary": "Così egli ha concesso misericordia ai nostri padri e si è ricordato della sua santa alleanza, del giuramento fatto ad Abramo, nostro padre, di concederci, liberati dalle mani dei nemici, di servirlo senza timore, in santità e giustizia al suo cospetto, per tutti i nostri giorni.",
+      "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Luca",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-24",
+      "liturgical_text_reference": "Lc 1,67-79",
+      "summary_extract": true,
       "preview_version": 1
     },
     {
@@ -50,33 +67,23 @@
       "liturgical_text_date": "2026-12-24",
       "liturgical_text_reference": "At 13,16-17.22-25",
       "preview_version": 1
-    },
-    {
-      "kind": "vangelo",
-      "label": "Vangelo",
-      "reference": "Mt 1,1-25",
-      "testament": "Nuovo Testamento",
-      "text": "Genealogia di Gesù Cristo figlio di Davide, figlio di Abramo.\nAbramo generò Isacco, Isacco generò Giacobbe, Giacobbe generò Giuda e i suoi fratelli, Giuda generò Fares e Zara da Tamar, Fares generò Esrom, Esrom generò Aram, Aram generò Aminadàb, Aminadàb generò Naassòn, Naassòn generò Salmon, Salmon generò Booz da Racab, Booz generò Obed da Rut, Obed generò Iesse, Iesse generò il re Davide.\nDavide generò Salomone da quella che era stata la moglie di Urìa, Salomone generò Roboamo, Roboamo generò Abìa, Abìa generò Asaf, Asaf generò Giòsafat, Giòsafat generò Ioram, Ioram generò Ozìa, Ozìa generò Ioatàm, Ioatàm generò Àcaz, Àcaz generò Ezechìa, Ezechìa generò Manasse, Manasse generò Amos, Amos generò Giosìa, Giosìa generò Ieconìa e i suoi fratelli, al tempo della deportazione in Babilonia.\nDopo la deportazione in Babilonia, Ieconìa generò Salatièl, Salatièl generò Zorobabele, Zorobabele generò Abiùd, Abiùd generò Eliachìm, Eliachìm generò Azor, Azor generò Sadoc, Sadoc generò Achim, Achim generò Eliùd, Eliùd generò Eleàzar, Eleàzar generò Mattan, Mattan generò Giacobbe, Giacobbe generò Giuseppe, lo sposo di Maria, dalla quale è nato Gesù, chiamato Cristo.\nIn tal modo, tutte le generazioni da Abramo a Davide sono quattordici, da Davide fino alla deportazione in Babilonia quattordici, dalla deportazione in Babilonia a Cristo quattordici.\nCosì fu generato Gesù Cristo: sua madre Maria, essendo promessa sposa di Giuseppe, prima che andassero a vivere insieme si trovò incinta per opera dello Spirito Santo. Giuseppe suo sposo, poiché era uomo giusto e non voleva accusarla pubblicamente, pensò di ripudiarla in segreto.\nMentre però stava considerando queste cose, ecco, gli apparve in sogno un angelo del Signore e gli disse: «Giuseppe, figlio di Davide, non temere di prendere con te Maria, tua sposa. Infatti il bambino che è generato in lei viene dallo Spirito Santo; ella darà alla luce un figlio e tu lo chiamerai Gesù: egli infatti salverà il suo popolo dai suoi peccati».\nTutto questo è avvenuto perché si compisse ciò che era stato detto dal Signore per mezzo del profeta: «Ecco, la vergine concepirà e darà alla luce un figlio: a lui sarà dato il nome di Emmanuele», che significa «Dio con noi».\nQuando si destò dal sonno, Giuseppe fece come gli aveva ordinato l’angelo del Signore e prese con sé la sua sposa; senza che egli la conoscesse, ella diede alla luce un figlio ed egli lo chiamò Gesù.",
-      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261224",
-      "summary": "Genealogia di Gesù Cristo figlio di Davide, figlio di Abramo.",
-      "summary_kind": "preview",
-      "introduction": "Dal Vangelo secondo Matteo",
-      "closing": "Parola del Signore.",
-      "liturgical_text_version": 1,
-      "liturgical_text_date": "2026-12-24",
-      "liturgical_text_reference": "Mt 1,1-25",
-      "summary_extract": true,
-      "preview_version": 1
     }
   ],
   "source": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261224",
   "comment": {
-    "status": "pending",
-    "reference": "Mt 1,1-25",
-    "message": "Nessuna meditazione con corrispondenza sufficientemente verificabile. Nuovo tentativo automatico.",
-    "text": ""
+    "status": "matched",
+    "author": "don Luigi Maria Epicoco",
+    "reference": "Lc 1,67-79",
+    "url": "https://www.famigliacristiana.it/riflessioni/epicoco-parola-del-giorno/gesu-e-la-luce-del-mondo-che-entra-nelle-nostre-notti-24-dicembre-uksv4fud",
+    "source": "Famiglia Cristiana",
+    "archived": false,
+    "text": "Lc 1,67-79 - Feria propria del 24 dicembre (Messa del mattino)\n\n« Grazie alla tenerezza e misericordia del nostro Dio, ci visiterà un sole che sorge dall’alto , per risplendere su quelli che stanno nelle tenebre e nell’ombra di morte, e dirigere i nostri passi sulla via della pace».\n\nQuale parola migliore potremmo ascoltare il giorno prima di Natale? Sono le parole di Zaccaria. Per mesi era rimasto muto, chiuso nel suo dubbio. Adesso la lingua gli si scioglie, e la prima cosa che fa è cantare. Avrebbe potuto lamentarsi del tempo perduto, raccontare quanto aveva sofferto. Invece benedice Dio. Canta la gioia di essere diventato padre, quando ormai non ci sperava più. Ma canta anche la gioia di aver potuto sbirciare un po’ nei piani di Dio .\n\nIn quei mesi ha imparato a guardare la sua storia con occhi nuovi, e adesso riesce a vedervi il filo di una promessa antica che finalmente si compie. Ed è così bello pensare a Gesù come a un sole che sorge nel buio . Chi ha passato una notte insonne, o ha vegliato accanto a una persona malata, sa che cosa significhi vedere le prime luci dell’alba. Non cambia tutto all’improvviso, eppure qualcosa ricomincia a respirare. Gesù è davvero la luce del mondo, una luce che non ha avuto paura di entrare in ogni nostra notte , anche in quelle che non abbiamo il coraggio di confessare. Viene proprio perché siamo al buio, senza aspettare che diventiamo meritevoli. Facciamo dunque spazio a questa luce. Lasciamo che arrivi anche là dove facciamo più fatica ad aprire, nelle ferite che non abbiamo mai mostrato a nessuno. E diciamolo con un’invocazione antichissima, che risuonava già sulle labbra dei primi cristiani: Maranatà, vieni, Signore Gesù.",
+    "comment_date": "2026-12-24",
+    "published_date": "2026-12-23",
+    "permission": "Riproduzione autorizzata secondo quanto comunicato dal gestore dell’app",
+    "method": "Data liturgica e riferimento evangelico verificati sulla pagina originale"
   },
-  "updated_at": "2026-12-24T09:59:25.893782+01:00",
+  "updated_at": "2026-12-24T18:21:02.637355+01:00",
   "stale": false,
   "reader_version": 3
 }
