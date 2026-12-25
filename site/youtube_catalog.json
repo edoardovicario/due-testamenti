@@ -7,6 +7,12 @@
   "catalog_scope": "verified_seed_and_feed",
   "videos": [
     {
+      "id": "5iszF42LSnk",
+      "title": "Omelia di don Luigi Maria Epicoco /Natale del Signore - Solennità 2026.",
+      "description": "Omelia di don Luigi Maria Epicoco /Natale del Signore - Solennità,  tenuta nella Parrocchia San Francesco di Paola a L'Aquila, il 25 dicembre 2026.",
+      "published": "2026-12-25T11:08:43+00:00"
+    },
+    {
       "id": "3gGrxYFg89g",
       "title": "Omelia di Don Luigi Maria Epicoco/Natale del Signore - Messa Vespertina nella Vigilia",
       "description": "Omelia di Don Luigi Maria Epicoco/Natale del Signore - Messa Vespertina nella Vigilia tenuta nella Parrocchia San Francesco di Paola a L'Aquila, il 24 dicembre 2026.",
@@ -283,5 +289,5 @@
       "published": "2026-01-12"
     }
   ],
-  "updated_at": "2026-12-24T23:04:58.474966+00:00"
+  "updated_at": "2026-12-25T15:49:22.371785+00:00"
 }
