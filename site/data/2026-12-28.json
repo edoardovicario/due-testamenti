@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-28",
+  "celebration": "SANTI INNOCENTI, MARTIRI – FESTA",
+  "liturgical_color": "rosso",
+  "readings": [
+    {
+      "kind": "prima lettura",
+      "label": "Prima Lettura",
+      "reference": "1Gv 1,5-2,2",
+      "testament": "Nuovo Testamento",
+      "text": "Figlioli miei, questo è il messaggio che abbiamo udito da lui e che noi vi annunciamo: Dio è luce e in lui non c'è tenebra alcuna. Se diciamo di essere in comunione con lui e camminiamo nelle tenebre, siamo bugiardi e non mettiamo in pratica la verità. Ma se camminiamo nella luce, come egli è nella luce, siamo in comunione gli uni con gli altri, e il sangue di Gesù, il Figlio suo, ci purifica da ogni peccato.\nSe diciamo di essere senza peccato, inganniamo noi stessi e la verità non è in noi. Se confessiamo i nostri peccati, egli è fedele e giusto tanto da perdonarci i peccati e purificarci da ogni iniquità. Se diciamo di non avere peccato, facciamo di lui un bugiardo e la sua parola non è in noi.\nFiglioli miei, vi scrivo queste cose perché non pecchiate; ma se qualcuno ha peccato, abbiamo un Paràclito presso il Padre: Gesù Cristo, il giusto. È lui la vittima di espiazione per i nostri peccati; non soltanto per i nostri, ma anche per quelli di tutto il mondo.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261228",
+      "summary": "Figlioli miei, questo è il messaggio che abbiamo udito da lui e che noi vi annunciamo: Dio è luce e in lui non c'è tenebra alcuna.",
+      "summary_kind": "preview",
+      "introduction": "Dalla prima lettera di san Giovanni apostolo",
+      "closing": "Parola di Dio.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-28",
+      "liturgical_text_reference": "1Gv 1,5-2,2",
+      "summary_extract": true,
+      "preview_version": 1
+    },
+    {
+      "kind": "salmo responsoriale",
+      "label": "Salmo Responsoriale",
+      "reference": "Sal 123 (124)",
+      "testament": "Antico Testamento",
+      "text": "R.\nChi dona la sua vita risorge nel Signore.\nOppure:\nR.\nA te grida, Signore, il dolore innocente.\nSe il Signore non fosse stato per noi,\nquando eravamo assaliti,\nallora ci avrebbero inghiottiti vivi,\nquando divampò contro di noi la loro collera.\nR.\nAllora le acque ci avrebbero travolti,\nun torrente ci avrebbe sommersi;\nallora ci avrebbero sommersi\nacque impetuose.\nR.\nSiamo stati liberati come un passero\ndal laccio dei cacciatori.\nIl nostro aiuto è nel nome del Signore:\negli ha fatto cielo e terra.\nR.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261228",
+      "summary": "Chi dona la sua vita risorge nel Signore.",
+      "summary_kind": "preview",
+      "introduction": "Dal Sal 123 (124)",
+      "closing": "",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-28",
+      "liturgical_text_reference": "Sal 123 (124)",
+      "summary_extract": true,
+      "preview_version": 1
+    },
+    {
+      "kind": "vangelo",
+      "label": "Vangelo",
+      "reference": "Mt 2,13-18",
+      "testament": "Nuovo Testamento",
+      "text": "I Magi erano appena partiti, quando un angelo del Signore apparve in sogno a Giuseppe e gli disse: «Àlzati, prendi con te il bambino e sua madre, fuggi in Egitto e resta là finché non ti avvertirò: Erode infatti vuole cercare il bambino per ucciderlo».\nEgli si alzò, nella notte, prese il bambino e sua madre e si rifugiò in Egitto, dove rimase fino alla morte di Erode, perché si compisse ciò che era stato detto dal Signore per mezzo del profeta:\n«Dall'Egitto ho chiamato mio figlio».\nQuando Erode si accorse che i Magi si erano presi gioco di lui, si infuriò e mandò a uccidere tutti i bambini che stavano a Betlemme e in tutto il suo territorio e che avevano da due anni in giù, secondo il tempo che aveva appreso con esattezza dai Magi.\nAllora si compì ciò che era stato detto per mezzo del profeta Geremìa:\n«Un grido è stato udito in Rama,\nun pianto e un lamento grande:\nRachele piange i suoi figli\ne non vuole essere consolata,\nperché non sono più».",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261228",
+      "summary": "I Magi erano appena partiti, quando un angelo del Signore apparve in sogno a Giuseppe e gli disse: «Àlzati, prendi con te il bambino e sua madre, fuggi in Egitto e resta là finché non ti avvertirò: Erode infatti vuole cercare il bambino per ucciderlo».",
+      "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Matteo",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-28",
+      "liturgical_text_reference": "Mt 2,13-18",
+      "summary_extract": true,
+      "preview_version": 1
+    }
+  ],
+  "source": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261228",
+  "comment": {
+    "status": "matched",
+    "author": "don Luigi Maria Epicoco",
+    "reference": "Mt 2,13-18",
+    "url": "https://www.cercoiltuovolto.it/vangelo-del-giorno-28-dicembre-2017-don-luigi-maria-epicoco/",
+    "source": "Cerco il Tuo volto",
+    "archived": true,
+    "text": "",
+    "method": "Riferimento esatto e confronto testuale del commento",
+    "comment_date": "2017-12-28"
+  },
+  "updated_at": "2026-12-26T03:25:42.756042+01:00",
+  "stale": false,
+  "reader_version": 3
+}
