@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-29",
+  "celebration": "La Parola del Giorno",
+  "liturgical_color": "bianco",
+  "readings": [
+    {
+      "kind": "prima lettura",
+      "label": "Prima Lettura",
+      "reference": "1Gv 2,3-11",
+      "testament": "Nuovo Testamento",
+      "text": "Figlioli miei, da questo sappiamo di avere conosciuto Gesù: se osserviamo i suoi comandamenti. Chi dice: «Lo conosco», e non osserva i suoi comandamenti, è bugiardo e in lui non c'è la verità. Chi invece osserva la sua parola, in lui l'amore di Dio è veramente perfetto. Da questo conosciamo di essere in lui. Chi dice di rimanere in lui, deve anch'egli comportarsi come lui si è comportato.\nCarissimi, non vi scrivo un nuovo comandamento, ma un comandamento antico, che avete ricevuto da principio. Il comandamento antico è la Parola che avete udito. Eppure vi scrivo un comandamento nuovo, e ciò è vero in lui e in voi, perché le tenebre stanno diradandosi e già appare la luce vera.\nChi dice di essere nella luce e odia suo fratello, è ancora nelle tenebre. Chi ama suo fratello, rimane nella luce e non vi è in lui occasione di inciampo. Ma chi odia suo fratello, è nelle tenebre, cammina nelle tenebre e non sa dove va, perché le tenebre hanno accecato i suoi occhi.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261229",
+      "summary": "Figlioli miei, da questo sappiamo di avere conosciuto Gesù: se osserviamo i suoi comandamenti.",
+      "summary_kind": "preview",
+      "introduction": "Dalla prima lettera di san Giovanni apostolo",
+      "closing": "Parola di Dio.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-29",
+      "liturgical_text_reference": "1Gv 2,3-11",
+      "summary_extract": true,
+      "preview_version": 1
+    },
+    {
+      "kind": "salmo responsoriale",
+      "label": "Salmo Responsoriale",
+      "reference": "Sal 95 (96)",
+      "testament": "Antico Testamento",
+      "text": "R.\nGloria nei cieli e gioia sulla terra.\nCantate al Signore un canto nuovo,\ncantate al Signore, uomini di tutta la terra.\nCantate al Signore, benedite il suo nome.\nR.\nAnnunciate di giorno in giorno la sua salvezza.\nIn mezzo alle genti narrate la sua gloria,\na tutti i popoli dite le sue meraviglie.\nR.\nIl Signore ha fatto i cieli;\nmaestà e onore sono davanti a lui,\nforza e splendore nel suo santuario.\nR.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261229",
+      "summary": "Cantate al Signore un canto nuovo, cantate al Signore, uomini di tutta la terra.",
+      "summary_kind": "preview",
+      "introduction": "Dal Sal 95 (96)",
+      "closing": "",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-29",
+      "liturgical_text_reference": "Sal 95 (96)",
+      "summary_extract": true,
+      "preview_version": 1
+    },
+    {
+      "kind": "vangelo",
+      "label": "Vangelo",
+      "reference": "Lc 2,22-35",
+      "testament": "Nuovo Testamento",
+      "text": "Quando furono compiuti i giorni della loro purificazione rituale, secondo la legge di Mosè, [Maria e Giuseppe] portarono il bambino [Gesù] a Gerusalemme per presentarlo al Signore - come è scritto nella legge del Signore: «Ogni maschio primogenito sarà sacro al Signore» - e per offrire in sacrificio una coppia di tortore o due giovani colombi, come prescrive la legge del Signore.\nOra a Gerusalemme c'era un uomo di nome Simeone, uomo giusto e pio, che aspettava la consolazione d'Israele, e lo Spirito Santo era su di lui. Lo Spirito Santo gli aveva preannunciato che non avrebbe visto la morte senza prima aver veduto il Cristo del Signore. Mosso dallo Spirito, si recò al tempio e, mentre i genitori vi portavano il bambino Gesù per fare ciò che la Legge prescriveva a suo riguardo, anch'egli lo accolse tra le braccia e benedisse Dio, dicendo:\n«Ora puoi lasciare, o Signore, che il tuo servo\nvada in pace, secondo la tua parola,\nperché i miei occhi hanno visto la tua salvezza,\npreparata da te davanti a tutti i popoli:\nluce per rivelarti alle genti\ne gloria del tuo popolo, Israele».\nIl padre e la madre di Gesù si stupivano delle cose che si dicevano di lui. Simeone li benedisse e a Maria, sua madre, disse: «Ecco, egli è qui per la caduta e la risurrezione di molti in Israele e come segno di contraddizione - e anche a te una spada trafiggerà l'anima -, affinché siano svelati i pensieri di molti cuori».",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261229",
+      "summary": "Ora a Gerusalemme c'era un uomo di nome Simeone, uomo giusto e pio, che aspettava la consolazione d'Israele, e lo Spirito Santo era su di lui.",
+      "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Luca",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-29",
+      "liturgical_text_reference": "Lc 2,22-35",
+      "summary_extract": true,
+      "preview_version": 1
+    }
+  ],
+  "source": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261229",
+  "comment": {
+    "status": "matched",
+    "author": "don Luigi Maria Epicoco",
+    "reference": "Lc 2,22-35",
+    "url": "https://www.cercoiltuovolto.it/don-luigi-maria-epicoco-commento-al-vangelo-del-29-dicembre-2025/",
+    "source": "Cerco il Tuo volto",
+    "archived": true,
+    "text": "",
+    "method": "Riferimento esatto e confronto testuale del commento",
+    "comment_date": "2025-12-29"
+  },
+  "updated_at": "2026-12-27T02:41:06.567533+01:00",
+  "stale": false,
+  "reader_version": 3
+}
