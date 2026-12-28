@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-30",
+  "celebration": "La Parola del Giorno",
+  "liturgical_color": "bianco",
+  "readings": [
+    {
+      "kind": "prima lettura",
+      "label": "Prima Lettura",
+      "reference": "1Gv 2,12-17",
+      "testament": "Nuovo Testamento",
+      "text": "Scrivo a voi, figlioli,\nperché vi sono stati perdonati i peccati in virtù del suo nome.\nScrivo a voi, padri,\nperché avete conosciuto colui che è da principio.\nScrivo a voi, giovani,\nperché avete vinto il Maligno.\nHo scritto a voi, figlioli,\nperché avete conosciuto il Padre.\nHo scritto a voi, padri,\nperché avete conosciuto colui che è da principio.\nHo scritto a voi, giovani,\nperché siete forti\ne la parola di Dio rimane in voi\ne avete vinto il Maligno.\nNon amate il mondo, né le cose del mondo! Se uno ama il mondo, l'amore del Padre non è in lui; perché tutto quello che è nel mondo - la concupiscenza della carne, la concupiscenza degli occhi e la superbia della vita - non viene dal Padre, ma viene dal mondo. E il mondo passa con la sua concupiscenza; ma chi fa la volontà di Dio rimane in eterno!",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261230",
+      "summary": "Scrivo a voi, figlioli, perché vi sono stati perdonati i peccati in virtù del suo nome.",
+      "summary_kind": "preview",
+      "introduction": "Dalla prima lettera di san Giovanni apostolo",
+      "closing": "Parola di Dio.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-30",
+      "liturgical_text_reference": "1Gv 2,12-17",
+      "summary_extract": true,
+      "preview_version": 1
+    },
+    {
+      "kind": "salmo responsoriale",
+      "label": "Salmo Responsoriale",
+      "reference": "Sal 95 (96)",
+      "testament": "Antico Testamento",
+      "text": "R.\nGloria nei cieli e gioia sulla terra.\nOppure:\nR.\nLode, a te, Signore, re di eterna gloria.\nDate al Signore, o famiglie dei popoli,\ndate al Signore gloria e potenza,\ndate al Signore la gloria del suo nome.\nR.\nPortate offerte ed entrate nei suoi atri,\nprostratevi al Signore nel suo atrio santo.\nTremi davanti a lui tutta la terra.\nR.\nDite tra le genti: «Il Signore regna!».\nÈ stabile il mondo, non potrà vacillare!\nEgli giudica i popoli con rettitudine.\nR.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261230",
+      "summary": "Oppure: Lode, a te, Signore, re di eterna gloria.",
+      "summary_kind": "preview",
+      "introduction": "Dal Sal 95 (96)",
+      "closing": "",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-30",
+      "liturgical_text_reference": "Sal 95 (96)",
+      "summary_extract": true,
+      "preview_version": 1
+    },
+    {
+      "kind": "vangelo",
+      "label": "Vangelo",
+      "reference": "Lc 2,36-40",
+      "testament": "Nuovo Testamento",
+      "text": "[Maria e Giuseppe portarono il bambino a Gerusalemme per presentarlo al Signore.] C'era una profetessa, Anna, figlia di Fanuèle, della tribù di Aser. Era molto avanzata in età, aveva vissuto con il marito sette anni dopo il suo matrimonio, era poi rimasta vedova e ora aveva ottantaquattro anni. Non si allontanava mai dal tempio, servendo Dio notte e giorno con digiuni e preghiere. Sopraggiunta in quel momento, si mise anche lei a lodare Dio e parlava del bambino a quanti aspettavano la redenzione di Gerusalemme. Quando ebbero adempiuto ogni cosa secondo la legge del Signore, fecero ritorno in Galilea, alla loro città di Nàzaret. Il bambino cresceva e si fortificava, pieno di sapienza, e la grazia di Dio era su di lui.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261230",
+      "summary": "[Maria e Giuseppe portarono il bambino a Gerusalemme per presentarlo al Signore.] C'era una profetessa, Anna, figlia di Fanuèle, della tribù di Aser.",
+      "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Luca",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-30",
+      "liturgical_text_reference": "Lc 2,36-40",
+      "summary_extract": true,
+      "preview_version": 1
+    }
+  ],
+  "source": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261230",
+  "comment": {
+    "status": "matched",
+    "author": "don Luigi Maria Epicoco",
+    "reference": "Lc 2,36-40",
+    "url": "https://www.cercoiltuovolto.it/don-luigi-maria-epicoco-commento-al-vangelo-del-30-dicembre-2025/",
+    "source": "Cerco il Tuo volto",
+    "archived": true,
+    "text": "",
+    "method": "Riferimento esatto e confronto testuale del commento",
+    "comment_date": "2025-12-30"
+  },
+  "updated_at": "2026-12-28T07:54:11.697703+01:00",
+  "stale": false,
+  "reader_version": 3
+}
