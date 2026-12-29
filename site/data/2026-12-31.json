@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-31",
+  "celebration": "La Parola del Giorno",
+  "liturgical_color": "bianco",
+  "readings": [
+    {
+      "kind": "prima lettura",
+      "label": "Prima Lettura",
+      "reference": "1Gv 2,18-21",
+      "testament": "Nuovo Testamento",
+      "text": "Figlioli, è giunta l'ultima ora. Come avete sentito dire che l'anticristo deve venire, di fatto molti anticristi sono già venuti. Da questo conosciamo che è l'ultima ora.\nSono usciti da noi, ma non erano dei nostri; se fossero stati dei nostri, sarebbero rimasti con noi; sono usciti perché fosse manifesto che non tutti sono dei nostri.\nOra voi avete ricevuto l'unzione dal Santo, e tutti avete la conoscenza. Non vi ho scritto perché non conoscete la verità, ma perché la conoscete e perché nessuna menzogna viene dalla verità.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261231",
+      "summary": "Come avete sentito dire che l'anticristo deve venire, di fatto molti anticristi sono già venuti.",
+      "summary_kind": "preview",
+      "introduction": "Dalla prima lettera di san Giovanni apostolo",
+      "closing": "Parola di Dio.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-31",
+      "liturgical_text_reference": "1Gv 2,18-21",
+      "summary_extract": true,
+      "preview_version": 1
+    },
+    {
+      "kind": "salmo responsoriale",
+      "label": "Salmo Responsoriale",
+      "reference": "Sal 95 (96)",
+      "testament": "Antico Testamento",
+      "text": "R.\nGloria nei cieli e gioia sulla terra.\nOppure:\nR.\nTutti i confini della terra\nhanno visto la salvezza del nostro Dio.\nCantate al Signore un canto nuovo,\ncantate al Signore, uomini di tutta la terra.\nCantate al Signore, benedite il suo nome,\nannunciate di giorno in giorno la sua salvezza.\nR.\nGioiscano i cieli, esulti la terra,\nrisuoni il mare e quanto racchiude;\nsia in festa la campagna e quanto contiene,\nacclamino tutti gli alberi della foresta.\nR\n.\nDavanti al Signore che viene:\nsì, egli viene a giudicare la terra;\ngiudicherà il mondo con giustizia\ne nella sua fedeltà i popoli.\nR.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261231",
+      "summary": "Il signore è venuto a giudicare la terra con giustizia e nella sua fedeltà i popoli. cantate al signore, uomini di tutta la terra.",
+      "summary_kind": "preview",
+      "introduction": "Dal Sal 95 (96)",
+      "closing": "",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-31",
+      "liturgical_text_reference": "Sal 95 (96)",
+      "preview_version": 1
+    },
+    {
+      "kind": "vangelo",
+      "label": "Vangelo",
+      "reference": "Gv 1,1-18",
+      "testament": "Nuovo Testamento",
+      "text": "In principio era il Verbo,\ne il Verbo era presso Dio\ne il Verbo era Dio.\nEgli era, in principio, presso Dio:\ntutto è stato fatto per mezzo di lui\ne senza di lui nulla è stato fatto di ciò che esiste.\nIn lui era la vita\ne la vita era la luce degli uomini;\nla luce splende nelle tenebre\ne le tenebre non l'hanno vinta.\nVenne un uomo mandato da Dio:\nil suo nome era Giovanni.\nEgli venne come testimone\nper dare testimonianza alla luce,\nperché tutti credessero per mezzo di lui.\nNon era lui la luce,\nma doveva dare testimonianza alla luce.\nVeniva nel mondo la luce vera,\nquella che illumina ogni uomo.\nEra nel mondo\ne il mondo è stato fatto per mezzo di lui;\neppure il mondo non lo ha riconosciuto.\nVenne fra i suoi,\ne i suoi non lo hanno accolto.\nA quanti però lo hanno accolto\nha dato potere di diventare figli di Dio:\na quelli che credono nel suo nome,\ni quali, non da sangue\nné da volere di carne\nné da volere di uomo,\nma da Dio sono stati generati.\nE il Verbo si fece carne\ne venne ad abitare in mezzo a noi;\ne noi abbiamo contemplato la sua gloria,\ngloria come del Figlio unigenito\nche viene dal Padre,\npieno di grazia e di verità.\nGiovanni gli dà testimonianza e proclama:\n«Era di lui che io dissi:\nColui che viene dopo di me\nè avanti a me,\nperché era prima di me».\nDalla sua pienezza\nnoi tutti abbiamo ricevuto:\ngrazia su grazia.\nPerché la Legge fu data per mezzo di Mosè,\nla grazia e la verità vennero per mezzo di Gesù Cristo.\nDio, nessuno lo ha mai visto:\nil Figlio unigenito, che è Dio\ned è nel seno del Padre,\nè lui che lo ha rivelato.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261231",
+      "summary": "In principio era il Verbo, e il Verbo era presso Dio e il Verbo era Dio.",
+      "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Giovanni",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2026-12-31",
+      "liturgical_text_reference": "Gv 1,1-18",
+      "summary_extract": true,
+      "preview_version": 1
+    }
+  ],
+  "source": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261231",
+  "comment": {
+    "status": "pending",
+    "reference": "Gv 1,1-18",
+    "message": "Nessuna meditazione con corrispondenza sufficientemente verificabile. Nuovo tentativo automatico.",
+    "text": ""
+  },
+  "updated_at": "2026-12-29T04:04:26.359024+01:00",
+  "stale": false,
+  "reader_version": 3
+}
