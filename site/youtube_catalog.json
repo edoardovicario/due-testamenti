@@ -7,6 +7,12 @@
   "catalog_scope": "verified_seed_and_feed",
   "videos": [
     {
+      "id": "0r2XjjAYKJU",
+      "title": "Omelia di don Luigi Maria Epicoco /Santa Messa del Te Deum (2026)",
+      "description": "Omelia di don Luigi Maria Epicoco /Santa Messa del Te Deum (2026) tenuta nella Parrocchia San Francesco di Paola a L'Aquila , il 31 dicembre 2026.",
+      "published": "2026-12-31T18:51:15+00:00"
+    },
+    {
       "id": "nxyj-iPw4C8",
       "title": "Ministeri per una chiesa in uscita -Don Luigi Maria Epicoco",
       "description": "\"Ministeri per una chiesa in uscita\" di Don Luigi Maria Epicoco catechesi tenuta a Saluzzo il 7 ottobre 2022",
@@ -307,5 +313,5 @@
       "published": "2026-01-12"
     }
   ],
-  "updated_at": "2026-12-30T23:40:58.250999+00:00"
+  "updated_at": "2026-12-31T23:43:48.649077+00:00"
 }
