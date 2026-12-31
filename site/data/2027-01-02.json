@@ -1,0 +1,72 @@
+{
+  "date": "2027-01-02",
+  "celebration": "SANTI BASILIO MAGNO E GREGORIO NAZIANZENO, VESCOVI E DOTTORI DELLA CHIESA – MEMORIA",
+  "liturgical_color": "bianco",
+  "readings": [
+    {
+      "kind": "prima lettura",
+      "label": "Prima Lettura",
+      "reference": "1Gv 2,22-28",
+      "testament": "Nuovo Testamento",
+      "text": "Figlioli, chi è il bugiardo se non colui che nega che Gesù è il Cristo? L'anticristo è colui che nega il Padre e il Figlio. Chiunque nega il Figlio, non possiede nemmeno il Padre; chi professa la sua fede nel Figlio possiede anche il Padre.\nQuanto a voi, quello che avete udito da principio rimanga in voi. Se rimane in voi quello che avete udito da principio, anche voi rimarrete nel Figlio e nel Padre. E questa è la promessa che egli ci ha fatto: la vita eterna.\nQuesto vi ho scritto riguardo a coloro che cercano di ingannarvi. E quanto a voi, l'unzione che avete ricevuto da lui rimane in voi e non avete bisogno che qualcuno vi istruisca. Ma, come la sua unzione vi insegna ogni cosa ed è veritiera e non mentisce, così voi rimanete in lui come essa vi ha istruito.\nE ora, figlioli, rimanete in lui, perché possiamo avere fiducia quando egli si manifesterà e non veniamo da lui svergognati alla sua venuta.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20270102",
+      "summary": "Figlioli, chi è il bugiardo se non colui che nega che Gesù è il Cristo?",
+      "summary_kind": "preview",
+      "introduction": "Dalla prima lettera di san Giovanni apostolo",
+      "closing": "Parola di Dio.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2027-01-02",
+      "liturgical_text_reference": "1Gv 2,22-28",
+      "summary_extract": true,
+      "preview_version": 1
+    },
+    {
+      "kind": "salmo responsoriale",
+      "label": "Salmo Responsoriale",
+      "reference": "Sal 97 (98)",
+      "testament": "Antico Testamento",
+      "text": "R.\nTutta la terra ha veduto la salvezza del Signore.\nCantate al Signore un canto nuovo,\nperché ha compiuto meraviglie.\nGli ha dato vittoria la sua destra\ne il suo braccio santo.\nR.\nIl Signore ha fatto conoscere la sua salvezza,\nagli occhi delle genti ha rivelato la sua giustizia.\nEgli si è ricordato del suo amore,\ndella sua fedeltà alla casa d'Israele.\nR.\nTutti i confini della terra hanno veduto\nla vittoria del nostro Dio.\nAcclami il Signore tutta la terra,\ngridate, esultate, cantate inni!\nR.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20270102",
+      "summary": "Il salmista invita tutta la terra a cantare al Signore, che ha manifestato la sua salvezza e ricordato la sua fedeltà.",
+      "summary_kind": "preview",
+      "introduction": "Dal Sal 97 (98)",
+      "closing": "",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2027-01-02",
+      "liturgical_text_reference": "Sal 97 (98)",
+      "preview_version": 1
+    },
+    {
+      "kind": "vangelo",
+      "label": "Vangelo",
+      "reference": "Gv 1,19-28",
+      "testament": "Nuovo Testamento",
+      "text": "Questa è la testimonianza di Giovanni, quando i Giudei gli inviarono da Gerusalemme sacerdoti e levìti a interrogarlo: «Tu, chi sei?». Egli confessò e non negò. Confessò: «Io non sono il Cristo». Allora gli chiesero: «Chi sei, dunque? Sei tu Elìa?». «Non lo sono», disse. «Sei tu il profeta?». «No», rispose. Gli dissero allora: «Chi sei? Perché possiamo dare una risposta a coloro che ci hanno mandato. Che cosa dici di te stesso?». Rispose: «Io sono voce di uno che grida nel deserto: Rendete diritta la via del Signore, come disse il profeta Isaìa».\nQuelli che erano stati inviati venivano dai farisei. Essi lo interrogarono e gli dissero: «Perché dunque tu battezzi, se non sei il Cristo, né Elìa, né il profeta?». Giovanni rispose loro: «Io battezzo nell'acqua. In mezzo a voi sta uno che voi non conoscete, colui che viene dopo di me: a lui io non sono degno di slegare il laccio del sandalo».\nQuesto avvenne in Betània, al di là del Giordano, dove Giovanni stava battezzando.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20270102",
+      "summary": "Questa è la testimonianza di Giovanni, quando i Giudei gli inviarono da Gerusalemme sacerdoti e levìti a interrogarlo: «Tu, chi sei?».",
+      "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Giovanni",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2027-01-02",
+      "liturgical_text_reference": "Gv 1,19-28",
+      "summary_extract": true,
+      "preview_version": 1
+    }
+  ],
+  "source": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20270102",
+  "comment": {
+    "status": "matched",
+    "author": "don Luigi Maria Epicoco",
+    "reference": "Gv 1,19-28",
+    "url": "https://www.cercoiltuovolto.it/vangelo-del-giorno-2-gennaio-2018-don-luigi-maria-epicoco/",
+    "source": "Cerco il Tuo volto",
+    "archived": true,
+    "text": "",
+    "method": "Riferimento esatto e confronto testuale del commento",
+    "comment_date": "2018-01-02"
+  },
+  "updated_at": "2026-12-31T02:08:23.091162+01:00",
+  "stale": false,
+  "reader_version": 3
+}

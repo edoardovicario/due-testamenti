@@ -56,12 +56,19 @@
   ],
   "source": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261231",
   "comment": {
-    "status": "pending",
+    "status": "matched",
+    "author": "don Luigi Maria Epicoco",
     "reference": "Gv 1,1-18",
-    "message": "Nessuna meditazione con corrispondenza sufficientemente verificabile. Nuovo tentativo automatico.",
-    "text": ""
+    "url": "https://www.famigliacristiana.it/riflessioni/epicoco-parola-del-giorno/riconoscere-il-bene-anche-nelle-righe-storte-della-vita-31-dicembre-uksv4fud",
+    "source": "Famiglia Cristiana",
+    "archived": false,
+    "text": "Gv 1,1-18 - Settimo giorno fra l’Ottava di Natale\n\n«In principio era il Verbo, e il Verbo era presso Dio e il Verbo era Dio». Il prologo del Vangelo di Giovanni ci aiuta a dire grazie nell’ultimo giorno dell’anno. Quando si arriva a una fine, anche solo simbolica come quella del 31 dicembre, è importante ricordarsi dell’inizio. Giovanni apre il suo Vangelo proprio così: andando a cercare il principio di tutto. È quello che dovremmo fare spesso anche nelle nostre storie.\n\nNella vocazione come nelle relazioni, a volte l’abitudine ci fa dimenticare da dove tutto è nato e verso dove stiamo andando . Si continua a tirare avanti, ma senza più ricordare perché si era cominciato. E le cose più belle diventano lentamente un peso. Quando si perde il ricordo dell’inizio, si perde anche la gratitudine . Se smettiamo di saper benedire, cioè di riconoscere il bene che c’è nella nostra vita, allora sì che la nostra esistenza rischia di diventare molto triste e molto vuota. La gratitudine è uno sguardo: lascia intatti i fatti che abbiamo vissuto e cambia il modo in cui li ricordiamo nel cuore .\n\nOggi ci congediamo da un anno, e insieme decidiamo come leggere i giorni che abbiamo attraversato. Possiamo guardarli cercando soltanto il buio e le delusioni, facendo l’elenco di tutto ciò che è andato male. Oppure possiamo accorgerci che proprio dentro le righe storte che abbiamo scritto è passato il Verbo che «si fece carne e venne ad abitare in mezzo a noi» .\n\nDio non ha aspettato che la nostra storia fosse perfetta per entrarci. In alcuni dei nostri paesi c’è l’abitudine di buttare i piatti dalla finestra per salutare l’anno vecchio, come per liberarsi di tutto ciò che è stato. Ma la gratitudine vale molto di più di un piatto rotto. E dice tanto della nostra fede.",
+    "comment_date": "2026-12-31",
+    "published_date": "2026-12-30",
+    "permission": "Riproduzione autorizzata secondo quanto comunicato dal gestore dell’app",
+    "method": "Data liturgica e riferimento evangelico verificati sulla pagina originale"
   },
-  "updated_at": "2026-12-30T12:59:32.201514+01:00",
+  "updated_at": "2026-12-31T02:08:04.094573+01:00",
   "stale": false,
   "reader_version": 3
 }
