@@ -1,0 +1,67 @@
+{
+  "date": "2027-01-04",
+  "celebration": "FERIA PROPRIA DEL 4 GENNAIO",
+  "liturgical_color": "bianco",
+  "readings": [
+    {
+      "kind": "prima lettura",
+      "label": "Prima Lettura",
+      "reference": "1Gv 3,7-10",
+      "testament": "Nuovo Testamento",
+      "text": "Figlioli, nessuno v'inganni. Chi pratica la giustizia è giusto com'egli [Gesù] è giusto. Chi commette il peccato viene dal diavolo, perché da principio il diavolo è peccatore. Per questo si manifestò il Figlio di Dio: per distruggere le opere del diavolo.\nChiunque è stato generato da Dio non commette peccato, perché un germe divino rimane in lui, e non può peccare perché è stato generato da Dio. In questo si distinguono i figli di Dio dai figli del diavolo: chi non pratica la giustizia non è da Dio, e neppure lo è chi non ama il suo fratello.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20270104",
+      "summary": "Chi pratica la giustizia è giusto com'egli [Gesù] è giusto.",
+      "summary_kind": "preview",
+      "introduction": "Dalla prima lettera di san Giovanni apostolo",
+      "closing": "Parola di Dio.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2027-01-04",
+      "liturgical_text_reference": "1Gv 3,7-10",
+      "summary_extract": true,
+      "preview_version": 1
+    },
+    {
+      "kind": "salmo responsoriale",
+      "label": "Salmo Responsoriale",
+      "reference": "Sal 97 (98)",
+      "testament": "Antico Testamento",
+      "text": "R.\nTutta la terra ha veduto la salvezza del Signore.\nOppure:\nR.\nGloria nei cieli e gioia sulla terra.\nCantate al Signore un canto nuovo,\nperché ha compiuto meraviglie.\nGli ha dato vittoria la sua destra\ne il suo braccio santo.\nR.\nRisuoni il mare e quanto racchiude,\nil mondo e i suoi abitanti.\nI fiumi battano le mani,\nesultino insieme le montagne.\nR.\nDavanti al Signore che viene a giudicare la terra:\ngiudicherà il mondo con giustizia\ne i popoli con rettitudine.\nR.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20270104",
+      "summary": "Il salmista invita tutta la terra a cantare al Signore, che ha manifestato la sua salvezza e ricordato la sua fedeltà.",
+      "summary_kind": "preview",
+      "introduction": "Dal Sal 97 (98)",
+      "closing": "",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2027-01-04",
+      "liturgical_text_reference": "Sal 97 (98)",
+      "preview_version": 1
+    },
+    {
+      "kind": "vangelo",
+      "label": "Vangelo",
+      "reference": "Gv 1,35-42",
+      "testament": "Nuovo Testamento",
+      "text": "In quel tempo, Giovanni stava con due dei suoi discepoli e, fissando lo sguardo su Gesù che passava, disse: «Ecco l'agnello di Dio!». E i suoi due discepoli, sentendolo parlare così, seguirono Gesù.\nGesù allora si voltò e, osservando che essi lo seguivano, disse loro: «Che cosa cercate?». Gli risposero: «Rabbì - che tradotto, significa maestro - dove dimori?». Disse loro: «Venite e vedrete». Andarono dunque e videro dove egli dimorava e quel giorno rimasero con lui; erano circa le quattro del pomeriggio.\nUno dei due che avevano udito le parole di Giovanni e lo avevano seguito, era Andrea, fratello di Simon Pietro. Egli incontrò per primo suo fratello Simone e gli disse: «Abbiamo trovato il Messia» - che si traduce Cristo - e lo condusse da Gesù. Fissando lo sguardo su di lui, Gesù disse: «Tu sei Simone, il figlio di Giovanni; sarai chiamato Cefa» - che significa Pietro.",
+      "url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20270104",
+      "summary": "In quel tempo, Giovanni stava con due dei suoi discepoli e, fissando lo sguardo su Gesù che passava, disse: «Ecco l'agnello di Dio!».",
+      "summary_kind": "preview",
+      "introduction": "Dal Vangelo secondo Giovanni",
+      "closing": "Parola del Signore.",
+      "liturgical_text_version": 1,
+      "liturgical_text_date": "2027-01-04",
+      "liturgical_text_reference": "Gv 1,35-42",
+      "summary_extract": true,
+      "preview_version": 1
+    }
+  ],
+  "source": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20270104",
+  "comment": {
+    "status": "pending",
+    "reference": "Gv 1,35-42",
+    "message": "Nessuna meditazione con corrispondenza sufficientemente verificabile. Nuovo tentativo automatico.",
+    "text": ""
+  },
+  "updated_at": "2027-01-02T00:50:39.940044+01:00",
+  "stale": false,
+  "reader_version": 3
+}
