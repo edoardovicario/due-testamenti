@@ -1,9 +1,9 @@
 {
-  "checked_at": "2027-01-02T00:50:56.502685+01:00",
+  "checked_at": "2027-01-02T07:41:57.473747+01:00",
   "days": {
     "2027-01-02": "matched (archivio)",
     "2027-01-03": "matched (archivio)",
-    "2027-01-04": "pending",
+    "2027-01-04": "matched",
     "2027-01-01": "matched (archivio)",
     "2026-12-31": "matched (archivio)"
   }
